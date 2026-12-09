@@ -3,6 +3,9 @@
   "title": "Yan Balitski",
   "description": "Yan Balitski - UX/UI designer. Digital products and brands.",
   "share_image": "",
+  "portrait": "/img/portrait.webp",
+  "signature": "/img/signature.svg",
+  "about_signature": "/img/signature-large.svg",
   "tagline": [
     "I create designs that don’t look AI-generated.",
     "I’m passionate about exploring new domains and always pushing beyond the familiar."
@@ -48,55 +51,52 @@
     "photos": [
       {
         "size": "tall",
-        "image": ""
+        "image": "/img/uploads/01.jpg"
       },
       {
         "size": "short",
-        "image": ""
+        "image": "/img/uploads/02.jpg"
       },
       {
         "size": "short",
-        "image": ""
+        "image": "/img/uploads/03.jpg"
       },
       {
         "size": "tall",
-        "image": ""
+        "image": "/img/uploads/04.jpg"
       },
       {
         "size": "short",
-        "image": ""
+        "image": "/img/uploads/05.jpg"
       },
       {
         "size": "short",
-        "image": ""
+        "image": "/img/uploads/06.jpg"
       },
       {
         "size": "short",
-        "image": ""
+        "image": "/img/uploads/07.jpg"
       },
       {
         "size": "short",
-        "image": ""
+        "image": "/img/uploads/08.jpg"
       },
       {
         "size": "tall",
-        "image": ""
+        "image": "/img/uploads/09.jpg"
       },
       {
         "size": "short",
-        "image": ""
+        "image": "/img/uploads/10.jpg"
       },
       {
         "size": "short",
-        "image": ""
+        "image": "/img/uploads/11.jpg"
       },
       {
         "size": "tall",
-        "image": ""
+        "image": "/img/uploads/12.jpg"
       }
     ]
-  },
-  "portrait": "/img/portrait.webp",
-  "signature": "/img/signature.svg",
-  "about_signature": "/img/signature-large.svg"
+  }
 }
