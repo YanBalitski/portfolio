@@ -1,0 +1,77 @@
+{
+  "title": "AgaveSkool - Agave spirits database",
+  "order": 2,
+  "page": true,
+  "what": "Website",
+  "services": [
+    "Discovery",
+    "UX Review",
+    "Website redesign",
+    "Mobile version"
+  ],
+  "cover": "/img/agaveskool.webp",
+  "studio": "UX Mind",
+  "year": "2026",
+  "about": [
+    "AgaveSkool is a platform for discovering agave spirits and learning how to enjoy them, with a catalog of labels and brands, community reviews and video education. The client needed a clear, premium redesign of an existing site with monetization built in."
+  ],
+  "scope": [
+    "Discovery",
+    "Website redesign",
+    "Mobile version"
+  ],
+  "role": [
+    "I covered the full design cycle, from UX review to desktop and mobile UI, a design system and developer documentation."
+  ],
+  "links": [
+    {
+      "label": "agaveskool.com",
+      "url": "https://agaveskool.com/"
+    }
+  ],
+  "outcome": [
+    "According to the founders' studio, Mako Digital, the launched platform shows +200% organic traffic, +150% event signups and 8,800+ labels catalogued. These results belong to the whole product, not to design alone."
+  ],
+  "gallery": [
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "square",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "square",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    }
+  ]
+}

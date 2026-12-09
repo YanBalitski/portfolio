@@ -1,0 +1,139 @@
+# Decap CMS settings. Edit the three lines marked TODO, everything else works as is.
+backend:
+  name: github
+  repo: YOUR-GITHUB-LOGIN/YOUR-REPOSITORY   # TODO: e.g. yanbalitski/portfolio
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+local_backend: true          # lets you run the admin on your computer (see README), ignored on the live site
+
+media_folder: img/uploads    # uploaded pictures and videos land here
+public_folder: /img/uploads
+site_url: https://YOUR-SITE.netlify.app      # TODO
+display_url: https://YOUR-SITE.netlify.app   # TODO
+show_preview_links: false
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: content/projects
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [order, title]
+    summary: "{{order}}. {{title}}"
+    fields:
+      - {label: Title, name: title, widget: string}
+      - {label: "Position on the home page (1 = first)", name: order, widget: number, value_type: int, min: 1}
+      - {label: "Open a case page when the card is clicked", name: page, widget: boolean, default: false, hint: "Off = the card stays plain (no page yet)."}
+      - {label: "What (shown on the card and on the page)", name: what, widget: string, hint: "e.g. Mobile game, Website, Branding, Design Concept. For 'Design Concept' the page gets 4 wide blocks and My Role says The Playmaker."}
+      - label: "Card lines (home page, under the title)"
+        name: services
+        widget: list
+        field: {label: Line, name: line, widget: string}
+        required: false
+      - {label: Cover, name: cover, widget: image, required: false, hint: "Ratio about 377 x 280. Shown on the home page and in Other projects."}
+      - {label: "Where: studio", name: studio, widget: string, required: false}
+      - {label: "When: year", name: year, widget: string, required: false}
+      - label: "About Project (paragraphs)"
+        name: about
+        widget: list
+        field: {label: Paragraph, name: text, widget: text}
+        required: false
+      - label: "Scope (one item per line)"
+        name: scope
+        widget: list
+        field: {label: Item, name: item, widget: string}
+        required: false
+      - label: "My Role (paragraphs)"
+        name: role
+        widget: list
+        field: {label: Paragraph, name: text, widget: text}
+        required: false
+      - label: Links
+        name: links
+        widget: list
+        required: false
+        fields:
+          - {label: Name, name: label, widget: string}
+          - {label: Address, name: url, widget: string}
+      - label: "Outcome (paragraphs)"
+        name: outcome
+        widget: list
+        field: {label: Paragraph, name: text, widget: text}
+        required: false
+      - label: "Gallery (top to bottom; two squares in a row sit side by side)"
+        name: gallery
+        widget: list
+        required: false
+        summary: "{{fields.layout}} {{fields.image}} {{fields.video}}"
+        fields:
+          - label: Block
+            name: layout
+            widget: select
+            options: [{label: "Wide", value: wide}, {label: "Square (pairs up)", value: square}]
+            default: wide
+          - {label: Picture, name: image, widget: image, required: false}
+          - {label: "Video (optional; plays on loop, muted. The picture is its poster)", name: video, widget: file, required: false}
+
+  - name: settings
+    label: "Site and About"
+    files:
+      - name: site
+        label: "Site settings, About page, Work experience"
+        file: content/site.json
+        format: json
+        fields:
+          - {label: "Name (sidebar)", name: name, widget: string}
+          - {label: "Browser tab title", name: title, widget: string}
+          - {label: "Description for Google and link previews", name: description, widget: text}
+          - {label: "Link preview picture (Telegram, LinkedIn)", name: share_image, widget: image, required: false}
+          - {label: Portrait, name: portrait, widget: image}
+          - {label: Signature, name: signature, widget: image}
+          - label: "Two lines under the name"
+            name: tagline
+            widget: list
+            field: {label: Text, name: text, widget: text}
+          - label: Links
+            name: links
+            widget: object
+            fields:
+              - {label: LinkedIn, name: linkedin, widget: string}
+              - {label: Dribbble, name: dribbble, widget: string}
+              - {label: Telegram, name: telegram, widget: string}
+              - {label: "Email (address only)", name: email, widget: string}
+              - {label: "CV (link)", name: cv, widget: string}
+          - label: "Work experience"
+            name: jobs
+            widget: list
+            fields:
+              - {label: Logo, name: logo, widget: image}
+              - {label: "Logo for the top bar (small screens)", name: bar_logo, widget: image, required: false}
+              - {label: Company, name: company, widget: string}
+              - {label: Dates, name: dates, widget: string}
+              - {label: Role, name: role, widget: string}
+          - label: "About me"
+            name: about
+            widget: object
+            fields:
+              - label: "Text blocks in the frame"
+                name: sections
+                widget: list
+                fields:
+                  - {label: Heading, name: title, widget: string}
+                  - {label: Text, name: text, widget: text}
+              - label: "Photos (top to bottom)"
+                name: photos
+                widget: list
+                summary: "{{fields.size}} {{fields.image}} {{fields.video}}"
+                fields:
+                  - label: Size
+                    name: size
+                    widget: select
+                    options: [{label: "Short (377 x 287)", value: short}, {label: "Tall (377 x 576)", value: tall}]
+                    default: short
+                  - {label: Picture, name: image, widget: image, required: false}
+                  - {label: "Video (optional)", name: video, widget: file, required: false}

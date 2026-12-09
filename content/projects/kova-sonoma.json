@@ -1,0 +1,78 @@
+{
+  "title": "Kova Sonoma - Premium dog retreat",
+  "order": 5,
+  "page": true,
+  "what": "Website",
+  "services": [
+    "Logo",
+    "Key of visual",
+    "Website redesign",
+    "Mobile version"
+  ],
+  "cover": "/img/kova-sonoma.webp",
+  "studio": "UX Mind",
+  "year": "2026",
+  "about": [
+    "KOVA Sonoma is a luxury dog boarding retreat set on three acres in Sonoma County. The client needed a website redesign and a consistent, scalable brand in just two weeks, starting with a basic creative direction, a single primary color and customer feedback that a premium service deserved an equally premium identity."
+  ],
+  "scope": [
+    "Logo",
+    "Key of visual",
+    "Website redesign",
+    "Mobile version"
+  ],
+  "role": [
+    "Based on the existing structure of the site, I started with wireframes to create a more understandable narrative, and expanded the text to reveal the essence of the brand. Then I developed a basic set of brand elements, a website design, a mobile version, and animation examples."
+  ],
+  "links": [
+    {
+      "label": "kovasonoma.com",
+      "url": "https://www.kovasonoma.com/"
+    }
+  ],
+  "outcome": [
+    "Within the two-week timeline, KOVA Sonoma received a refreshed website and a cohesive visual foundation that reflects the premium quality of its service. A clearer narrative, thoughtful motion and a mobile experience bring the retreat's character to life, while the brand assets give the business room to grow consistently."
+  ],
+  "gallery": [
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "square",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "square",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    }
+  ]
+}

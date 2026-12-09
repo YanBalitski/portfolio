@@ -1,0 +1,12 @@
+{
+  "title": "TactNib - Targets and a shooting analysis app",
+  "order": 4,
+  "page": false,
+  "what": "Website",
+  "services": [
+    "UX Review",
+    "Website redesign",
+    "Mobile version"
+  ],
+  "cover": "/img/tactnib.webp"
+}

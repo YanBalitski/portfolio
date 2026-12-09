@@ -1,0 +1,78 @@
+{
+  "title": "Iwanto -  Design agency",
+  "order": 3,
+  "page": true,
+  "what": "Branding, Website",
+  "services": [
+    "Naming",
+    "Logo",
+    "Key of visual",
+    "Website design"
+  ],
+  "cover": "/img/iwanto.webp",
+  "studio": "UX Mind",
+  "year": "2025",
+  "about": [
+    "Iwanto is a dynamically developing creative design agency that works with clients from the USA and Europe. Specializes in creating indentical designs for brands and digital products."
+  ],
+  "scope": [
+    "Naming",
+    "Logo",
+    "Key of visual",
+    "Website design"
+  ],
+  "role": [
+    "The full cycle of creating a brand identity, from the name and visual language to the tone of voice. Website design and component design."
+  ],
+  "links": [
+    {
+      "label": "iwanto.vercel.app",
+      "url": "https://iwanto.vercel.app/"
+    }
+  ],
+  "outcome": [
+    "Iwanto gained a distinctive, cohesive identity that carries its bold character from the name and animated logo to the website. The flexible system works across formats, from favicons and avatars to brand materials, and its guidelines give the agency a solid foundation to expand the brand."
+  ],
+  "gallery": [
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "square",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "square",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    }
+  ]
+}

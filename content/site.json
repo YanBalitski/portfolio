@@ -1,0 +1,101 @@
+{
+  "name": "Yan Balitski",
+  "title": "Yan Balitski",
+  "description": "Yan Balitski - UX/UI designer. Digital products and brands.",
+  "share_image": "",
+  "tagline": [
+    "I create designs that don’t look AI-generated.",
+    "I’m passionate about exploring new domains and always pushing beyond the familiar."
+  ],
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/yan-balitski-09b9761b6/",
+    "dribbble": "https://dribbble.com/balitskiyan",
+    "telegram": "https://t.me/yanicymi",
+    "email": "yanbalitski@gmail.com",
+    "cv": "https://drive.google.com/file/d/1ZxMqQHvKA33FU1_qFhTKJkBQse8EFuYz/view?usp=sharing"
+  },
+  "jobs": [
+    {
+      "logo": "/img/logo-uxmind.png",
+      "bar_logo": "/img/logo-uxmind.png",
+      "company": "UX MIND",
+      "dates": "Oct 2022 - Oct 2026",
+      "role": "UX/UI Designer - Lead Designer"
+    },
+    {
+      "logo": "/img/logo-imedia.png",
+      "bar_logo": "/img/logo-imedia-bar.png",
+      "company": "iMedia SLTNS",
+      "dates": "Feb 2021 - Nov 2022",
+      "role": "UX/UI Designer"
+    }
+  ],
+  "about": {
+    "sections": [
+      {
+        "title": "My past",
+        "text": "I've spent the past six years designing digital products and building brands, but my path here wasn't a straight line: I've also been a police officer, a PE teacher, and a pizza delivery guy."
+      },
+      {
+        "title": "My vision",
+        "text": "I believe good design comes from loving what you do and caring about the people you do it for."
+      },
+      {
+        "title": "Outside of design",
+        "text": "You'll find me at the gym, exploring new places down to the smallest detail, spending time with my wife walking my Chihuahua, Bonya, or reading a book I know nothing about."
+      }
+    ],
+    "photos": [
+      {
+        "size": "tall",
+        "image": ""
+      },
+      {
+        "size": "short",
+        "image": ""
+      },
+      {
+        "size": "short",
+        "image": ""
+      },
+      {
+        "size": "tall",
+        "image": ""
+      },
+      {
+        "size": "short",
+        "image": ""
+      },
+      {
+        "size": "short",
+        "image": ""
+      },
+      {
+        "size": "short",
+        "image": ""
+      },
+      {
+        "size": "short",
+        "image": ""
+      },
+      {
+        "size": "tall",
+        "image": ""
+      },
+      {
+        "size": "short",
+        "image": ""
+      },
+      {
+        "size": "short",
+        "image": ""
+      },
+      {
+        "size": "tall",
+        "image": ""
+      }
+    ]
+  },
+  "portrait": "/img/portrait.webp",
+  "signature": "/img/signature.svg"
+}

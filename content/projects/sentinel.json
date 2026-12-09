@@ -1,0 +1,11 @@
+{
+  "title": "Sentinel - Fraud Detection Dashboard",
+  "order": 12,
+  "page": false,
+  "what": "Design Concept",
+  "services": [
+    "SaaS Design",
+    "Animation"
+  ],
+  "cover": "/img/sentinel.webp"
+}

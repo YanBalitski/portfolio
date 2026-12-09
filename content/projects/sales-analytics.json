@@ -1,0 +1,11 @@
+{
+  "title": "Sales Analytics Dashboard",
+  "order": 13,
+  "page": false,
+  "what": "Design Concept",
+  "services": [
+    "SaaS Design",
+    "Animation"
+  ],
+  "cover": "/img/sales-analytics.webp"
+}

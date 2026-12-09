@@ -1,0 +1,13 @@
+{
+  "title": "Interpretis - An AI management App",
+  "order": 6,
+  "page": false,
+  "what": "Branding",
+  "services": [
+    "Discovery",
+    "Logo",
+    "Key of visual",
+    "Tone of voice"
+  ],
+  "cover": "/img/interpretis.webp"
+}

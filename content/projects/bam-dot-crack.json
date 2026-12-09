@@ -1,0 +1,81 @@
+{
+  "title": "Bam Dot Crack - American Mahjong",
+  "order": 1,
+  "page": true,
+  "what": "Mobile game",
+  "services": [
+    "Discovery",
+    "Game design for iOS",
+    "Illustrations"
+  ],
+  "cover": "/img/bam-dot-crack.webp",
+  "studio": "UX Mind",
+  "year": "2026",
+  "about": [
+    "Bam Dot Crack is a mobile game that brings American Mahjong to your phone without losing what makes it special. Play live with real players or hone your game with smart AI bots."
+  ],
+  "scope": [
+    "Discovery",
+    "UX/UI",
+    "Illustrations",
+    "Motion"
+  ],
+  "role": [
+    "Researching the rules, competitors, and audience, designing logic and wireframes, creating a design concept, and designing all game screens. Creation of illustrations and design systems. After the release, I worked on phase 1 of monetization."
+  ],
+  "links": [
+    {
+      "label": "App Store",
+      "url": "https://apps.apple.com/us/app/bam-dot-crack-american-mahjong/id6756813525"
+    },
+    {
+      "label": "Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.bamdotcrack.mahjong"
+    }
+  ],
+  "outcome": [
+    "Successfully launched the game on iOS and Android, transitioning the product from concept to a live market release."
+  ],
+  "gallery": [
+    {
+      "layout": "wide",
+      "image": "/img/bam-dot-crack-hero.webp",
+      "video": ""
+    },
+    {
+      "layout": "square",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "square",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    }
+  ]
+}

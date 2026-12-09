@@ -1,0 +1,79 @@
+{
+  "title": "Euregio Academy Bundesverband e.V.",
+  "order": 8,
+  "page": true,
+  "what": "Branding",
+  "services": [
+    "Discovery",
+    "Logo",
+    "Key of visual",
+    "Tone of voice"
+  ],
+  "cover": "/img/euregio.webp",
+  "studio": "UX Mind",
+  "year": "2025",
+  "about": [
+    "Euregio Akademie Bundesverband is a German association supporting people with disabilities and those who care for them. The client came to update its symbol, originally a medical snake, and build a new identity around it. Among the new concepts, I proposed a chamomile flower and a broader rethink of the brand, which the client embraced enthusiastically.",
+    "The chamomile conveys family, love and tenderness. Its missing petals refer to people with disabilities, while its elements form a human figure and the letter E for Euregio."
+  ],
+  "scope": [
+    "Discovery",
+    "Logo",
+    "Key of visual",
+    "Tone of voice"
+  ],
+  "role": [
+    "Create design concepts for a logo and expand it into a brand system."
+  ],
+  "links": [
+    {
+      "label": "euregio-bundesverband.org",
+      "url": "https://euregio-bundesverband.org/de"
+    }
+  ],
+  "outcome": [
+    "The project transformed a conventional medical association into a warm, human-centered identity with a story of its own. The new symbol became the foundation for the visual language and a cheerful, approachable tone of voice, giving Euregio a consistent way to connect with members and partners."
+  ],
+  "gallery": [
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "square",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "square",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": ""
+    }
+  ]
+}

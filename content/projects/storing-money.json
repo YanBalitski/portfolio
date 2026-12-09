@@ -1,0 +1,10 @@
+{
+  "title": "Storing money and executing transaction",
+  "order": 11,
+  "page": false,
+  "what": "Design Concept",
+  "services": [
+    "Mobile app design"
+  ],
+  "cover": "/img/storing-money.webp"
+}
