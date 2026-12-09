@@ -54,7 +54,12 @@
       "video": ""
     },
     {
-      "layout": "wide",
+      "layout": "square",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "square",
       "image": "",
       "video": ""
     },
@@ -64,7 +69,12 @@
       "video": ""
     },
     {
-      "layout": "wide",
+      "layout": "square",
+      "image": "",
+      "video": ""
+    },
+    {
+      "layout": "square",
       "image": "",
       "video": ""
     },

@@ -63,7 +63,7 @@ def project(key,p):
     if role: rows += row('My Role',paras(role))  # between Scope and Links, same text container as About Project
     if p.get('links'): rows += row('Links',''.join(f'<a href="{attr(u)}" target="_blank" rel="noopener noreferrer">{esc(n)}</a>' for n,u in p['links']))
     if p.get('outcome'): rows += row('Outcome',paras(p['outcome']))
-    items = p.get('gallery') or [{'layout': l} for l in (['wide']*4 if p['what']=='Design Concept' else ['wide','square','square']+['wide']*5)]
+    items = p.get('gallery') or [{'layout': l} for l in (['wide']*4 if p['what']=='Design Concept' else ['wide','square','square','wide','square','square','wide','square','square','wide'])]
     shots = ''; i = 0
     while i < len(items):
         it = items[i]
@@ -193,7 +193,7 @@ main{{min-width:0}}
 .more{{border-top:1px solid var(--ink);padding-top:39px}}
 .more-title{{font-size:19px;line-height:23px;font-weight:700;margin-bottom:12px}}
 .more-list{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 2px}}
-.wide{{aspect-ratio:757/502}}
+.wide{{aspect-ratio:757/562}}
 .pair{{display:grid;grid-template-columns:1fr 1fr;gap:2px}}
 .square{{aspect-ratio:377.5/378}}
 .photos{{display:block;padding:2px 0}}
