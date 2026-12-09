@@ -1,3 +1,4 @@
+import re
 import glob, os, json, html, shutil
 # Everything editable lives in content/ (site.json + projects/*.json) and is changed through the /admin panel (Decap CMS).
 IMG = {os.path.splitext(os.path.basename(p))[0]: p for p in glob.glob('img/*')}
@@ -22,9 +23,32 @@ def media(item, cls, alt):  # one gallery / photo block: video, image, or an emp
         return f'<div class="{cls}"><video src="{attr(src_of(item["video"]))}"{poster} autoplay muted loop playsinline preload="metadata"></video></div>'
     if src_of(item.get('image')): return slot(item['image'], cls, alt)
     return f'<div class="{cls} blank"></div>'
-def home(cls):  # the photo leads to the home page (sidebar, top bar and open menu)
+ICON_HOME='<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18l-9-15z"/></svg>'
+ICON_ABOUT='<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4.7 0-7.4 3-7.4 5.5 0 2.5 1.5 6 3 7.5 1 1 2.5 2 4.4 2s3.4-1 4.4-2c1.5-1.5 3-5 3-7.5C19.4 6 16.7 3 12 3z"/><path d="M8 11l2 1M16 11l-2 1M11 17a2.5 2.5 0 0 0 2 0"/></svg>'
+ICON_CV='<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 17h6M9 13h6"/></svg>'
+ICON_BURGER='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>'
+ICON_CLOSE='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec']
+def duration(dates):  # "Oct 2022 - Oct 2026" -> "4 yrs 1 mo" (both end months counted, as in Figma)
+    import datetime
+    def p(s):
+        s = s.strip().lower()
+        if s in ('present','now','today'): t = datetime.date.today(); return t.year*12 + t.month - 1
+        m, y = s.split(); m = m[:3]; m = 'oct' if m == 'okt' else m
+        return int(y)*12 + MONTHS.index(m)
+    try:
+        a, z = re.split(r'\s[-\u2013\u2014]\s', dates.strip()); n = p(z) - p(a) + 1
+        y, mo = divmod(n, 12)
+        return ' '.join(([f'{y} yr' + ('s' if y > 1 else '')] if y else []) + ([f'{mo} mo' + ('s' if mo > 1 else '')] if mo else []))
+    except Exception:
+        return ''
+def home(cls):  # the photo leads to the home page; the sidebar one gets a blurred copy underneath (Figma avatar)
     html = slot(SITE['portrait'],cls+' home-link',SITE['name'])
-    return '<a href="#home" aria-label="Home" ' + html[len('<div '):-len('</div>')] + '</a>'
+    inner = html[html.index('>')+1:-len('</div>')]
+    glow = ''
+    if cls == 'portrait' and '<img' in inner:
+        glow = re.sub(r' (alt|loading)="[^"]*"', '', inner).replace('<img ','<img class="glow" alt="" aria-hidden="true" ',1)
+    return f'<a href="#home" aria-label="Home" class="{cls} home-link">{glow}{inner}</a>'
 def link(cls,label,url):
     t = '' if url.startswith('mailto:') else ' rel="noopener noreferrer"'
     return f'<a class="tag {cls}" href="{url}" target="_blank"{t}>{label}</a>'
@@ -89,7 +113,7 @@ def about():
 </div>
 '''
 # order = row by row on the home page (set by Yan). Covers: img/<key>.webp, all on the same grey
-COVER_BG = '#e2e4e4'
+COVER_BG = '#f1f1f2'
 CONCEPT = ['Creating an idea','SaaS Design','Animation']  # case page Scope
 CARD_CONCEPT = ['SaaS Design','Animation']  # home cards (Figma 286:502)
 BRAND = ['Discovery','Logo','Key of visual','Tone of voice']
@@ -103,20 +127,18 @@ cards = ''.join(card(w) for w in works)
 POOL = ''.join('<div data-k="' + w[0] + '">' + card(w) + '</div>' for w in works if w[0] in PROJECTS)  # cards for the random "Other projects"
 jobs = ''
 for j in SITE['jobs']:
-    jobs += f'<li>{slot(j["logo"],"logo","")}<div><p><b>{esc(j["company"])}</b> <span>{esc(j["dates"])}</span></p><p>{esc(j["role"])}</p></div></li>'
+    jobs += f'<li>{slot(j["logo"],"logo","")}<div><p><b>{esc(j["company"])}</b> <span class="dates">{esc(j["dates"])}</span><span class="dur">{esc(duration(j["dates"]) or j["dates"])}</span></p><p>{esc(j["role"])}</p></div></li>'
 bar_logos = ''.join(slot(j.get('bar_logo') or j['logo'],"logo",j['company']) for j in SITE['jobs'])
-NAME = esc(SITE['name'])
+NAME = esc(SITE['name']); INITIALS = ''.join(w[0] for w in SITE['name'].split()[:2]).upper()
 LINKEDIN = SITE['links']['linkedin']; DRIBBBLE = SITE['links']['dribbble']; TELEGRAM = SITE['links']['telegram']
 EMAIL = SITE['links']['email']; MAIL = 'mailto:' + EMAIL; CV = SITE['links']['cv']
+cv_link = f'<a class="nav" href="{CV}" target="_blank" rel="noopener noreferrer">{ICON_CV}<span>CV</span></a>'
 side = f'''{home("portrait")}
-<nav class="social" aria-label="Contacts">
-<div>{link("","Linkedin",LINKEDIN)}{link("","Dribbble",DRIBBBLE)}</div>
-<div>{link("","Telegram",TELEGRAM)}{link("","Email",MAIL)}</div>
-</nav>
+<nav class="social" aria-label="Contacts">{link("","Linkedin",LINKEDIN)}{link("","Email",MAIL)}{link("","Telegram",TELEGRAM)}</nav>
 <p class="address" hidden>{esc(EMAIL)}</p>
 <h1><a class="home-link" href="#home">{NAME}</a></h1>
 <div class="bio">{"".join("<p>"+esc(t)+"</p>" for t in SITE["tagline"])}</div>
-<nav class="pages" aria-label="Pages"><a class="tag home-link" href="#home">Home</a><a class="tag" href="#about">About me</a>{link("","CV",CV)}</nav>
+<nav class="pages" aria-label="Pages"><a class="nav home-link" href="#home">{ICON_HOME}<span>Home</span></a><a class="nav" href="#about">{ICON_ABOUT}<span>About</span></a>{cv_link}</nav>
 {slot(SITE["signature"],"signature","Signature")}
 <section class="work"><h3>Work experience</h3><ul>{jobs}</ul></section>
 '''
@@ -130,39 +152,52 @@ page = f'''<title>{esc(SITE['title'])}</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%23060606%22/%3E%3Cg fill=%22%23fff%22%3E%3Cpath transform=%22translate%2812.279 42.969%29 scale%280.01472 -0.01472%29%22 d=%22M601 0H905V560L1448 1490H1092L848 1026C813 959 784 897 755 818C725 896 696 958 658 1026L406 1490H49L601 560Z%22/%3E%3Cpath transform=%22translate%2832.213 42.969%29 scale%280.01472 -0.01472%29%22 d=%22M135 0H764C1100 0 1276 175 1276 411C1276 632 1118 764 950 772V787C1103 821 1218 930 1218 1107C1218 1330 1053 1490 726 1490H135ZM440 251V655H712C865 655 962 565 962 440C962 327 883 251 704 251ZM440 864V1241H687C830 1241 909 1167 909 1058C909 938 812 864 681 864Z%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&display=swap">
 <style>
-/* Figma "Home": 1440 (300px sidebar), 1374 (234px sidebar), 1140 / 761 / 381 / 315 (42px top bar; 3, 2, 1, 1 columns). Single light theme. */
-:root{{--bg:#fff;--ink:#060606;--muted:#6f7678;--tag:#e2e4e4;--tag-hover:#d4d6d7;--slot:#eceef0;color-scheme:light}}
+/* Figma "Home": sidebar 177-300px next to 1140px of content; from 1316 down a 49px top bar (1140 / 761 / 381) and the 300px menu panel. Single light theme. */
+:root{{--bg:#fff;--ink:#060606;--muted:#6f7678;--tag:rgba(111,118,120,.1);--tag-hover:rgba(111,118,120,.2);--slot:#f1f1f2;--bar:49px;--fh:"Big Shoulders","Big Shoulders Display","Arial Narrow",Impact,sans-serif;color-scheme:light}}
 *{{box-sizing:border-box;margin:0;padding:0}}
-body{{background:var(--bg);color:var(--ink);font:400 12px/16px "Inter Tight",Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}}
-.page{{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}}
-.page>aside{{position:sticky;top:0;height:100vh;min-height:620px}}
-.topbar,.drawer,.backdrop,.close,.menu-title{{display:none}}
+body{{background:var(--bg);color:var(--ink);font:400 12px/17px "Inter Tight",Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}}
+.page{{display:grid;grid-template-columns:clamp(177px,calc(100vw - 1140px),300px) minmax(0,1fr);align-items:start}}
+.page>aside{{position:sticky;top:min(0px,calc(100vh - 840px));height:max(100vh,840px);container-type:inline-size}}
+.topbar,.drawer{{display:none}}
 [hidden]{{display:none!important}}
-aside>*{{position:absolute}}
-.address{{right:20px;top:68px;user-select:all}}
-.portrait{{left:20px;top:20px;width:112px;height:150px}}
-.tag{{display:block;padding:2px 4px;background:var(--tag);color:var(--ink);font-weight:500;text-decoration:none;white-space:nowrap}}
-a.tag:hover{{background:var(--tag-hover)}}
-a:focus-visible{{outline:2px solid var(--ink);outline-offset:2px}}
-.social{{right:20px;top:20px;display:flex;flex-direction:column;align-items:flex-end;gap:4px}}
-.social div{{display:flex;gap:4px}}
-.social div+div{{margin-right:0}}
-h1{{left:20px;top:196px;width:260px;font-size:49px;line-height:1;font-weight:700;white-space:nowrap}}
+.side>*,.in>*{{position:absolute}}
+.address{{left:20px;top:56px;user-select:all;z-index:2;padding:2px 4px;background:var(--bg);border:1px solid var(--ink)}}
+.portrait{{left:50%;top:88px;width:80px;height:108px;margin-left:-40px;border-radius:24px}}
 .portrait,.thumb{{display:block}}
+.portrait img{{width:100%;height:100%;object-fit:cover;border-radius:24px;position:relative}}
+.portrait img.glow{{position:absolute;left:0;top:10px;filter:blur(11px);opacity:.4}}
+.tag{{display:flex;align-items:center;justify-content:center;height:28px;padding:2px 4px;border-radius:6px;background:var(--tag);color:var(--ink);font-weight:500;text-decoration:none;white-space:nowrap;min-width:0}}
+.nav{{display:flex;align-items:center;gap:6px;min-width:0;padding:14px 15px;border-radius:10px;background:var(--tag);color:var(--ink);font-weight:500;text-decoration:none;white-space:nowrap}}
+.nav span{{overflow:hidden;text-overflow:ellipsis}}
+.ic{{flex:none}}
+a.tag:hover,a.nav:hover{{background:var(--tag-hover)}}
+a:focus-visible,button:focus-visible{{outline:2px solid var(--ink);outline-offset:2px}}
+.social{{left:20px;right:20px;top:20px;display:flex;gap:4px}}
+.social .tag{{flex:1}}
+h1{{left:20px;right:20px;top:220px;text-align:center;font:600 36px/1 var(--fh);letter-spacing:-.03em;white-space:nowrap}}
 h1 a{{color:inherit;text-decoration:none}}
-.bio{{left:20px;top:265px;width:149px;display:flex;flex-direction:column;gap:12px}}
-.pages{{right:20px;top:265px;display:flex;flex-direction:column;align-items:flex-end;gap:4px}}
-.signature{{left:180px;top:372px;width:101px;height:77px}}
-.work{{left:20px;bottom:20px;width:260px}}
-.work h3{{font-size:12px;margin-bottom:12px}}
+.bio{{left:50%;top:272px;width:min(168px,calc(100% - 40px));transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;text-align:center}}
+.pages{{left:20px;right:20px;top:509px;display:flex;flex-direction:column;gap:4px}}
+.signature{{left:50%;top:408px;width:80px;height:61px;margin-left:-40px}}
+.work{{left:20px;right:20px;bottom:20px}}
+.work h3{{font:600 15px/18px var(--fh);letter-spacing:.01em;margin-bottom:12px}}
 .work ul{{list-style:none;display:flex;flex-direction:column;gap:10px}}
-.work li{{display:flex;gap:10px}}
-.work b{{font-weight:600;margin-right:5px}}
-.work span{{font-weight:400;color:var(--muted)}}
-.work li p{{white-space:nowrap}}
+.work li{{display:flex;align-items:center;gap:12px}}
+.work li>div:last-child{{flex:1;min-width:0}}
+.work li p{{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .work li p+p{{margin-top:4px}}
-.logo{{width:44px;height:44px;flex:none}}
+.work b{{font-weight:600;margin-right:8px;display:none}}
+.work .dates{{display:none;color:var(--muted)}}
+.work .dur{{color:var(--muted)}}
+.logo{{width:44px;height:44px;flex:none;border-radius:10px;overflow:hidden;background:rgba(111,118,120,.2)}}
+@container (min-width:280px){{
+  h1{{font-size:42.845px;letter-spacing:-.02em}}
+  .work b,.work .dates{{display:inline}}
+  .work .dur{{display:none}}
+}}
 /* preloader + page transition: a dark curtain that slides over the page and away */
 .curtain{{position:fixed;top:-8px;left:-8px;right:-8px;bottom:-8px;height:calc(100% + 16px);min-height:calc(100lvh + 16px);z-index:100;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--bg);transform:translateY(0);pointer-events:all}}
 .curtain.anim{{transition:transform .7s cubic-bezier(.76,0,.24,1)}}
@@ -177,10 +212,10 @@ main{{min-width:0}}
 .card{{display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none}}
 .project{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2px;padding-inline:2px;align-items:start}}
 .info{{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 0}}
-.back{{display:inline-flex;align-items:center;gap:6px;padding:2px 4px 2px 7px;background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none;vertical-align:top}}
+.back{{display:inline-flex;align-items:center;gap:6px;padding:2px 4px 2px 7px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none;vertical-align:top}}
 .back::before{{content:"";width:3px;height:3px;border:solid currentColor;border-width:0 0 1px 1px;transform:rotate(45deg);margin-right:-1px}}
-.info h2{{max-width:328px;font-size:19px;line-height:24px;font-weight:700;margin:16px 0 20px}}
-.row{{position:relative;display:grid;grid-template-columns:min(124px,40%) minmax(0,200px);column-gap:2px;padding:7px 0 8px}}
+.info h2{{max-width:350px;font:600 19px/1.2 var(--fh);letter-spacing:.01em;margin:15px 0 24px}}
+.row{{position:relative;display:grid;grid-template-columns:min(124px,40%) minmax(0,200px);column-gap:2px;padding:8px 0}}
 .row{{border-top:1px solid var(--ink)}}
 .row:last-child{{border-bottom:1px solid var(--ink)}}
 .row h3{{font-size:12px;font-weight:600}}
@@ -191,7 +226,7 @@ main{{min-width:0}}
 .row a{{display:table;max-width:100%;overflow-wrap:anywhere;color:var(--ink);text-decoration:underline;text-underline-position:from-font}}
 .gallery{{grid-column:span 2;display:flex;flex-direction:column;gap:2px;padding:2px 0}}
 .more{{border-top:1px solid var(--ink);padding-top:39px}}
-.more-title{{font-size:19px;line-height:23px;font-weight:700;margin-bottom:12px}}
+.more-title{{font-size:19px;line-height:1.2;font-weight:700;margin-bottom:12px}}
 .more-list{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 2px}}
 .wide{{aspect-ratio:757/562}}
 .pair{{display:grid;grid-template-columns:1fr 1fr;gap:2px}}
@@ -207,9 +242,9 @@ main{{min-width:0}}
 .about-box{{z-index:1}}
 .sig-big img{{width:100%;height:100%;object-fit:contain;display:block}}
 .about-mid{{z-index:3}}
-.about-box{{position:relative;width:251px;max-width:100%;background:var(--bg);border:1px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:12px}}
+.about-box{{position:relative;width:251px;max-width:100%;background:var(--bg);border:1px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:12px;z-index:1}}
 .about-box section{{display:flex;flex-direction:column;gap:6px}}
-.about-box h3{{font-size:12px;font-weight:600}}
+.about-box h3{{font:600 15px/18px var(--fh);letter-spacing:.01em}}
 .about-box i{{position:absolute;width:8px;height:8px;background:var(--bg);border:1px solid var(--ink)}}
 .about-box i:nth-of-type(1){{left:-5px;top:-5px}}.about-box i:nth-of-type(2){{right:-5px;top:-5px}}
 .about-box i:nth-of-type(3){{left:-5px;bottom:-5px}}.about-box i:nth-of-type(4){{right:-5px;bottom:-5px}}
@@ -218,102 +253,59 @@ main{{min-width:0}}
 .photo{{aspect-ratio:377.5/287}}
 .photo.tall{{aspect-ratio:377.5/576}}
 .wide img,.square img,.photo img,.wide video,.square video,.photo video{{width:100%;height:100%;object-fit:cover;display:block}}
-.cover{{aspect-ratio:377/280;width:100%;overflow:hidden}}
+.cover{{aspect-ratio:377/280;width:100%;overflow:hidden;border-radius:10px;background:var(--slot)}}
 img{{display:block}}
 .cover img,.portrait img{{width:100%;height:100%;object-fit:cover}}
 .cover img{{transition:transform 1.4s cubic-bezier(.25,.1,.25,1)}}
 @media (hover:hover){{.cover:hover img{{transform:scale(1.03)}}}}
 @media (prefers-reduced-motion:reduce){{.cover img{{transition:none}}.cover:hover img{{transform:none}}}}
 .logo img,.signature img{{width:100%;height:100%;object-fit:contain}}
-h2{{font-size:12px;font-weight:600;margin-bottom:4px}}
-.kind{{font-weight:500}}
-.services{{color:var(--muted)}}
+h2{{font-size:12px;font-weight:600}}
+.card>div{{display:flex;flex-direction:column;gap:4px;padding:0 6px}}
+.kind{{font-weight:400}}
+.services{{color:var(--muted);padding:0 6px;margin-top:-2px}}
 .empty{{display:flex;align-items:center;justify-content:center;background:var(--slot);color:#5d6567;font-size:11px;text-align:center;overflow:hidden}}
 .empty.on-dark{{color:#fff}}
 .logo.empty span,.signature.empty span{{font-size:9px;line-height:11px;word-break:break-all}}
 .signature.empty{{background:none;border:1px dashed var(--muted)}}
-/* 1374: compact 234px sidebar (also used inside the burger drawer) */
-@media (max-width:1439px){{
-  .page{{grid-template-columns:234px minmax(0,1fr)}}
-  .page>aside{{min-height:520px}}
-  .portrait{{width:69px;height:92px}}
-  .address{{top:116px}}
-  h1{{top:138px;width:194px;font-size:36.562px}}
-  .bio{{top:195px;width:100px}}
-  .pages{{top:195px}}
-  .signature{{left:138px;top:331px;width:76px;height:58px}}
-  .work{{width:194px}}
-  .work b{{display:none}}
-  .work li>div:last-child{{flex:1;min-width:0}}
-  .work li p{{overflow:hidden;text-overflow:ellipsis}}
-  .logo{{width:36px;height:36px}}
-}}
-/* 1140 and narrower: 42px top bar. From 740px: photo, pages, contacts; "Work experience" opens the 234px sidebar under it */
-@media (max-width:1279px){{
+/* 1316 and narrower: 49px top bar (burger + name, three pages) and the 300px menu panel over a dimmed page */
+@media (max-width:1316px){{
   .page{{display:block}}
   .page>aside.side{{display:none}}
-  .topbar{{display:flex;gap:2px;position:sticky;top:0;z-index:30;height:42px;padding:2px 0 0 2px;pointer-events:none}}
-  .topbar .burger,.topbar .thumb,.topbar .tag,.topbar .address{{pointer-events:auto}}
-  .topbar>*{{flex:none}}
-  .burger{{display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:40px;height:40px;border:0;background:var(--ink);cursor:pointer}}
-  .burger::before,.burger::after{{content:"";width:21px;height:1px;background:var(--bg)}}
-  .burger[aria-expanded="true"]::before{{transform:translateY(2.5px) rotate(45deg)}}
-  .burger[aria-expanded="true"]::after{{transform:translateY(-2.5px) rotate(-45deg)}}
-  .burger:focus-visible{{outline:2px solid var(--muted);outline-offset:-4px}}
-  .thumb{{width:40px;height:40px;overflow:hidden}}
-  .thumb img{{width:100%;height:100%;object-fit:cover;object-position:top}}
-  .bar-pages,.topbar>.bar-right{{display:flex;gap:2px}}
-  .topbar .tag{{display:flex;align-items:center;justify-content:center;width:72px;height:40px;background:var(--tag)}}
-  .topbar .tag:hover{{background:var(--tag-hover)}}
-  /* Home / About / CV take all free space; contacts keep 481px and only shrink when pages are down to 86px each (761) */
-  .topbar>.bar-pages{{flex:1 0 262px}}
-  .topbar .bar-pages .tag{{flex:1;width:auto;min-width:0}}
-  .topbar>.bar-right{{flex:0 1 481px;min-width:0}}
-  .bar-right a.tag{{flex:none}}
-  .topbar .bar-work{{flex:1;width:auto;min-width:0;justify-content:flex-start;gap:2px;padding:2px 2px 2px 10px;border:0;font:inherit;font-weight:500;color:var(--ink);cursor:pointer}}
-  .bar-work span{{flex:1;min-width:0;margin-right:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-  .bar-work .logo{{width:36px;height:36px}}
-  .topbar .address{{position:absolute;right:2px;top:44px;padding:2px 4px;background:var(--bg);border:1px solid var(--ink)}}
-  .drawer{{display:block;position:fixed;left:0;top:42px;bottom:0;width:234px;overflow-y:auto;background:var(--bg);z-index:20}}
-  .drawer aside{{position:relative;height:100%;min-height:520px}}
-  .backdrop{{display:block;position:fixed;inset:0;background:rgba(6,6,6,.4);z-index:10}}
-  .info,.about-mid{{top:42px;height:calc(100vh - 42px);height:calc(100dvh - 42px)}}
-}}
-/* narrow phones and 381 / 315: contacts and experience are gone, so the burger appears */
-@media (max-width:739px){{
-  .topbar .burger{{display:flex}}
-  .back{{justify-content:center;width:84px;height:40px}}
-  .topbar>.bar-right{{display:none}}
-  .topbar>.bar-pages{{flex:1;min-width:0}}
-  .bar-pages .tag{{flex:1;width:auto;min-width:0}}
-  .topbar .address{{display:none}}
-  /* open menu (Figma "menu" 279:1542, 315): dimmed page, 40px "Menu" title, 638px white panel.
-     Name and contacts end 14px from the right edge, everything else 20px (as in the mockup) */
+  .topbar{{display:flex;align-items:center;gap:20px;position:sticky;top:0;z-index:30;height:var(--bar);padding:2px;background:var(--bg)}}
+  .bar-left{{display:flex;align-items:center;gap:12px;flex:none}}
+  .burger{{display:flex;align-items:center;justify-content:center;flex:none;width:45px;height:45px;border:0;border-radius:10px;background:var(--ink);color:#fff;cursor:pointer}}
+  .bar-name{{font:600 36px/1 var(--fh);letter-spacing:-.03em;color:inherit;text-decoration:none;white-space:nowrap}}
+  .bar-name .short{{display:none}}
+  .bar-pages{{flex:1;display:flex;gap:2px;min-width:0}}
+  .bar-pages .nav{{flex:1}}
+  .info,.about-mid{{top:var(--bar);height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar))}}
   .menu-open{{overflow:hidden}}
-  .backdrop{{display:none}}
-  .drawer{{top:0;right:0;width:auto;padding:2px;background:rgba(6,6,6,.6);overscroll-behavior:contain;z-index:40}}
-  .menu-title{{display:flex;align-items:center;justify-content:center;height:40px;background:var(--bg);font-weight:500}}
-  .drawer aside{{height:638px;min-height:0;background:var(--bg)}}
-  .drawer aside::before{{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink)}}
-  .drawer .portrait{{width:84px;height:112px}}
-  .drawer h1{{left:auto;right:14px;top:17px;width:auto;font-size:31.096px}}
-  .drawer .social{{right:14px;top:68px}}
-  .drawer .social .tag{{padding:7px}}
-  .drawer .address{{right:14px;top:132px}}
-  .drawer .bio{{top:148px;width:162px}}
-  .drawer .signature{{left:auto;right:20px;top:182px}}
-  .drawer .pages{{left:20px;top:264px;align-items:stretch;gap:2px}}
-  .drawer .pages .tag{{display:flex;align-items:center;justify-content:center;height:40px;background:var(--tag)}}
-  .drawer .pages .tag:hover{{background:var(--tag-hover)}}
-  .drawer .work{{right:20px;bottom:84px;width:auto}}
-  .drawer .work b{{display:inline}}
-  .drawer .logo{{width:44px;height:44px}}
-  .drawer .close{{display:flex;align-items:center;justify-content:center;gap:6px;left:20px;right:20px;bottom:20px;height:40px;padding:2px 4px 2px 7px;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:500;cursor:pointer}}
-  .close:focus-visible{{outline:2px solid var(--muted);outline-offset:2px}}
+  .drawer{{position:fixed;inset:0;z-index:40;background:rgba(6,6,6,.4);display:block}}
+  .drawer aside{{position:absolute;left:50%;top:var(--bar);width:300px;max-width:calc(100% - 4px);height:743px;max-height:calc(100dvh - var(--bar) - 8px);margin-left:-150px;border-radius:30px;background:var(--bg);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}}
+  .drawer aside.side{{display:block}}
+  .in{{position:relative;height:743px}}
+  .in .portrait{{top:80px}}
+  .in h1{{top:212px;font-size:36px;letter-spacing:-.03em}}
+  .in .bio{{top:268px;width:236px}}
+  .in .pages{{top:359px}}
+  .in .signature{{display:none}}
+  .in .work{{bottom:89px}}
+  .in .work b,.in .work .dates{{display:inline}}
+  .in .work .dur{{display:none}}
+  .in .address{{top:56px}}
+  .close{{left:20px;right:20px;bottom:20px;height:45px;display:flex;align-items:center;justify-content:center;gap:6px;padding:14px 15px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:inherit;font-weight:500;cursor:pointer}}
+}}
+@media (max-width:739px){{
+  .bar-name .full{{display:none}}
+  .bar-name .short{{display:inline}}
+}}
+@media (max-width:359px){{
+  .bar-pages .nav{{justify-content:center;padding-inline:4px}}
+  .bar-pages .nav .ic{{display:none}}
 }}
 /* 761: two home columns. Case 761 / 381 / 315: text first, gallery under it (About shares the same component) */
 @media (max-width:999px){{
-  .topbar{{padding-right:2px}}
   .grid{{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .project{{display:block}}
   .project.about{{display:grid}}
@@ -334,7 +326,7 @@ h2{{font-size:12px;font-weight:600;margin-bottom:4px}}
 }}
 /* About, 660-999: the left part stays fixed, only the photos scroll */
 @media (min-width:660px) and (max-width:999px){{
-  .about .info{{position:sticky;height:calc(100vh - 42px);height:calc(100dvh - 42px);overflow-y:auto;padding-bottom:20px}}
+  .about .info{{position:sticky;height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar));overflow-y:auto;padding-bottom:20px}}
 }}
 /* 381 and 315: one column */
 @media (max-width:639px){{
@@ -346,15 +338,11 @@ h2{{font-size:12px;font-weight:600;margin-bottom:4px}}
 <aside class="side">
 {side}</aside>
 <header class="topbar">
-<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"></button>
-{home("thumb")}
-<nav class="bar-pages" aria-label="Pages"><a class="tag home-link" href="#home">Home</a><a class="tag" href="#about">About me</a>{link("",'CV',CV)}</nav>
-<div class="bar-right">{link("","Linkedin",LINKEDIN)}{link("","Dribbble",DRIBBBLE)}{link("","Telegram",TELEGRAM)}{link("","Email",MAIL)}<button class="tag bar-work" type="button" aria-controls="drawer"><span>Work experience</span>{bar_logos}</button></div>
-<p class="address" hidden>{esc(EMAIL)}</p>
+<div class="bar-left"><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer">{ICON_BURGER}</button><a class="bar-name home-link" href="#home" aria-label="{NAME}"><span class="full">{NAME}</span><span class="short" aria-hidden="true">{INITIALS}</span></a></div>
+<nav class="bar-pages" aria-label="Pages"><a class="nav home-link" href="#home">{ICON_HOME}<span>Home</span></a><a class="nav" href="#about">{ICON_ABOUT}<span>About</span></a>{cv_link}</nav>
 </header>
-<div class="backdrop" hidden></div>
-<div class="drawer" id="drawer" hidden><div class="menu-title">Menu</div><aside>
-{side}<button class="close" type="button"><svg width="6" height="6" viewBox="0 0 6 6" aria-hidden="true"><path d="M0 0l6 6M6 0L0 6" stroke="currentColor" fill="none"/></svg>Close menu</button></aside></div>
+<div class="drawer" id="drawer" hidden><aside><div class="in">
+{side}<button class="close" type="button">{ICON_CLOSE}Close Menu</button></div></aside></div>
 <main>
 <div class="grid view" data-view="home">
 {cards}</div>
@@ -365,23 +353,20 @@ h2{{font-size:12px;font-weight:600;margin-bottom:4px}}
 // mailto: can be blocked inside the claude.ai frame, so also reveal the address
 document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){{a.addEventListener('click',function(){{a.closest('aside,header').querySelector('.address').hidden=false}})}});
 // narrow screens: the burger opens the full sidebar
-var burger=document.querySelector('.burger'),drawer=document.getElementById('drawer'),backdrop=document.querySelector('.backdrop');
+var burger=document.querySelector('.burger'),drawer=document.getElementById('drawer');
 var closer=drawer.querySelector('.close');
 function menu(open){{
   var inside=drawer.contains(document.activeElement);
-  drawer.hidden=backdrop.hidden=!open;burger.setAttribute('aria-expanded',open);
+  drawer.hidden=!open;burger.setAttribute('aria-expanded',open);
   document.documentElement.classList.toggle('menu-open',open);
   if(open){{drawer.scrollTop=0;closer.focus({{preventScroll:true}})}}
   else if(inside)burger.focus({{preventScroll:true}});
 }}
 closer.addEventListener('click',function(){{menu(false)}});
 drawer.addEventListener('click',function(e){{if(e.target===drawer)menu(false)}});
-// phone and wider layouts show different menus, so close it when crossing 740px
-matchMedia('(max-width:739px)').addEventListener('change',function(){{menu(false)}});
-document.querySelectorAll('.burger,.bar-work').forEach(function(b){{b.addEventListener('click',function(){{menu(drawer.hidden)}})}});
-backdrop.addEventListener('click',function(){{menu(false)}});
+burger.addEventListener('click',function(){{menu(drawer.hidden)}});
 addEventListener('keydown',function(e){{if(e.key==='Escape')menu(false)}});
-addEventListener('resize',function(){{if(innerWidth>=1280)menu(false)}});
+addEventListener('resize',function(){{if(innerWidth>=1317)menu(false)}});
 drawer.querySelectorAll('.pages a,a.home-link').forEach(function(a){{a.addEventListener('click',function(){{menu(false)}})}});
 // one file, several views: #home, #about and #<project>
 var views=document.querySelectorAll('.view'),current='home',homeY=0;
