@@ -164,8 +164,8 @@ body{{background:var(--bg);color:var(--ink);font:400 12px/17px "Inter Tight",Int
 .topbar,.drawer{{display:none}}
 [hidden]{{display:none!important}}
 .side>*,.in>*{{position:absolute}}
-.address{{left:20px;top:56px;user-select:all;z-index:2;padding:2px 4px;background:var(--bg);border:1px solid var(--ink)}}
-.portrait{{left:50%;top:88px;width:80px;height:108px;margin-left:-40px;border-radius:24px}}
+.address{{left:20px;top:668px;user-select:all;z-index:2;padding:2px 4px;background:var(--bg);border:1px solid var(--ink)}}
+.portrait{{left:50%;top:64px;width:80px;height:108px;margin-left:-40px;border-radius:24px}}
 .portrait,.thumb{{display:block}}
 .portrait img{{width:100%;height:100%;object-fit:cover;border-radius:24px;position:relative}}
 .portrait img.glow{{position:absolute;left:0;top:10px;filter:blur(11px);opacity:.4}}
@@ -175,13 +175,13 @@ body{{background:var(--bg);color:var(--ink);font:400 12px/17px "Inter Tight",Int
 .ic{{flex:none}}
 a.tag:hover,a.nav:hover{{background:var(--tag-hover)}}
 a:focus-visible,button:focus-visible{{outline:2px solid var(--ink);outline-offset:2px}}
-.social{{left:20px;right:20px;top:20px;display:flex;gap:4px}}
-.social .tag{{flex:1}}
-h1{{left:20px;right:20px;top:220px;text-align:center;font:600 36px/1 var(--fh);letter-spacing:-.03em;white-space:nowrap}}
+.social{{left:20px;right:20px;top:632px;display:flex;gap:4px}}
+.social .tag{{flex:1;min-width:0;padding-inline:2px;overflow:hidden;font-size:clamp(10px,4cqw,12px)}}
+h1{{left:20px;right:20px;top:196px;text-align:center;font:600 min(36px,14cqw)/1 var(--fh);letter-spacing:-.03em;white-space:nowrap}}
 h1 a{{color:inherit;text-decoration:none}}
-.bio{{left:50%;top:272px;width:min(168px,calc(100% - 40px));transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;text-align:center}}
-.pages{{left:20px;right:20px;top:509px;display:flex;flex-direction:column;gap:4px}}
-.signature{{left:50%;top:408px;width:80px;height:61px;margin-left:-40px}}
+.bio{{left:50%;top:248px;width:min(168px,calc(100% - 40px));transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;text-align:center}}
+.pages{{left:20px;right:20px;top:485px;display:flex;flex-direction:column;gap:4px}}
+.signature{{left:50%;top:375px;width:80px;height:61px;margin-left:-40px}}
 .work{{left:20px;right:20px;bottom:20px}}
 .work h3{{font:600 15px/18px var(--fh);letter-spacing:.01em;margin-bottom:12px}}
 .work ul{{list-style:none;display:flex;flex-direction:column;gap:10px}}
@@ -194,7 +194,6 @@ h1 a{{color:inherit;text-decoration:none}}
 .work .dur{{color:var(--muted)}}
 .logo{{width:44px;height:44px;flex:none;border-radius:10px;overflow:hidden;background:rgba(111,118,120,.2)}}
 @container (min-width:280px){{
-  h1{{font-size:42.845px;letter-spacing:-.02em}}
   .work b,.work .dates{{display:inline}}
   .work .dur{{display:none}}
 }}
@@ -285,6 +284,7 @@ h2{{font-size:12px;font-weight:600}}
   .drawer aside{{position:absolute;left:50%;top:var(--bar);width:300px;max-width:calc(100% - 4px);height:743px;max-height:calc(100dvh - var(--bar) - 8px);margin-left:-150px;border-radius:30px;background:var(--bg);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}}
   .drawer aside.side{{display:block}}
   .in{{position:relative;height:743px}}
+  .in .social{{top:20px}}
   .in .portrait{{top:80px}}
   .in h1{{top:212px;font-size:36px;letter-spacing:-.03em}}
   .in .bio{{top:268px;width:236px}}
