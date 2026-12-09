@@ -1,7 +1,7 @@
-# Decap CMS settings. Edit the three lines marked TODO, everything else works as is.
+# Decap CMS settings. Repository and site address are already set.
 backend:
   name: github
-  repo: YOUR-GITHUB-LOGIN/YOUR-REPOSITORY   # TODO: e.g. yanbalitski/portfolio
+  repo: YanBalitski/portfolio
   branch: main
   base_url: https://api.netlify.com
   auth_endpoint: auth
@@ -10,8 +10,8 @@ local_backend: true          # lets you run the admin on your computer (see READ
 
 media_folder: img/uploads    # uploaded pictures and videos land here
 public_folder: /img/uploads
-site_url: https://YOUR-SITE.netlify.app      # TODO
-display_url: https://YOUR-SITE.netlify.app   # TODO
+site_url: https://yan-balitski-portfolio.netlify.app
+display_url: https://yan-balitski-portfolio.netlify.app
 show_preview_links: false
 
 collections:
