@@ -251,12 +251,14 @@ main{{min-width:0}}
 .column{{display:flex;flex-direction:column;gap:2px}}
 .photo{{aspect-ratio:377.5/287}}
 .photo.tall{{aspect-ratio:377.5/576}}
+.wide,.square,.photo{{border-radius:10px;overflow:hidden;background:var(--slot)}}
 .wide img,.square img,.photo img,.wide video,.square video,.photo video{{width:100%;height:100%;object-fit:cover;display:block}}
-.cover{{aspect-ratio:377/280;width:100%;overflow:hidden;border-radius:10px;background:var(--slot);transition:border-radius .4s cubic-bezier(.25,.1,.25,1)}}
+.cover{{aspect-ratio:377/280;width:100%;overflow:hidden;border-radius:10px;background:var(--slot)}}
 img{{display:block}}
 .cover img,.portrait img{{width:100%;height:100%;object-fit:cover}}
-@media (hover:hover){{.cover:hover{{border-radius:24px}}}}
-@media (prefers-reduced-motion:reduce){{.cover{{transition:none}}}}
+.cover img{{transition:transform 1.4s cubic-bezier(.25,.1,.25,1)}}
+@media (hover:hover){{.cover:hover img{{transform:scale(1.03)}}}}
+@media (prefers-reduced-motion:reduce){{.cover img{{transition:none}}.cover:hover img{{transform:none}}}}
 .logo img,.signature img{{width:100%;height:100%;object-fit:contain}}
 h2{{font-size:12px;font-weight:600}}
 .card>div{{display:flex;flex-direction:column;gap:4px;padding:0 6px}}
