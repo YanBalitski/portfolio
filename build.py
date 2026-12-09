@@ -100,6 +100,7 @@ def card(work):  # home grid and "Other projects"
     tag, href = ('a', f' href="#{key}"') if key in PROJECTS else ('article','')
     return f'<{tag} class="card"{href}>{slot(COVER.get(key) or key,"cover",title,COVER_BG)}<div><h2>{esc(title)}</h2><p class="kind">{esc(kind)}</p></div>{s}</{tag}>\n'
 cards = ''.join(card(w) for w in works)
+POOL = ''.join('<div data-k="' + w[0] + '">' + card(w) + '</div>' for w in works if w[0] in PROJECTS)  # cards for the random "Other projects"
 jobs = ''
 for j in SITE['jobs']:
     jobs += f'<li>{slot(j["logo"],"logo","")}<div><p><b>{esc(j["company"])}</b> <span>{esc(j["dates"])}</span></p><p>{esc(j["role"])}</p></div></li>'
@@ -353,7 +354,7 @@ h2{{font-size:12px;font-weight:600;margin-bottom:4px}}
 <div class="grid view" data-view="home">
 {cards}</div>
 {"".join(project(k,p) for k,p in PROJECTS.items())}{about()}</main>
-<template id="pool">{"".join("<div data-k=%s>"%chr(34)+k+chr(34)+">"+card(w)+"</div>" if False else "<div data-k=\""+w[0]+"\">"+card(w)+"</div>" for w in works if w[0] in PROJECTS)}</template>
+<template id="pool">{POOL}</template>
 </div>
 <script>
 // mailto: can be blocked inside the claude.ai frame, so also reveal the address
