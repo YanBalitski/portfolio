@@ -32,52 +32,52 @@
   "gallery": [
     {
       "layout": "wide",
-      "image": "",
+      "image": "/img/uploads/1-htp.png",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "",
+      "image": "/img/uploads/2-htp.png",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "",
+      "image": "/img/uploads/3-htp.png",
       "video": ""
     },
     {
       "layout": "wide",
-      "image": "",
+      "image": "/img/uploads/4-htp.png",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "",
+      "image": "/img/uploads/5-htp.png",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "",
+      "image": "/img/uploads/6-htp.png",
       "video": ""
     },
     {
       "layout": "wide",
-      "image": "",
+      "image": "/img/uploads/7-htp.png",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "",
+      "image": "/img/uploads/8-htp.png",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "",
+      "image": "/img/uploads/9-htp.png",
       "video": ""
     },
     {
       "layout": "wide",
-      "image": "",
+      "image": "/img/uploads/10-htp.png",
       "video": ""
     }
   ]
