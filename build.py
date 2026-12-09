@@ -244,7 +244,7 @@ main{{min-width:0}}
 .about-box{{position:relative;width:251px;max-width:100%;background:var(--bg);border:1px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:12px;z-index:1}}
 .about-box section{{display:flex;flex-direction:column;gap:6px}}
 .about-box h3{{font:600 15px/18px var(--fh);letter-spacing:.01em}}
-.about-box i{{position:absolute;width:8px;height:8px;background:var(--bg);border:1px solid var(--ink)}}
+.about-box i{{position:absolute;box-sizing:border-box;width:9px;height:9px;border-radius:2px;background:var(--bg);border:1px solid var(--ink)}}
 .about-box i:nth-of-type(1){{left:-5px;top:-5px}}.about-box i:nth-of-type(2){{right:-5px;top:-5px}}
 .about-box i:nth-of-type(3){{left:-5px;bottom:-5px}}.about-box i:nth-of-type(4){{right:-5px;bottom:-5px}}
 .about .info .rows{{display:none}}
