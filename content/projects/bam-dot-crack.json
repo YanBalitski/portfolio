@@ -8,7 +8,7 @@
     "Game design for iOS",
     "Illustrations"
   ],
-  "cover": "/img/bam-dot-crack.webp",
+  "cover": "/img/uploads/1-video.jpg",
   "studio": "UX Mind",
   "year": "2026",
   "about": [
@@ -39,42 +39,42 @@
   "gallery": [
     {
       "layout": "wide",
-      "image": "/img/bam-dot-crack-hero.webp",
+      "image": "",
+      "video": "/img/uploads/1-video.webm"
+    },
+    {
+      "layout": "square",
+      "image": "/img/uploads/2.png",
       "video": ""
     },
     {
       "layout": "square",
       "image": "",
-      "video": ""
+      "video": "/img/uploads/3-video.webm"
     },
     {
-      "layout": "square",
+      "layout": "wide",
       "image": "",
+      "video": "/img/uploads/4-video.webm"
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": "/img/uploads/video-5.webm"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/6.png",
       "video": ""
     },
     {
       "layout": "wide",
       "image": "",
-      "video": ""
+      "video": "/img/uploads/video-7.webm"
     },
     {
       "layout": "wide",
-      "image": "",
-      "video": ""
-    },
-    {
-      "layout": "wide",
-      "image": "",
-      "video": ""
-    },
-    {
-      "layout": "wide",
-      "image": "",
-      "video": ""
-    },
-    {
-      "layout": "wide",
-      "image": "",
+      "image": "/img/uploads/9.jpg",
       "video": ""
     }
   ]
