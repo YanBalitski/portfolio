@@ -93,6 +93,7 @@ collections:
           - {label: "Link preview picture (Telegram, LinkedIn)", name: share_image, widget: image, required: false}
           - {label: Portrait, name: portrait, widget: image}
           - {label: Signature, name: signature, widget: image}
+          - {label: About big signature, name: about_signature, widget: image, required: false}
           - label: "Two lines under the name"
             name: tagline
             widget: list

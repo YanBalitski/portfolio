@@ -97,5 +97,6 @@
     ]
   },
   "portrait": "/img/portrait.webp",
-  "signature": "/img/signature.svg"
+  "signature": "/img/signature.svg",
+  "about_signature": "/img/signature-large.svg"
 }

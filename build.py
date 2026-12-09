@@ -84,6 +84,7 @@ def about():
     text = ''.join(f'<section><h3>{esc(x["title"])}</h3><p>{esc(x["text"])}</p></section>' for x in SITE['about']['sections'])
     return f'''<div class="project about view" data-view="about" hidden>
 {info('About me','')}
+{slot(SITE.get("about_signature") or "/img/signature-large.svg","sig-big","")}
 <div class="about-mid"><div class="about-box">{text}<i></i><i></i><i></i><i></i></div></div>
 <div class="photos"><div class="column">{col}</div></div>
 </div>
@@ -203,7 +204,11 @@ main{{min-width:0}}
 .about-mid{{grid-column:1;position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;pointer-events:none}}
 .about-box{{pointer-events:auto}}
 .about .photos{{grid-column:2}}
-.about-box{{position:relative;width:251px;max-width:100%;border:1px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:12px}}
+.project.about{{position:relative}}
+.sig-big{{position:absolute;left:.18%;top:66px;width:74.12%;aspect-ratio:860/748;z-index:2;pointer-events:none}}
+.sig-big img{{width:100%;height:100%;object-fit:contain;display:block}}
+.about-mid{{z-index:3}}
+.about-box{{position:relative;width:251px;max-width:100%;background:var(--bg);border:1px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:12px}}
 .about-box section{{display:flex;flex-direction:column;gap:6px}}
 .about-box h3{{font-size:12px;font-weight:600}}
 .about-box i{{position:absolute;width:8px;height:8px;background:var(--bg);border:1px solid var(--ink)}}
@@ -324,6 +329,7 @@ h2{{font-size:12px;font-weight:600;margin-bottom:4px}}
 /* About: photos go under the text only when the white space left and right of the box runs out (251px box + 10px each side + 377px photos + 6px margins) */
 @media (max-width:659px){{
   .project.about{{display:block}}
+  .sig-big{{display:none}}
   .about .info{{position:static;height:auto}}
   .about-mid{{position:static;height:auto;display:flex;padding:20px 2px 38px;pointer-events:auto}}
 }}
