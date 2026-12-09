@@ -1,4 +1,5 @@
 dist/
-index.html
+/index.html
 __pycache__/
 node_modules/
+.netlify
