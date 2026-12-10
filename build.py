@@ -156,7 +156,7 @@ page = f'''<title>{esc(SITE['title'])}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&display=swap">
 <style>
 /* Figma "Home": sidebar 177-300px next to 1140px of content; from 1316 down a 49px top bar (1140 / 761 / 381) and the 300px menu panel. Single light theme. */
-:root{{--bg:#fff;--ink:#060606;--muted:#6f7678;--tag:rgba(111,118,120,.1);--tag-hover:rgba(111,118,120,.2);--slot:#f1f1f2;--bar:49px;--fh:"Big Shoulders","Big Shoulders Display","Arial Narrow",Impact,sans-serif;color-scheme:light}}
+:root{{--bg:#fff;--ink:#060606;--muted:#6f7678;--tag:#f1f1f2;--tag-hover:rgba(111,118,120,.2);--slot:#f1f1f2;--bar:49px;--fh:"Big Shoulders","Big Shoulders Display","Arial Narrow",Impact,sans-serif;color-scheme:light}}
 *{{box-sizing:border-box;margin:0;padding:0}}
 body{{background:var(--bg);color:var(--ink);font:400 12px/17px "Inter Tight",Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}}
 .page{{display:grid;grid-template-columns:clamp(177px,calc(100vw - 1140px),300px) minmax(0,1fr);align-items:start}}
@@ -279,17 +279,19 @@ h2{{font-size:12px;font-weight:600}}
   .bar-name .short{{display:none}}
   .bar-pages{{flex:1;display:flex;gap:2px;min-width:0}}
   .bar-pages .nav{{flex:1}}
+  .grid{{padding-top:0}}
+  .gallery,.photos{{padding-top:0}}
   .info,.about-mid{{top:var(--bar);height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar))}}
   .menu-open{{overflow:hidden}}
   .drawer{{position:fixed;inset:0;z-index:40;background:rgba(6,6,6,.4);display:block}}
-  .drawer aside{{position:absolute;left:50%;top:var(--bar);width:300px;max-width:calc(100% - 4px);height:743px;max-height:calc(100dvh - var(--bar) - 8px);margin-left:-150px;border-radius:30px;background:var(--bg);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}}
+  .drawer aside{{position:absolute;left:50%;top:var(--bar);width:300px;max-width:calc(100% - 4px);height:749px;max-height:calc(100dvh - var(--bar) - 8px);margin-left:-150px;border-radius:30px;background:var(--bg);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}}
   .drawer aside.side{{display:block}}
-  .in{{position:relative;height:743px}}
-  .in .social{{top:20px}}
-  .in .portrait{{top:80px}}
-  .in h1{{top:212px;font-size:36px;letter-spacing:-.03em}}
-  .in .bio{{top:268px;width:236px}}
-  .in .pages{{top:359px}}
+  .in{{position:relative;height:749px}}
+  .in .portrait{{top:32px}}
+  .in h1{{top:164px;font-size:36px;letter-spacing:-.03em}}
+  .in .bio{{top:216px;width:172px;gap:8px}}
+  .in .pages{{top:333px}}
+  .in .social{{top:480px}}
   .in .signature{{display:none}}
   .in .work{{bottom:89px}}
   .in .work b,.in .work .dates{{display:inline}}
