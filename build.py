@@ -133,13 +133,32 @@ NAME = esc(SITE['name']); INITIALS = ''.join(w[0] for w in SITE['name'].split()[
 LINKEDIN = SITE['links']['linkedin']; DRIBBBLE = SITE['links']['dribbble']; TELEGRAM = SITE['links']['telegram']
 EMAIL = SITE['links']['email']; MAIL = 'mailto:' + EMAIL; CV = SITE['links']['cv']
 cv_link = f'<a class="nav" href="{CV}" target="_blank" rel="noopener noreferrer">{ICON_CV}<span>CV</span></a>'
+
+def sig_draw():  # signature that is "written" by a brush: ink shape revealed through an animated pen-stroke mask
+    p = 'img/signature-strokes.json'
+    if src_of(SITE["signature"]) != 'img/signature.svg' or not os.path.exists(p): return None
+    strokes = json.load(open(p))
+    tot = sum(s['len'] for s in strokes) or 1
+    DUR, LIFT, t, ps = 3.2, 0.02, 0.0, []
+    for s in strokes:
+        d = DUR * s['len'] / tot
+        t += LIFT if s['lift'] else 0
+        ps.append(f'<path d="{s["d"]}" pathLength="1" style="animation-delay:calc(var(--sd) + {t:.3f}s);animation-duration:{d:.3f}s"/>')
+        t += d
+    return f'<div class="signature sigdraw" role="img" aria-label="Signature"><svg viewBox="0 0 101 77" aria-hidden="true"><mask id="sigm" maskUnits="userSpaceOnUse" x="-2" y="-2" width="105" height="81">{"".join(ps)}</mask><g mask="url(#sigm)"><use href="#sigink"/></g></svg></div>'
+def sig_ink():
+    s = open('img/signature.svg').read()
+    ds = re.findall(r' d="([^"]+)"', s)
+    ds = [re.sub(r'-?\d+\.\d+', lambda m: ('%.2f' % float(m.group())).rstrip('0').rstrip('.'), d) for d in ds]
+    return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="sigink" fill="#000">' + ''.join(f'<path d="{d}"/>' for d in ds) + '</g></defs></svg>'
+SIGDRAW = sig_draw()
 side = f'''{home("portrait")}
 <nav class="social" aria-label="Contacts">{link("","Linkedin",LINKEDIN)}{link("","Email",MAIL)}{link("","Telegram",TELEGRAM)}</nav>
 <p class="address" hidden>{esc(EMAIL)}</p>
 <h1><a class="home-link" href="#home">{NAME}</a></h1>
 <div class="bio">{"".join("<p>"+esc(t)+"</p>" for t in SITE["tagline"])}</div>
 <nav class="pages" aria-label="Pages"><a class="nav home-link" href="#home">{ICON_HOME}<span>Home</span></a><a class="nav" href="#about">{ICON_ABOUT}<span>About</span></a>{cv_link}</nav>
-{slot(SITE["signature"],"signature","Signature")}
+{SIGDRAW or slot(SITE["signature"],"signature","Signature")}
 <section class="work"><h3>Work experience</h3><ul>{jobs}</ul></section>
 '''
 page = f'''<title>{esc(SITE['title'])}</title>
@@ -182,6 +201,11 @@ h1 a{{color:inherit;text-decoration:none}}
 .bio{{left:50%;top:248px;width:min(168px,calc(100% - 40px));transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;text-align:center}}
 .pages{{left:20px;right:20px;top:485px;display:flex;flex-direction:column;gap:4px}}
 .signature{{left:50%;top:375px;width:80px;height:61px;margin-left:-40px}}
+.sigdraw{{--sd:1.1s}}
+.sigdraw svg{{display:block;width:100%;height:100%;overflow:visible}}
+.sigdraw mask path{{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;animation:sigd linear forwards}}
+@keyframes sigd{{to{{stroke-dashoffset:0}}}}
+@media (prefers-reduced-motion:reduce){{.sigdraw mask path{{animation:none;stroke-dashoffset:0}}}}
 .work{{left:20px;right:20px;bottom:20px}}
 .work h3{{font:600 15px/18px var(--fh);letter-spacing:.01em;margin-bottom:12px}}
 .work ul{{list-style:none;display:flex;flex-direction:column;gap:10px}}
@@ -336,6 +360,7 @@ h2{{font-size:12px;font-weight:600}}
   .grid,.more-list{{grid-template-columns:minmax(0,1fr)}}
 }}
 </style>
+{sig_ink() if SIGDRAW else ""}
 <div class="curtain" id="curtain" aria-hidden="true"><span class="pct" id="pct">0%</span></div>
 <div class="page">
 <aside class="side">
