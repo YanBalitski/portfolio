@@ -154,8 +154,8 @@ def sig_ink(uid, svg_file):
     ds = [re.sub(r'-?\d+\.\d+', lambda m: ('%.2f' % float(m.group())).rstrip('0').rstrip('.'), d) for d in ds]
     return f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="ink{uid}" fill="#000">' + ''.join(f'<path d="{d}"/>' for d in ds) + '</g></defs></svg>'
 SIGDRAW = sig_draw(SITE["signature"], 'img/signature-strokes.json', 's', 'img/signature.svg', 'signature', (101, 77), 3.0)
-SIGBIG = sig_draw(SITE.get("about_signature") or "/img/signature-large.svg", 'img/signature-large-strokes.json', 'b', 'img/signature-large.svg', 'sig-big', (860, 748), 3.4)
-SIGINK = (sig_ink('s', 'img/signature.svg') if SIGDRAW else '') + (sig_ink('b', 'img/signature-large.svg') if SIGBIG else '')
+SIGBIG = None  # About signature is static (animation was tried and reverted)
+SIGINK = (sig_ink('s', 'img/signature.svg') if SIGDRAW else '') + ''
 side = f'''{home("portrait")}
 <nav class="social" aria-label="Contacts">{link("","Linkedin",LINKEDIN)}{link("","Email",MAIL)}{link("","Telegram",TELEGRAM)}</nav>
 <p class="address" hidden>{esc(EMAIL)}</p>
