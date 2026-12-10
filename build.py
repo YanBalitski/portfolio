@@ -108,7 +108,7 @@ def about():
     text = ''.join(f'<section><h3>{esc(x["title"])}</h3><p>{esc(x["text"])}</p></section>' for x in SITE['about']['sections'])
     return f'''<div class="project about view" data-view="about" hidden>
 {info('About me','')}
-<div class="about-mid">{slot(SITE.get("about_signature") or "/img/signature-large.svg","sig-big","")}<div class="about-box">{text}<i></i><i></i><i></i><i></i></div></div>
+<div class="about-mid">{SIGBIG or slot(SITE.get("about_signature") or "/img/signature-large.svg","sig-big","")}<div class="about-box">{text}<i></i><i></i><i></i><i></i></div></div>
 <div class="photos"><div class="column">{col}</div></div>
 </div>
 '''
@@ -134,24 +134,28 @@ LINKEDIN = SITE['links']['linkedin']; DRIBBBLE = SITE['links']['dribbble']; TELE
 EMAIL = SITE['links']['email']; MAIL = 'mailto:' + EMAIL; CV = SITE['links']['cv']
 cv_link = f'<a class="nav" href="{CV}" target="_blank" rel="noopener noreferrer">{ICON_CV}<span>CV</span></a>'
 
-def sig_draw():  # signature that is "written" by a brush: ink shape revealed through an animated pen-stroke mask
-    p = 'img/signature-strokes.json'
-    if src_of(SITE["signature"]) != 'img/signature.svg' or not os.path.exists(p): return None
-    strokes = json.load(open(p))
+def sig_draw(src, strokes_file, uid, svg_file, cls, vb, dur):
+    # signature that is "written" by a brush: the ink shape is revealed through an animated pen-stroke mask
+    if src_of(src) != svg_file or not os.path.exists(strokes_file): return None
+    data = json.load(open(strokes_file)); strokes = data['strokes']
     tot = sum(s['len'] for s in strokes) or 1
-    DUR, LIFT, t, ps = 3.0, 0.02, 0.0, []
+    LIFT, t, ps = 0.02, 0.0, []
     for s in strokes:
-        d = DUR * s['len'] / tot
+        d = dur * s['len'] / tot
         t += 0.3 if s.get('gap') else (LIFT if s['lift'] else 0)
-        ps.append(f'<path d="{s["d"]}" pathLength="1" style="animation-delay:calc(var(--sd) + {t:.3f}s);animation-duration:{d:.3f}s"/>')
+        ps.append(f'<path d="{s["d"]}" pathLength="1" style="animation-delay:{t:.3f}s;animation-duration:{d:.3f}s"/>')
         t += d
-    return f'<div class="signature sigdraw" role="img" aria-label="Signature"><svg viewBox="0 0 101 77" aria-hidden="true"><mask id="sigm" maskUnits="userSpaceOnUse" x="-2" y="-2" width="105" height="81">{"".join(ps)}</mask><g mask="url(#sigm)"><use href="#sigink"/></g></svg></div>'
-def sig_ink():
-    s = open('img/signature.svg').read()
+    w, h = vb
+    return (f'<div class="{cls} sigdraw" style="--sw:{data["w"]}" role="img" aria-label="Signature"><svg viewBox="0 0 {w} {h}" aria-hidden="true">'
+            f'<mask id="m{uid}" maskUnits="userSpaceOnUse" x="{-w*.03:.1f}" y="{-h*.03:.1f}" width="{w*1.06:.1f}" height="{h*1.06:.1f}">{"".join(ps)}</mask><g mask="url(#m{uid})"><use href="#ink{uid}"/></g></svg></div>')
+def sig_ink(uid, svg_file):
+    s = open(svg_file).read()
     ds = re.findall(r' d="([^"]+)"', s)
     ds = [re.sub(r'-?\d+\.\d+', lambda m: ('%.2f' % float(m.group())).rstrip('0').rstrip('.'), d) for d in ds]
-    return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="sigink" fill="#000">' + ''.join(f'<path d="{d}"/>' for d in ds) + '</g></defs></svg>'
-SIGDRAW = sig_draw()
+    return f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="ink{uid}" fill="#000">' + ''.join(f'<path d="{d}"/>' for d in ds) + '</g></defs></svg>'
+SIGDRAW = sig_draw(SITE["signature"], 'img/signature-strokes.json', 's', 'img/signature.svg', 'signature', (101, 77), 3.0)
+SIGBIG = sig_draw(SITE.get("about_signature") or "/img/signature-large.svg", 'img/signature-large-strokes.json', 'b', 'img/signature-large.svg', 'sig-big', (860, 748), 3.4)
+SIGINK = (sig_ink('s', 'img/signature.svg') if SIGDRAW else '') + (sig_ink('b', 'img/signature-large.svg') if SIGBIG else '')
 side = f'''{home("portrait")}
 <nav class="social" aria-label="Contacts">{link("","Linkedin",LINKEDIN)}{link("","Email",MAIL)}{link("","Telegram",TELEGRAM)}</nav>
 <p class="address" hidden>{esc(EMAIL)}</p>
@@ -161,7 +165,8 @@ side = f'''{home("portrait")}
 {SIGDRAW or slot(SITE["signature"],"signature","Signature")}
 <section class="work"><h3>Work experience</h3><ul>{jobs}</ul></section>
 '''
-page = f'''<title>{esc(SITE['title'])}</title>
+page = f'''<meta charset="utf-8">
+<title>{esc(SITE['title'])}</title>
 <meta name="description" content="{attr(SITE['description'])}">
 <meta property="og:title" content="{attr(SITE['title'])}">
 <meta property="og:description" content="{attr(SITE['description'])}">
@@ -201,12 +206,11 @@ h1 a{{color:inherit;text-decoration:none}}
 .bio{{left:50%;top:248px;width:min(168px,calc(100% - 40px));transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;text-align:center}}
 .pages{{left:20px;right:20px;top:485px;display:flex;flex-direction:column;gap:4px}}
 .signature{{left:50%;top:375px;width:80px;height:61px;margin-left:-40px}}
-.sigdraw{{--sd:0s}}
 .sigdraw svg{{display:block;width:100%;height:100%;overflow:visible}}
-.sigdraw mask path{{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1}}
-.go .sigdraw mask path{{animation:sigd linear forwards}}
+.sigdraw mask path{{fill:none;stroke:#fff;stroke-width:var(--sw,3.2);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1}}
+.go .signature mask path,.goa .sig-big mask path{{animation:sigd linear forwards}}
 @keyframes sigd{{to{{stroke-dashoffset:0}}}}
-@media (prefers-reduced-motion:reduce){{.sigdraw mask path,.go .sigdraw mask path{{animation:none;stroke-dashoffset:0}}}}
+@media (prefers-reduced-motion:reduce){{.sigdraw mask path,.go .signature mask path,.goa .sig-big mask path{{animation:none;stroke-dashoffset:0}}}}
 .work{{left:20px;right:20px;bottom:20px}}
 .work h3{{font:600 15px/18px var(--fh);letter-spacing:.01em;margin-bottom:12px}}
 .work ul{{list-style:none;display:flex;flex-direction:column;gap:10px}}
@@ -361,7 +365,7 @@ h2{{font-size:12px;font-weight:600}}
   .grid,.more-list{{grid-template-columns:minmax(0,1fr)}}
 }}
 </style>
-{sig_ink() if SIGDRAW else ""}<noscript><style>.sigdraw mask path{{stroke-dashoffset:0}}</style></noscript>
+{SIGINK}<noscript><style>.sigdraw mask path{{stroke-dashoffset:0}}</style></noscript>
 <div class="curtain" id="curtain" aria-hidden="true"><span class="pct" id="pct">0%</span></div>
 <div class="page">
 <aside class="side">
@@ -426,8 +430,8 @@ function wait(ms){{return new Promise(function(r){{setTimeout(r,ms)}})}}
 // while the curtain is up the page scrollbar is hidden (it would show as a grey strip on the right); the width is kept so nothing shifts
 function lock(on){{var d=document.documentElement,b=document.body;if(on){{var w=innerWidth-d.clientWidth;d.style.overflow='hidden';b.style.paddingRight=w+'px'}}else{{d.style.overflow='';b.style.paddingRight=''}}}}
 lock(true);
-function reveal(){{document.documentElement.classList.add('go');setC('above',true);return wait(720).then(function(){{curtain.className='curtain below quiet idle';lock(false)}})}}
-function cover(){{lock(true);curtain.className='curtain below quiet';void curtain.offsetWidth;setC('cover',true);return wait(720)}}
+function reveal(){{document.documentElement.classList.add('go','goa');setC('above',true);return wait(720).then(function(){{curtain.className='curtain below quiet idle';lock(false)}})}}
+function cover(){{document.documentElement.classList.remove('goa');lock(true);curtain.className='curtain below quiet';void curtain.offsetWidth;setC('cover',true);return wait(720)}}
 // if the new page still has images to load, the percentage runs in the middle of the curtain
 function loadWait(){{
   return wait(60).then(function(){{

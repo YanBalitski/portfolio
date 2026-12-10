@@ -5,11 +5,12 @@ import numpy as np
 from PIL import Image
 from skimage.morphology import skeletonize
 from skimage.measure import approximate_polygon
-PNG = sys.argv[1]            # signature rendered at 8x on white
-K = 8.0
+PNG = sys.argv[1]            # signature rendered on white, K pixels per viewBox unit
+K = float(sys.argv[2]); OUT = sys.argv[3]
 ink = np.array(Image.open(PNG).convert('L')) < 128
 sk = skeletonize(ink)
 H, W = sk.shape
+F = W/808.0                    # group rules / start points are written for the 808px-wide render
 pts = set(zip(*np.nonzero(sk)))
 N8 = [(-1,-1),(-1,0),(-1,1),(0,-1),(0,1),(1,-1),(1,0),(1,1)]
 def nb(p): return [(p[0]+a,p[1]+b) for a,b in N8 if (p[0]+a,p[1]+b) in pts]
@@ -51,7 +52,7 @@ for e in edges:
     L=elen(e)
     ends=[e['a'],e['b']]
     spur=any(n is None or len(clusters[n])==1 and deg[clusters[n][0]]==1 for n in ends)
-    if spur and L<14 and not (e['a']==e['b']): continue
+    if spur and L<14*F and not (e['a']==e['b']): continue
     keep.append(e)
 edges=keep
 # orient + order: greedy pen walk, one group (= one "symbol") at a time, in the order a person signs it
@@ -60,7 +61,7 @@ def ang(p,q): return math.atan2(q[0]-p[0],q[1]-p[1])
 def centroid(e):
     a=np.mean(e['pts'],axis=0); return a[1],a[0]          # (x, y) in 8x pixels
 def group(e):
-    x,y=centroid(e)
+    x,y=centroid(e); x/=F; y*=616.0/H
     if 540<x<670 and 255<y<450: return 4                   # little "JP" symbol
     if x>=475 and y>140: return 3                          # hook + big loop with the arrow
     if x<235 or (x<300 and y>180): return 1                # left symbol (loop, long diagonals, squiggle, curl)
@@ -69,7 +70,7 @@ STARTS={1:(165,15),2:(350,338),3:(185,452),4:(310,565)}    # (y,x) where the pen
 order=[]
 for g in (1,2,3,4):
     todo={i for i,e in enumerate(edges) if group(e)==g}
-    sy,sx=STARTS[g]
+    sy,sx=STARTS[g]; sy*=F; sx*=F
     cur=None
     while todo:
         if cur is None:   # touch down at the start point
@@ -107,10 +108,11 @@ for g in (1,2,3,4):
 # leftover pixels (closed loops without nodes) are ignored; coverage is checked by the caller
 out=[]
 for o in order:
-    poly=approximate_polygon(np.array(o['pts'],float),1.2)
+    poly=approximate_polygon(np.array(o['pts'],float),1.2*F)
     poly=[(round(float(x)/K,2),round(float(y)/K,2)) for y,x in poly]
     d='M'+' L'.join(f'{x} {y}' for x,y in poly)
     L=sum(math.dist(poly[i],poly[i+1]) for i in range(len(poly)-1))
     out.append({'d':d,'len':round(L,2),'lift':o['lift'],'gap':bool(o.get('gap'))})
-json.dump(out,open('img/signature-strokes.json','w'))
+w=round(1.9*ink.sum()/sk.sum()/K,2)
+json.dump({'w':w,'strokes':out},open(OUT,'w'))
 print(len(out),'strokes, total length',round(sum(o['len'] for o in out),1))
