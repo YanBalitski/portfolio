@@ -201,11 +201,12 @@ h1 a{{color:inherit;text-decoration:none}}
 .bio{{left:50%;top:248px;width:min(168px,calc(100% - 40px));transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;text-align:center}}
 .pages{{left:20px;right:20px;top:485px;display:flex;flex-direction:column;gap:4px}}
 .signature{{left:50%;top:375px;width:80px;height:61px;margin-left:-40px}}
-.sigdraw{{--sd:1.1s}}
+.sigdraw{{--sd:0s}}
 .sigdraw svg{{display:block;width:100%;height:100%;overflow:visible}}
-.sigdraw mask path{{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;animation:sigd linear forwards}}
+.sigdraw mask path{{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1}}
+.go .sigdraw mask path{{animation:sigd linear forwards}}
 @keyframes sigd{{to{{stroke-dashoffset:0}}}}
-@media (prefers-reduced-motion:reduce){{.sigdraw mask path{{animation:none;stroke-dashoffset:0}}}}
+@media (prefers-reduced-motion:reduce){{.sigdraw mask path,.go .sigdraw mask path{{animation:none;stroke-dashoffset:0}}}}
 .work{{left:20px;right:20px;bottom:20px}}
 .work h3{{font:600 15px/18px var(--fh);letter-spacing:.01em;margin-bottom:12px}}
 .work ul{{list-style:none;display:flex;flex-direction:column;gap:10px}}
@@ -360,7 +361,7 @@ h2{{font-size:12px;font-weight:600}}
   .grid,.more-list{{grid-template-columns:minmax(0,1fr)}}
 }}
 </style>
-{sig_ink() if SIGDRAW else ""}
+{sig_ink() if SIGDRAW else ""}<noscript><style>.sigdraw mask path{{stroke-dashoffset:0}}</style></noscript>
 <div class="curtain" id="curtain" aria-hidden="true"><span class="pct" id="pct">0%</span></div>
 <div class="page">
 <aside class="side">
@@ -425,7 +426,7 @@ function wait(ms){{return new Promise(function(r){{setTimeout(r,ms)}})}}
 // while the curtain is up the page scrollbar is hidden (it would show as a grey strip on the right); the width is kept so nothing shifts
 function lock(on){{var d=document.documentElement,b=document.body;if(on){{var w=innerWidth-d.clientWidth;d.style.overflow='hidden';b.style.paddingRight=w+'px'}}else{{d.style.overflow='';b.style.paddingRight=''}}}}
 lock(true);
-function reveal(){{setC('above',true);return wait(720).then(function(){{curtain.className='curtain below quiet idle';lock(false)}})}}
+function reveal(){{document.documentElement.classList.add('go');setC('above',true);return wait(720).then(function(){{curtain.className='curtain below quiet idle';lock(false)}})}}
 function cover(){{lock(true);curtain.className='curtain below quiet';void curtain.offsetWidth;setC('cover',true);return wait(720)}}
 // if the new page still has images to load, the percentage runs in the middle of the curtain
 function loadWait(){{
