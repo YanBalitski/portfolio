@@ -488,5 +488,12 @@ os.makedirs('dist', exist_ok=True)
 open('dist/index.html','w').write(page)
 for d in ('img','admin'):
     if os.path.isdir(d): shutil.copytree(d, 'dist/'+d, dirs_exist_ok=True)
+if os.environ.get('CF_PAGES'):  # building on Cloudflare Pages: point the admin panel at our own GitHub login (functions/api/*)
+    origin = os.environ.get('SITE_URL') or os.environ.get('CF_PAGES_URL') or ''
+    p = 'dist/admin/config.yml'
+    c = open(p).read()
+    c = c.replace('base_url: https://api.netlify.com', 'base_url: ' + origin).replace('auth_endpoint: auth', 'auth_endpoint: api/auth')
+    c = re.sub(r'^(site_url|display_url): .*$', lambda m: m.group(1) + ': ' + origin, c, flags=re.M)
+    open(p, 'w').write(c)
 for f in glob.glob('favicon/*'): shutil.copy(f, 'dist/')
 print('built', len(page), 'bytes;', len(PROJECTS), 'case pages;', len(works), 'cards')
