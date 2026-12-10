@@ -139,10 +139,10 @@ def sig_draw():  # signature that is "written" by a brush: ink shape revealed th
     if src_of(SITE["signature"]) != 'img/signature.svg' or not os.path.exists(p): return None
     strokes = json.load(open(p))
     tot = sum(s['len'] for s in strokes) or 1
-    DUR, LIFT, t, ps = 3.2, 0.02, 0.0, []
+    DUR, LIFT, t, ps = 3.0, 0.02, 0.0, []
     for s in strokes:
         d = DUR * s['len'] / tot
-        t += LIFT if s['lift'] else 0
+        t += 0.3 if s.get('gap') else (LIFT if s['lift'] else 0)
         ps.append(f'<path d="{s["d"]}" pathLength="1" style="animation-delay:calc(var(--sd) + {t:.3f}s);animation-duration:{d:.3f}s"/>')
         t += d
     return f'<div class="signature sigdraw" role="img" aria-label="Signature"><svg viewBox="0 0 101 77" aria-hidden="true"><mask id="sigm" maskUnits="userSpaceOnUse" x="-2" y="-2" width="105" height="81">{"".join(ps)}</mask><g mask="url(#sigm)"><use href="#sigink"/></g></svg></div>'

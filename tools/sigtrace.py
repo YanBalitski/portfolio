@@ -54,47 +54,56 @@ for e in edges:
     if spur and L<14 and not (e['a']==e['b']): continue
     keep.append(e)
 edges=keep
-# orient + order: greedy pen walk
+# orient + order: greedy pen walk, one group (= one "symbol") at a time, in the order a person signs it
 def ends_xy(e): return [cent[e['a']], e['pts'][-1] if e['b'] is None else cent[e['b']]]
-left=min(range(len(edges)), key=lambda i: min(p[1]+0.6*p[0] for p in ends_xy(edges[i])))  # upper-left start, like a pen
-todo=set(range(len(edges))); order=[]
-def start_point(e,rev): return (e['pts'][-1] if rev else e['pts'][0])
 def ang(p,q): return math.atan2(q[0]-p[0],q[1]-p[1])
-cur=None; curdir=None
-first=left
-e=edges[first]; xs=[e['pts'][0][1], e['pts'][-1][1]]
-rev = xs[1] < xs[0]
-while todo:
-    if cur is None:
-        i=first; e=edges[i]; rev= (e['pts'][-1][1]+0.6*e['pts'][-1][0]) < (e['pts'][0][1]+0.6*e['pts'][0][0])
-    else:
-        # candidates touching current node
-        cands=[]
-        for i in todo:
-            e=edges[i]
-            if e['a']==cur_node: cands.append((i,False))
-            if e['b']==cur_node: cands.append((i,True))
-        if cands:
-            def turn(c):
-                i,r=c; pp=edges[i]['pts']; pp=pp[::-1] if r else pp
-                a=ang(pp[0],pp[min(8,len(pp)-1)]); d=abs((a-curdir+math.pi)%(2*math.pi)-math.pi); return d
-            i,rev=min(cands,key=turn)
-        else:  # pen lift: nearest start, bias to the right of current x
+def centroid(e):
+    a=np.mean(e['pts'],axis=0); return a[1],a[0]          # (x, y) in 8x pixels
+def group(e):
+    x,y=centroid(e)
+    if 540<x<670 and 255<y<450: return 4                   # little "JP" symbol
+    if x>=475 and y>140: return 3                          # hook + big loop with the arrow
+    if x<235 or (x<300 and y>180): return 1                # left symbol (loop, long diagonals, squiggle, curl)
+    return 2                                               # star / "A"
+STARTS={1:(165,15),2:(350,338),3:(185,452),4:(310,565)}    # (y,x) where the pen touches down
+order=[]
+for g in (1,2,3,4):
+    todo={i for i,e in enumerate(edges) if group(e)==g}
+    sy,sx=STARTS[g]
+    cur=None
+    while todo:
+        if cur is None:   # touch down at the start point
             best=None
             for i in todo:
-                e=edges[i]
                 for r in (False,True):
-                    s=start_point(e,r); d=math.dist(s,cur)+ (0.5*max(0,cur[1]-s[1]))
+                    pp=edges[i]['pts'][::-1] if r else edges[i]['pts']
+                    d=math.dist(pp[0],(sy,sx))
                     if best is None or d<best[0]: best=(d,i,r)
-            _,i,rev=best
-    e=edges[i]; pp=e['pts'][::-1] if rev else e['pts']
-    todo.discard(i)
-    order.append({'pts':pp,'lift':cur is None or math.dist(pp[0],cur)>3})
-    cur=pp[-1]; end_node = e['a'] if rev else e['b']
-    cur_node=end_node
-    curdir=ang(pp[max(0,len(pp)-9)],pp[-1]); 
-    if end_node is None: cur_node=-1
-    if cur is None: break
+            _,i,rev=best; lift=True
+        else:
+            cands=[]
+            for i in todo:
+                e=edges[i]
+                if e['a']==cur_node: cands.append((i,False))
+                if e['b']==cur_node and e['a']!=e['b']: cands.append((i,True))
+            if cands:
+                def turn(c):
+                    i,r=c; pp=edges[i]['pts']; pp=pp[::-1] if r else pp
+                    a=ang(pp[0],pp[min(8,len(pp)-1)]); return abs((a-curdir+math.pi)%(2*math.pi)-math.pi)
+                i,rev=min(cands,key=turn); lift=False
+            else:  # pen lift: next closest start; group 1 is signed top to bottom
+                best=None
+                for i in todo:
+                    for r in (False,True):
+                        s=(edges[i]['pts'][::-1] if r else edges[i]['pts'])[0]
+                        d=math.dist(s,cur)+(0.35*max(0,cur[0]-s[0]) if g==1 else 0.5*max(0,cur[1]-s[1]))
+                        if best is None or d<best[0]: best=(d,i,r)
+                _,i,rev=best; lift=True
+        e=edges[i]; pp=e['pts'][::-1] if rev else e['pts']; todo.discard(i)
+        order.append({'pts':pp,'lift':lift,'gap':cur is None and g>1 and len(order)>0 and order[-1].get('g')!=g,'g':g})
+        cur=pp[-1]; cur_node=e['a'] if rev else e['b']
+        if cur_node is None: cur_node=-1
+        curdir=ang(pp[max(0,len(pp)-9)],pp[-1])
 # leftover pixels (closed loops without nodes) are ignored; coverage is checked by the caller
 out=[]
 for o in order:
@@ -102,6 +111,6 @@ for o in order:
     poly=[(round(float(x)/K,2),round(float(y)/K,2)) for y,x in poly]
     d='M'+' L'.join(f'{x} {y}' for x,y in poly)
     L=sum(math.dist(poly[i],poly[i+1]) for i in range(len(poly)-1))
-    out.append({'d':d,'len':round(L,2),'lift':o['lift']})
+    out.append({'d':d,'len':round(L,2),'lift':o['lift'],'gap':bool(o.get('gap'))})
 json.dump(out,open('img/signature-strokes.json','w'))
 print(len(out),'strokes, total length',round(sum(o['len'] for o in out),1))
