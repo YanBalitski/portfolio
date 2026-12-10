@@ -431,28 +431,31 @@ function wait(ms){{return new Promise(function(r){{setTimeout(r,ms)}})}}
 function lock(on){{var d=document.documentElement,b=document.body;if(on){{var w=innerWidth-d.clientWidth;d.style.overflow='hidden';b.style.paddingRight=w+'px'}}else{{d.style.overflow='';b.style.paddingRight=''}}}}
 lock(true);
 function reveal(){{document.documentElement.classList.add('go','goa');setC('above',true);return wait(720).then(function(){{curtain.className='curtain below quiet idle';lock(false)}})}}
-function cover(){{document.documentElement.classList.remove('goa');lock(true);curtain.className='curtain below quiet';void curtain.offsetWidth;setC('cover',true);return wait(720)}}
-// if the new page still has images to load, the percentage runs in the middle of the curtain
-function loadWait(){{
-  return wait(60).then(function(){{
-    var imgs=[].filter.call(document.images,function(i){{var r=i.getBoundingClientRect();return i.offsetParent!==null&&r.top<innerHeight*1.5}});
-    var total=imgs.length,left=function(){{return imgs.filter(function(i){{return !i.complete}}).length}};
-    if(!left())return;
-    curtain.classList.remove('quiet');pct.textContent='0%';
-    return new Promise(function(done){{
-      var t0=performance.now(),shown=0;
-      (function tick(now){{
-        var target=(total-left())/total*100,el=now-t0;
-        if(el>6000)target=100;
-        shown=Math.max(0,Math.min(target,shown+Math.max(1.2,(target-shown)*.2)));
-        pct.textContent=Math.floor(shown)+'%';
-        if(shown>=99.9){{pct.textContent='100%';wait(200).then(done);return}}
-        requestAnimationFrame(tick);
-      }})(t0);
-    }}).then(function(){{curtain.classList.add('quiet')}});
-  }});
+function cover(){{document.documentElement.classList.remove('goa');lock(true);curtain.className='curtain below quiet';void curtain.offsetWidth;setC('shut',true);return wait(720)}}
+// preload: everything of the page that is about to open (all its pictures and videos, not only the first screen) + fonts.
+// The black curtain shows the real progress and only lifts when it is loaded (or after a safety timeout).
+function media(){{return [].slice.call(document.querySelectorAll('img,video')).filter(function(m){{return !m.closest('[hidden]')}})}}
+function boost(list){{list.forEach(function(m){{if(m.tagName==='IMG'){{if(m.loading==='lazy')m.loading='eager'}}else if(m.preload!=='auto'){{m.preload='auto'}}}})}}
+function isReady(m){{return m.tagName==='VIDEO'?(m.readyState>=2||!!m.error):m.complete}}
+function progress(minMs,capMs){{
+  var list=media(),fontsOk=!document.fonts,shown=0,t0=performance.now();
+  boost(list);
+  if(document.fonts)document.fonts.ready.then(function(){{fontsOk=true}});
+  curtain.classList.remove('quiet');pct.textContent='0%';
+  return new Promise(function(done){{
+    (function tick(now){{
+      var el=now-t0,ready=list.filter(isReady).length+(fontsOk?1:0),target=Math.min(ready/(list.length+1)*100,el/minMs*100);
+      if(el>capMs)target=100;
+      shown=Math.max(0,Math.min(target,shown+Math.max(.5,(target-shown)*.15)));
+      pct.textContent=Math.floor(shown)+'%';
+      if(shown>=99.9){{pct.textContent='100%';wait(250).then(done);return}}
+      requestAnimationFrame(tick);
+    }})(t0);
+  }}).then(function(){{curtain.classList.add('quiet')}});
 }}
-function go(fn){{if(busy)return;busy=true;cover().then(function(){{fn();return loadWait()}}).then(reveal).then(function(){{busy=false}})}}
+// after the first page is shown, quietly load the pictures of all other pages too, so later switches are instant
+function prefetchRest(){{setTimeout(function(){{boost([].slice.call(document.querySelectorAll('.view[hidden] img,.view[hidden] video')))}},500)}}
+function go(fn){{if(busy)return;busy=true;cover().then(function(){{fn();return wait(60)}}).then(function(){{return progress(600,8000)}}).then(reveal).then(function(){{busy=false}})}}
 document.addEventListener('click',function(e){{
   var a=e.target.closest&&e.target.closest('a[href^="#"]');
   if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
@@ -462,22 +465,8 @@ document.addEventListener('click',function(e){{
   go(function(){{ours=true;location.hash=h;menu(false);route()}});
 }});
 addEventListener('hashchange',function(){{if(ours){{ours=false;return}}go(function(){{menu(false);route()}})}});
-// preloader: percentage follows the images in the first screen (and fonts), never faster than ~1.1s
-(function(){{
-  var imgs=[].filter.call(document.images,function(i){{var r=i.getBoundingClientRect();return i.offsetParent!==null&&r.top<innerHeight*1.5}});
-  var t0=performance.now(),shown=0,fontsOk=!document.fonts,done=false;
-  if(document.fonts)document.fonts.ready.then(function(){{fontsOk=true}});
-  function ratio(){{var n=imgs.filter(function(i){{return i.complete}}).length+(fontsOk?1:0);return n/(imgs.length+1)}}
-  function tick(now){{
-    var el=now-t0,target=Math.min(ratio()*100,el/1100*100);
-    if(el>7000)target=100;
-    shown=Math.max(0,Math.min(target,shown+Math.max(.4,(target-shown)*.15)));
-    pct.textContent=Math.floor(shown)+'%';
-    if(shown>=99.9&&!done){{done=true;pct.textContent='100%';wait(300).then(function(){{busy=true;return reveal()}}).then(function(){{busy=false}});return}}
-    requestAnimationFrame(tick);
-  }}
-  requestAnimationFrame(tick);
-}})();
+// first load: the curtain is already up; wait for all pictures of the opening page and the fonts, then lift it
+progress(1100,9000).then(function(){{busy=true;return reveal()}}).then(function(){{busy=false;prefetchRest()}});
 // Home always opens the main page at the top (Back keeps the previous position)
 document.querySelectorAll('.home-link').forEach(function(a){{a.addEventListener('click',function(){{homeY=0;if(current==='home')scrollTo(0,0)}})}});
 </script>
