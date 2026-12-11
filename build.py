@@ -323,7 +323,7 @@ h2{{font-size:12px;font-weight:600}}
   .in{{position:relative;height:749px}}
   .in .portrait{{top:32px}}
   .in h1{{top:164px;font-size:36px;letter-spacing:-.03em}}
-  .in .bio{{top:216px;width:min(240px,calc(100% - 40px));gap:8px}}
+  .in .bio{{top:216px;width:min(226px,calc(100% - 40px));gap:8px}}
   .in .bio p{{text-wrap:balance}}
   .in .pages{{top:333px}}
   .in .social{{top:480px}}
