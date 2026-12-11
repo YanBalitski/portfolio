@@ -203,8 +203,8 @@ a:focus-visible,button:focus-visible{{outline:2px solid var(--ink);outline-offse
 .social .tag{{flex:1;min-width:0;padding-inline:2px;overflow:hidden;font-size:clamp(10px,4cqw,12px)}}
 h1{{left:20px;right:20px;top:196px;text-align:center;font:600 min(36px,14cqw)/1 var(--fh);letter-spacing:-.03em;white-space:nowrap}}
 h1 a{{color:inherit;text-decoration:none}}
-.bio{{left:50%;top:248px;width:min(168px,calc(100% - 40px));transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;text-align:center}}
-.bio p{{text-wrap:pretty}}
+.bio{{left:50%;top:248px;width:min(226px,calc(100% - 40px));transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;text-align:center}}
+.bio p{{text-wrap:balance}}
 .pages{{left:20px;right:20px;top:485px;display:flex;flex-direction:column;gap:4px}}
 .signature{{left:50%;top:375px;width:80px;height:61px;margin-left:-40px}}
 .sigdraw svg{{display:block;width:100%;height:100%;overflow:visible}}
