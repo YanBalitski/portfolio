@@ -312,8 +312,12 @@ h2{{font-size:12px;font-weight:600}}
   .gallery,.photos{{padding-top:0}}
   .info,.about-mid{{top:var(--bar);height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar))}}
   .menu-open{{overflow:hidden}}
-  .drawer{{position:fixed;inset:0;z-index:40;background:rgba(6,6,6,.4);display:block}}
-  .drawer aside{{position:absolute;left:50%;top:var(--bar);width:300px;max-width:calc(100% - 4px);height:749px;max-height:calc(100dvh - var(--bar) - 8px);margin-left:-150px;border-radius:30px;background:var(--bg);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}}
+  .drawer{{position:fixed;inset:0;z-index:40;background:rgba(6,6,6,0);display:block;transition:background-color .7s cubic-bezier(.76,0,.24,1)}}
+  .drawer.show{{background:rgba(6,6,6,.4)}}
+  .drawer[hidden]{{display:none}}
+  .drawer aside{{position:absolute;left:50%;top:var(--bar);width:300px;max-width:calc(100% - 4px);height:749px;max-height:calc(100dvh - var(--bar) - 8px);margin-left:-150px;border-radius:30px;background:var(--bg);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;transform:translate3d(0,-120%,0);transition:transform .7s cubic-bezier(.76,0,.24,1);will-change:transform}}
+  .drawer.show aside{{transform:translate3d(0,0,0)}}
+  @media (prefers-reduced-motion:reduce){{.drawer,.drawer aside{{transition-duration:.01s}}}}
   .drawer aside.side{{display:block}}
   .in{{position:relative;height:749px}}
   .in .portrait{{top:32px}}
@@ -388,16 +392,20 @@ document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){{a.addEventL
 // narrow screens: the burger opens the full sidebar
 var burger=document.querySelector('.burger'),drawer=document.getElementById('drawer');
 var closer=drawer.querySelector('.close');
+var menuT=0;
+// the menu comes down from the top with the same motion as the loader curtain, and goes back up the same way
 function menu(open){{
-  var inside=drawer.contains(document.activeElement);
-  drawer.hidden=!open;burger.setAttribute('aria-expanded',open);
+  var inside=drawer.contains(document.activeElement),shown=drawer.classList.contains('show');
+  if(open===shown&&(open||drawer.hidden))return;
+  clearTimeout(menuT);
+  burger.setAttribute('aria-expanded',open);
   document.documentElement.classList.toggle('menu-open',open);
-  if(open){{drawer.scrollTop=0;closer.focus({{preventScroll:true}})}}
-  else if(inside)burger.focus({{preventScroll:true}});
+  if(open){{drawer.hidden=false;drawer.scrollTop=0;void drawer.offsetWidth;drawer.classList.add('show');closer.focus({{preventScroll:true}})}}
+  else{{drawer.classList.remove('show');menuT=setTimeout(function(){{drawer.hidden=true}},innerWidth>=1317?0:720);if(inside)burger.focus({{preventScroll:true}})}}
 }}
 closer.addEventListener('click',function(){{menu(false)}});
 drawer.addEventListener('click',function(e){{if(e.target===drawer)menu(false)}});
-burger.addEventListener('click',function(){{menu(drawer.hidden)}});
+burger.addEventListener('click',function(){{menu(!drawer.classList.contains('show'))}});
 addEventListener('keydown',function(e){{if(e.key==='Escape')menu(false)}});
 addEventListener('resize',function(){{if(innerWidth>=1317)menu(false)}});
 drawer.querySelectorAll('.pages a,a.home-link').forEach(function(a){{a.addEventListener('click',function(){{menu(false)}})}});
