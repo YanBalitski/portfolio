@@ -290,7 +290,7 @@ img{{display:block}}
 @media (prefers-reduced-motion:reduce){{.cover img{{transition:none}}.cover:hover img{{transform:none}}}}
 .logo img,.signature img{{width:100%;height:100%;object-fit:contain}}
 h2{{font-size:12px;font-weight:600}}
-.card>div{{display:flex;flex-direction:column;gap:4px;padding:0 6px}}
+.card>div:not(.cover){{display:flex;flex-direction:column;gap:4px;padding:0 6px}}
 .kind{{font-weight:400}}
 .services{{color:var(--muted);padding:0 6px;margin-top:-2px}}
 .empty{{display:flex;align-items:center;justify-content:center;background:var(--slot);color:#5d6567;font-size:11px;text-align:center;overflow:hidden}}
