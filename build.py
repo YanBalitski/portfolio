@@ -232,7 +232,7 @@ h1 a{{color:inherit;text-decoration:none}}
 .curtain.below{{transform:translate3d(0,105%,0)}}
 .curtain.above{{transform:translate3d(0,-105%,0)}}
 .curtain.idle{{visibility:hidden}}
-.curtain .pct{{font-size:19px;line-height:24px;font-weight:700;font-variant-numeric:tabular-nums;transition:opacity .25s}}
+.curtain .pct{{position:absolute;left:0;right:0;top:50%;margin-top:-12px;text-align:center;font-size:19px;line-height:24px;font-weight:700;font-variant-numeric:tabular-nums;transition:opacity .25s;will-change:transform,opacity;transform:translateZ(0);-webkit-font-smoothing:antialiased}}
 .curtain.quiet .pct{{opacity:0}}
 @media (prefers-reduced-motion:reduce){{.curtain.anim{{transition-duration:.01s}}}}
 main{{min-width:0}}
@@ -426,6 +426,7 @@ route();
 // ---- curtain: preloader (real progress of the images in view) and page-to-page transition ----
 var curtain=document.getElementById('curtain'),pct=document.getElementById('pct'),busy=false,ours=false;
 function setC(c,anim){{curtain.className='curtain'+(anim?' anim':'')+' '+c+' quiet'}}
+var lastPct=-1;function setPct(n){{if(n!==lastPct){{lastPct=n;pct.textContent=n+'%'}}}}
 function wait(ms){{return new Promise(function(r){{setTimeout(r,ms)}})}}
 // while the curtain is up the page scrollbar is hidden (it would show as a grey strip on the right); the width is kept so nothing shifts
 function lock(on){{var d=document.documentElement,b=document.body;if(on){{var w=innerWidth-d.clientWidth;d.style.overflow='hidden';b.style.paddingRight=w+'px'}}else{{d.style.overflow='';b.style.paddingRight=''}}}}
@@ -441,14 +442,14 @@ function progress(minMs,capMs){{
   var list=media(),fontsOk=!document.fonts,shown=0,t0=performance.now();
   boost(list);
   if(document.fonts)document.fonts.ready.then(function(){{fontsOk=true}});
-  curtain.classList.remove('quiet');pct.textContent='0%';
+  curtain.classList.remove('quiet');lastPct=-1;setPct(0);
   return new Promise(function(done){{
     (function tick(now){{
       var el=now-t0,ready=list.filter(isReady).length+(fontsOk?1:0),target=Math.min(ready/(list.length+1)*100,el/minMs*100);
       if(el>capMs)target=100;
       shown=Math.max(0,Math.min(target,shown+Math.max(.5,(target-shown)*.15)));
-      pct.textContent=Math.floor(shown)+'%';
-      if(shown>=99.9){{pct.textContent='100%';wait(250).then(done);return}}
+      setPct(Math.floor(shown));
+      if(shown>=99.9){{setPct(100);wait(250).then(done);return}}
       requestAnimationFrame(tick);
     }})(t0);
   }}).then(function(){{curtain.classList.add('quiet')}});
