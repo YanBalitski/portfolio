@@ -199,14 +199,14 @@ body{{background:var(--bg);color:var(--ink);font:400 12px/17px "Inter Tight",Int
 .ic{{flex:none}}
 a.tag:hover,a.nav:hover{{background:var(--tag-hover)}}
 a:focus-visible,button:focus-visible{{outline:2px solid var(--ink);outline-offset:2px}}
-.social{{left:20px;right:20px;top:632px;display:flex;gap:4px}}
+.social{{left:20px;right:20px;top:624px;display:flex;gap:4px}}
 .social .tag{{flex:1;min-width:0;padding-inline:2px;overflow:hidden;font-size:clamp(10px,4cqw,12px)}}
 h1{{left:20px;right:20px;top:196px;text-align:center;font:600 min(36px,14cqw)/1 var(--fh);letter-spacing:-.03em;white-space:nowrap}}
 h1 a{{color:inherit;text-decoration:none}}
-.bio{{left:50%;top:248px;width:min(226px,calc(100% - 40px));transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;text-align:center}}
+.bio{{left:50%;top:248px;width:min(194px,calc(100% - 40px));transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;text-align:center}}
 .bio p{{text-wrap:balance}}
-.pages{{left:20px;right:20px;top:485px;display:flex;flex-direction:column;gap:4px}}
-.signature{{left:50%;top:375px;width:80px;height:61px;margin-left:-40px}}
+.pages{{left:20px;right:20px;top:477px;display:flex;flex-direction:column;gap:4px}}
+.signature{{left:50%;top:348px;width:80px;height:61px;margin-left:-40px}}
 .sigdraw svg{{display:block;width:100%;height:100%;overflow:visible}}
 .sigdraw mask path{{fill:none;stroke:#fff;stroke-width:var(--sw,3.2);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1}}
 .go .signature mask path,.goa .sig-big mask path{{animation:sigd linear forwards}}
@@ -316,17 +316,17 @@ h2{{font-size:12px;font-weight:600}}
   .drawer{{position:fixed;inset:0;z-index:40;background:rgba(6,6,6,0);display:block;transition:background-color .7s cubic-bezier(.76,0,.24,1)}}
   .drawer.show{{background:rgba(6,6,6,.4)}}
   .drawer[hidden]{{display:none}}
-  .drawer aside{{position:absolute;left:50%;top:var(--bar);width:300px;max-width:calc(100% - 4px);height:749px;max-height:calc(100dvh - var(--bar) - 8px);margin-left:-150px;border-radius:30px;background:var(--bg);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;transform:translate3d(0,-120%,0);transition:transform .7s cubic-bezier(.76,0,.24,1);will-change:transform}}
+  .drawer aside{{position:absolute;left:50%;top:var(--bar);width:300px;max-width:calc(100% - 4px);height:748px;max-height:calc(100dvh - var(--bar) - 8px);margin-left:-150px;border-radius:30px;background:var(--bg);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;transform:translate3d(0,-120%,0);transition:transform .7s cubic-bezier(.76,0,.24,1);will-change:transform}}
   .drawer.show aside{{transform:translate3d(0,0,0)}}
   @media (prefers-reduced-motion:reduce){{.drawer,.drawer aside{{transition-duration:.01s}}}}
   .drawer aside.side{{display:block}}
-  .in{{position:relative;height:749px}}
+  .in{{position:relative;height:748px}}
   .in .portrait{{top:32px}}
   .in h1{{top:164px;font-size:36px;letter-spacing:-.03em}}
-  .in .bio{{top:216px;width:min(226px,calc(100% - 40px));gap:8px}}
+  .in .bio{{top:216px;width:194px}}
   .in .bio p{{text-wrap:balance}}
-  .in .pages{{top:333px}}
-  .in .social{{top:480px}}
+  .in .pages{{top:324px}}
+  .in .social{{top:471px}}
   .in .signature{{display:none}}
   .in .work{{bottom:89px}}
   .in .work b,.in .work .dates{{display:inline}}
