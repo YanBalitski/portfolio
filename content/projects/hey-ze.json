@@ -1,11 +1,22 @@
 {
   "title": "Hey·Zé - Design for a Soft Skincare Line",
   "order": 15,
-  "page": false,
+  "page": true,
   "what": "Design Concept",
   "services": [
     "Branding",
+    "Packaging Design",
     "Website"
   ],
-  "cover": "/img/uploads/hey·zé-design-for-a-soft-skincare-line.jpg"
+  "cover": "/img/uploads/hey·zé-design-for-a-soft-skincare-line.jpg",
+  "studio": "DIGI.CO",
+  "year": "2026",
+  "about": [
+    "Hey·Zé is a conceptual skincare brand built around the idea that care should feel like a warm greeting. The identity combines a refined typographic style, soft gradient auras and a minimal visual language to create a calm, weightless feel. The concept extends across brand identity, packaging and website design, bringing a consistent experience to every touchpoint — from the first hello to everyday skincare rituals."
+  ],
+  "scope": [
+    "Branding",
+    "Packaging Design",
+    "Website"
+  ]
 }

@@ -1,10 +1,24 @@
 {
-  "title": "Storing money and executing transaction",
+  "title": "Storing Money and Executing Transaction",
   "order": 11,
-  "page": false,
+  "page": true,
   "what": "Design Concept",
   "services": [
     "Mobile app design"
   ],
-  "cover": "/img/uploads/storing-money-and-executing-transaction.jpg"
+  "cover": "/img/uploads/storing-money-and-executing-transaction.jpg",
+  "studio": "At home",
+  "year": "2026",
+  "about": [
+    "I’ve been noticing that mobile apps in the finance world are starting to feel kind of faceless and all the same. Everyone’s so focused on standardizing everything, but honestly? I think that’s totally the wrong approach. So yeah, this concept was born out of that. Bold moves in a space where pretty much everyone’s too scared to step out of line."
+  ],
+  "scope": [
+    "Mobile app design"
+  ],
+  "links": [
+    {
+      "label": "dribbble shot",
+      "url": "https://dribbble.com/shots/27331848-Storing-money-and-executing-transaction-Mobile-app-design"
+    }
+  ]
 }

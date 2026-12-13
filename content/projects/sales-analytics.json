@@ -1,11 +1,20 @@
 {
   "title": "Sales Analytics Dashboard",
   "order": 13,
-  "page": false,
+  "page": true,
   "what": "Design Concept",
   "services": [
     "SaaS Design",
     "Animation"
   ],
-  "cover": "/img/uploads/sales-analytics-dashboard.jpg"
+  "cover": "/img/uploads/sales-analytics-dashboard.jpg",
+  "studio": "DIGI.CO",
+  "year": "2026",
+  "about": [
+    "Meet Salient, a sales analytics dashboard designed to make complex data easy to read and act on. Analytics screens often show everything and explain nothing. For Salient, we rebuilt the experience around one question: what does the user need to notice first?"
+  ],
+  "scope": [
+    "SaaS Design",
+    "Animation"
+  ]
 }

@@ -1,11 +1,20 @@
 {
   "title": "Vault - Wealth Management Dashboard",
   "order": 14,
-  "page": false,
+  "page": true,
   "what": "Design Concept",
   "services": [
     "SaaS Design",
     "Animation"
   ],
-  "cover": "/img/uploads/vault-wealth-management-dashboard.jpg"
+  "cover": "/img/uploads/vault-wealth-management-dashboard.jpg",
+  "studio": "DIGI.CO",
+  "year": "2026",
+  "about": [
+    "Vault is a concept for a private wealth management dashboard. It is not an existing product. The main screen puts one number first, a net worth of $4.82M, and then breaks it down into five asset classes, so a big portfolio reads in a few seconds. Each asset class is a tall card filled with dots, where one dot equals $10K. Empty slots show the scale, so cards compare like bars. Below them, a goal tracker, monthly changes, upcoming payments and an advisor review keep the next steps in one place. All the numbers add up across the screen."
+  ],
+  "scope": [
+    "SaaS Design",
+    "Animation"
+  ]
 }
