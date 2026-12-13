@@ -1,12 +1,34 @@
 {
   "title": "TactNib - Targets and a shooting analysis app",
   "order": 4,
-  "page": false,
+  "page": true,
   "what": "Website",
   "services": [
     "UX Review",
     "Website redesign",
     "Mobile version"
   ],
-  "cover": "/img/uploads/tactnib-targets-and-a-shooting-analysis-app.webp"
+  "cover": "/img/uploads/tactnib-targets-and-a-shooting-analysis-app.webp",
+  "studio": "UX Mind",
+  "year": "2025",
+  "about": [
+    "TactNib is a platform for shooting enthusiasts that combines target tracking, shooting performance analysis and target sales. The client needed a complete website redesign and a new visual direction that could scale across the brand and mobile app."
+  ],
+  "scope": [
+    "UX Review",
+    "Website redesign",
+    "Mobile version"
+  ],
+  "role": [
+    "I reviewed the existing website, reworked its structure and storytelling around user goals, redesigned the presentation of app features and introduced UI animation concepts. I also designed desktop and mobile layouts."
+  ],
+  "links": [
+    {
+      "label": "tactnib.com",
+      "url": "https://tactnib.com/"
+    }
+  ],
+  "outcome": [
+    "Delivered a redesigned website and a new visual direction, creating a foundation for a more engaging product presentation and future brand expansion."
+  ]
 }

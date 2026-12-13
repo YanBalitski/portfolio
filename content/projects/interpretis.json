@@ -1,7 +1,7 @@
 {
   "title": "Interpretis - An AI management App",
   "order": 5,
-  "page": false,
+  "page": true,
   "what": "Branding",
   "services": [
     "Discovery",
@@ -9,5 +9,28 @@
     "Key of visual",
     "Tone of voice"
   ],
-  "cover": "/img/uploads/interpretis-an-ai-management-app.webp"
+  "cover": "/img/uploads/interpretis-an-ai-management-app.webp",
+  "studio": "UX Mind",
+  "year": "2026",
+  "about": [
+    "Interpretis is a platform that connects AI agents with Meta Ads, allowing them to manage advertising accounts through a secure, controlled layer. The brand needed a distinctive identity that communicates trust, simplicity and the connection between AI and Meta."
+  ],
+  "scope": [
+    "Discovery",
+    "Logo",
+    "Key of visual",
+    "Tone of voice"
+  ],
+  "role": [
+    "I researched the product, competitors and audience, then developed the logo and visual identity around the concept of a bridge. I extended the visual language across digital touchpoints and created a brand guideline."
+  ],
+  "links": [
+    {
+      "label": "interpretis.ai",
+      "url": "https://interpretis.ai/"
+    }
+  ],
+  "outcome": [
+    "Created a distinctive brand identity built around the idea of a safe connection between AI and Meta, providing a consistent visual foundation for future brand and product development."
+  ]
 }
