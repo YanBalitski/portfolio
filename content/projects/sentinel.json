@@ -16,5 +16,23 @@
   "scope": [
     "SaaS Design",
     "Animation"
+  ],
+  "gallery": [
+    {
+      "layout": "wide",
+      "video": "/img/uploads/video-sentinel-shot.mp4"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/2-sentinel.jpg"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/3-sentinel.jpg"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/4-sentinel.jpg"
+    }
   ]
 }
