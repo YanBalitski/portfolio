@@ -16,5 +16,23 @@
   "scope": [
     "SaaS Design",
     "Animation"
+  ],
+  "gallery": [
+    {
+      "layout": "wide",
+      "video": "/img/uploads/1-video-vault.mp4"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/2-vault.jpg"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/3-vault.jpg"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/4-vault.jpg"
+    }
   ]
 }
