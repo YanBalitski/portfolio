@@ -39,13 +39,11 @@
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/3-orbit.jpg",
-      "video": ""
+      "image": "/img/uploads/3-orbit.jpg"
     },
     {
       "layout": "wide",
-      "image": "",
-      "video": "/img/uploads/4-orbit.jpg"
+      "image": "/img/uploads/4-orbit.jpg"
     }
   ]
 }
