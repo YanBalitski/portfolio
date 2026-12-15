@@ -1,13 +1,13 @@
 {
   "title": "Sales Analytics Dashboard",
-  "order": 13,
+  "order": 14,
   "page": true,
   "what": "Design Concept",
   "services": [
     "SaaS Design",
     "Animation"
   ],
-  "cover": "/img/uploads/sales-analytics-dashboard.jpg",
+  "cover": "/img/uploads/sales-analytics-dashboard.webp",
   "studio": "DIGI.CO",
   "year": "2026",
   "about": [
@@ -20,7 +20,7 @@
   "gallery": [
     {
       "layout": "wide",
-      "image": "/img/uploads/1-salient.jpg"
+      "image": "/img/uploads/1-salient.webp"
     },
     {
       "layout": "wide",
@@ -28,11 +28,11 @@
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/3-salient.jpg"
+      "image": "/img/uploads/3-salient.webp"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/4-salient.jpg"
+      "image": "/img/uploads/4-salient.webp"
     }
   ]
 }

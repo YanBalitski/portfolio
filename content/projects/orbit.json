@@ -1,13 +1,13 @@
 {
   "title": "Orbit - Satellite Fleet Operations Dashboard",
-  "order": 10,
+  "order": 13,
   "page": true,
   "what": "Design Concept",
   "services": [
     "SaaS Design",
     "Animation"
   ],
-  "cover": "/img/uploads/orbit-satellite-fleet-operations-dashboard.jpg",
+  "cover": "/img/uploads/orbit-satellite-fleet-operations-dashboard.webp",
   "studio": "DIGI.CO",
   "year": "2026",
   "about": [
@@ -34,16 +34,16 @@
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/2-orbit.jpg",
+      "image": "/img/uploads/2-orbit.webp",
       "video": ""
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/3-orbit.jpg"
+      "image": "/img/uploads/3-orbit.webp"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/4-orbit.jpg"
+      "image": "/img/uploads/4-orbit.webp"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "title": "Hey·Zé - Design for a Soft Skincare Line",
-  "order": 15,
+  "order": 3,
   "page": true,
   "what": "Design Concept",
   "services": [
@@ -8,7 +8,7 @@
     "Packaging Design",
     "Website"
   ],
-  "cover": "/img/uploads/hey·zé-design-for-a-soft-skincare-line.jpg",
+  "cover": "/img/uploads/hey·zé-design-for-a-soft-skincare-line.webp",
   "studio": "DIGI.CO",
   "year": "2026",
   "about": [
@@ -22,7 +22,7 @@
   "gallery": [
     {
       "layout": "wide",
-      "image": "/img/uploads/1-hz.jpg"
+      "image": "/img/uploads/1-hz.webp"
     },
     {
       "layout": "wide",
@@ -34,27 +34,27 @@
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/4-hz.jpg"
+      "image": "/img/uploads/4-hz.webp"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/5-hz.jpg"
+      "image": "/img/uploads/5-hz.webp"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/6-hz.jpg"
+      "image": "/img/uploads/6-hz.webp"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/7-hz.jpg"
+      "image": "/img/uploads/7-hz.webp"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/8-hz.jpg"
+      "image": "/img/uploads/8-hz.webp"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/9-hz.jpg"
+      "image": "/img/uploads/9-hz.webp"
     }
   ]
 }

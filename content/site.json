@@ -18,15 +18,15 @@
   },
   "jobs": [
     {
-      "logo": "/img/logo-uxmind.png",
-      "bar_logo": "/img/logo-uxmind.png",
+      "logo": "/img/logo-uxmind.webp",
+      "bar_logo": "/img/logo-uxmind.webp",
       "company": "UX MIND",
       "dates": "Oct 2022 - Oct 2026",
       "role": "UX/UI Designer - Lead Designer"
     },
     {
-      "logo": "/img/logo-imedia.png",
-      "bar_logo": "/img/logo-imedia-bar.png",
+      "logo": "/img/logo-imedia.webp",
+      "bar_logo": "/img/logo-imedia-bar.webp",
       "company": "iMedia SLTNS",
       "dates": "Feb 2021 - Nov 2022",
       "role": "UX/UI Designer"
@@ -50,51 +50,51 @@
     "photos": [
       {
         "size": "tall",
-        "image": "/img/uploads/01.jpg"
+        "image": "/img/uploads/01.webp"
       },
       {
         "size": "short",
-        "image": "/img/uploads/02.jpg"
+        "image": "/img/uploads/02.webp"
       },
       {
         "size": "short",
-        "image": "/img/uploads/03.jpg"
+        "image": "/img/uploads/03.webp"
       },
       {
         "size": "tall",
-        "image": "/img/uploads/04.jpg"
+        "image": "/img/uploads/04.webp"
       },
       {
         "size": "short",
-        "image": "/img/uploads/05.jpg"
+        "image": "/img/uploads/05.webp"
       },
       {
         "size": "short",
-        "image": "/img/uploads/06.jpg"
+        "image": "/img/uploads/06.webp"
       },
       {
         "size": "short",
-        "image": "/img/uploads/07.jpg"
+        "image": "/img/uploads/07.webp"
       },
       {
         "size": "short",
-        "image": "/img/uploads/08.jpg"
+        "image": "/img/uploads/08.webp"
       },
       {
         "size": "tall",
-        "image": "/img/uploads/09.jpg"
+        "image": "/img/uploads/09.webp"
       },
       {
         "size": "short",
-        "image": "/img/uploads/10.jpg"
+        "image": "/img/uploads/10.webp"
       },
       {
         "size": "short",
-        "image": "/img/uploads/11.jpg"
+        "image": "/img/uploads/11.webp"
       },
       {
         "size": "tall",
-        "image": "/img/uploads/12.jpg"
+        "image": "/img/uploads/12.webp"
       }
     ]
   }

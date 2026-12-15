@@ -23,9 +23,9 @@ def media(item, cls, alt):  # one gallery / photo block: video, image, or an emp
         return f'<div class="{cls}"><video src="{attr(src_of(item["video"]))}"{poster} autoplay muted loop playsinline preload="metadata"></video></div>'
     if src_of(item.get('image')): return slot(item['image'], cls, alt)
     return f'<div class="{cls} blank"></div>'
-ICON_HOME='<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18l-9-15z"/></svg>'
-ICON_ABOUT='<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4.7 0-7.4 3-7.4 5.5 0 2.5 1.5 6 3 7.5 1 1 2.5 2 4.4 2s3.4-1 4.4-2c1.5-1.5 3-5 3-7.5C19.4 6 16.7 3 12 3z"/><path d="M8 11l2 1M16 11l-2 1M11 17a2.5 2.5 0 0 0 2 0"/></svg>'
-ICON_CV='<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 17h6M9 13h6"/></svg>'
+ICON_HOME='<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.163 2.168l8.021 5.828c.694.504.984 1.397.719 2.212l-3.064 9.43a1.978 1.978 0 0 1-1.881 1.367h-9.916a1.978 1.978 0 0 1-1.881-1.367l-3.064-9.43a1.978 1.978 0 0 1 .719-2.212l8.021-5.828a1.978 1.978 0 0 1 2.326 0z"/></svg>'
+ICON_ABOUT='<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17a2.5 2.5 0 0 0 2 0"/><path d="M12 3c-4.664 0-7.396 2.331-7.862 5.595a11.816 11.816 0 0 0 2 8.592a10.777 10.777 0 0 0 3.199 3.064c1.666 1 3.664 1 5.33 0a10.777 10.777 0 0 0 3.199-3.064a11.89 11.89 0 0 0 2-8.592c-.466-3.265-3.198-5.595-7.862-5.595z"/><path d="M8 11l2 2"/><path d="M16 11l-2 2"/></svg>'
+ICON_CV='<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1-2-2v-14a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 17h6"/><path d="M9 13h6"/></svg>'
 ICON_BURGER='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>'
 ICON_CLOSE='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
 MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec']
@@ -83,7 +83,7 @@ def project(key,p):
     if p.get('what'): rows += row('What',f'<p>{esc(p["what"])}</p>')
     if p.get('about'): rows += row('About Project',paras(p['about']))
     if p.get('scope'): rows += row('Scope','<p>'+'<br>'.join(esc(x) for x in p['scope'])+'</p>')
-    role = p.get('role') or (['The Playmaker'] if p.get('what')=='Design Concept' else None)  # every concept
+    role = p.get('role')  # concepts have no My Role row
     if role: rows += row('My Role',paras(role))  # between Scope and Links, same text container as About Project
     if p.get('links'): rows += row('Links',''.join(f'<a href="{attr(u)}" target="_blank" rel="noopener noreferrer">{esc(n)}</a>' for n,u in p['links']))
     if p.get('outcome'): rows += row('Outcome',paras(p['outcome']))

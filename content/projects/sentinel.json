@@ -1,13 +1,13 @@
 {
   "title": "Sentinel - Fraud Detection Dashboard",
-  "order": 12,
+  "order": 11,
   "page": true,
   "what": "Design Concept",
   "services": [
     "SaaS Design",
     "Animation"
   ],
-  "cover": "/img/uploads/sentine-fraud-detection-dashboard.jpg",
+  "cover": "/img/uploads/sentine-fraud-detection-dashboard.webp",
   "studio": "DIGI.CO",
   "year": "2026",
   "about": [
@@ -24,15 +24,15 @@
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/2-sentinel.jpg"
+      "image": "/img/uploads/2-sentinel.webp"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/3-sentinel.jpg"
+      "image": "/img/uploads/3-sentinel.webp"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/4-sentinel.jpg"
+      "image": "/img/uploads/4-sentinel.webp"
     }
   ]
 }

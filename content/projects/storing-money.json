@@ -1,12 +1,12 @@
 {
   "title": "Storing Money and Executing Transaction",
-  "order": 11,
+  "order": 12,
   "page": true,
   "what": "Design Concept",
   "services": [
     "Mobile app design"
   ],
-  "cover": "/img/uploads/storing-money-and-executing-transaction.jpg",
+  "cover": "/img/uploads/storing-money-and-executing-transaction.webp",
   "studio": "At home",
   "year": "2026",
   "about": [
@@ -24,11 +24,11 @@
   "gallery": [
     {
       "layout": "wide",
-      "image": "/img/uploads/1-storing-money-app.jpg"
+      "image": "/img/uploads/1-storing-money-app.webp"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/2-storing-money-app.jpg"
+      "image": "/img/uploads/2-storing-money-app.webp"
     },
     {
       "layout": "wide",

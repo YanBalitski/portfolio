@@ -1,13 +1,13 @@
 {
   "title": "Vault - Wealth Management Dashboard",
-  "order": 14,
+  "order": 15,
   "page": true,
   "what": "Design Concept",
   "services": [
     "SaaS Design",
     "Animation"
   ],
-  "cover": "/img/uploads/vault-wealth-management-dashboard.jpg",
+  "cover": "/img/uploads/vault-wealth-management-dashboard.webp",
   "studio": "DIGI.CO",
   "year": "2026",
   "about": [
@@ -24,15 +24,15 @@
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/2-vault.jpg"
+      "image": "/img/uploads/2-vault.webp"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/3-vault.jpg"
+      "image": "/img/uploads/3-vault.webp"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/4-vault.jpg"
+      "image": "/img/uploads/4-vault.webp"
     }
   ]
 }

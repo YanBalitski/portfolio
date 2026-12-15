@@ -7,7 +7,7 @@
     "Changing brand materials",
     "Creating new assets"
   ],
-  "cover": "/img/uploads/hi-tech-park-belarus.jpg",
+  "cover": "/img/uploads/hi-tech-park-belarus.webp",
   "studio": "iMedia SLTNS",
   "year": "2022",
   "about": [
@@ -32,52 +32,52 @@
   "gallery": [
     {
       "layout": "wide",
-      "image": "/img/uploads/1-htp.png",
+      "image": "/img/uploads/1-htp.webp",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "/img/uploads/2-htp.png",
+      "image": "/img/uploads/2-htp.webp",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "/img/uploads/3-htp.png",
+      "image": "/img/uploads/3-htp.webp",
       "video": ""
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/4-htp.png",
+      "image": "/img/uploads/4-htp.webp",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "/img/uploads/5-htp.png",
+      "image": "/img/uploads/5-htp.webp",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "/img/uploads/6-htp.png",
+      "image": "/img/uploads/6-htp.webp",
       "video": ""
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/7-htp.png",
+      "image": "/img/uploads/7-htp.webp",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "/img/uploads/8-htp.png",
+      "image": "/img/uploads/8-htp.webp",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "/img/uploads/9-htp.png",
+      "image": "/img/uploads/9-htp.webp",
       "video": ""
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/10-htp.png",
+      "image": "/img/uploads/10-htp.webp",
       "video": ""
     }
   ]
