@@ -34,18 +34,18 @@
     },
     {
       "layout": "wide",
-      "image": "",
+      "image": "/img/uploads/2-orbit.jpg",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/3-orbit.jpg",
       "video": ""
     },
     {
       "layout": "wide",
       "image": "",
-      "video": ""
-    },
-    {
-      "layout": "wide",
-      "image": "",
-      "video": ""
+      "video": "/img/uploads/4-orbit.jpg"
     }
   ]
 }
