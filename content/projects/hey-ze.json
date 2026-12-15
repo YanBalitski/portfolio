@@ -18,5 +18,43 @@
     "Branding",
     "Packaging Design",
     "Website"
+  ],
+  "gallery": [
+    {
+      "layout": "wide",
+      "image": "/img/uploads/1-hz.jpg"
+    },
+    {
+      "layout": "wide",
+      "video": "/img/uploads/2-hz-video.mp4"
+    },
+    {
+      "layout": "wide",
+      "video": "/img/uploads/3-hey-ze-video-.mp4"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/4-hz.jpg"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/5-hz.jpg"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/6-hz.jpg"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/7-hz.jpg"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/8-hz.jpg"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/9-hz.jpg"
+    }
   ]
 }
