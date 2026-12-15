@@ -20,5 +20,19 @@
       "label": "dribbble shot",
       "url": "https://dribbble.com/shots/27331848-Storing-money-and-executing-transaction-Mobile-app-design"
     }
+  ],
+  "gallery": [
+    {
+      "layout": "wide",
+      "image": "/img/uploads/1cdf4b8c6552c06b8955bddccaa2c58a.webp"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/2-storing-money-app.jpg"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/79910acf055098af9d75f6340e7fe993.webp"
+    }
   ]
 }
