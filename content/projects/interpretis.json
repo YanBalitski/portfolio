@@ -32,5 +32,47 @@
   ],
   "outcome": [
     "Created a distinctive brand identity built around the idea of a safe connection between AI and Meta, providing a consistent visual foundation for future brand and product development."
+  ],
+  "gallery": [
+    {
+      "layout": "wide",
+      "image": "/img/uploads/01-interpretis.jpg"
+    },
+    {
+      "layout": "square",
+      "image": "/img/uploads/02-interpretis.jpg"
+    },
+    {
+      "layout": "square",
+      "image": "/img/uploads/03-interpretis.jpg"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/04-interpretis.jpg"
+    },
+    {
+      "layout": "square",
+      "image": "/img/uploads/05-interpretis.jpg"
+    },
+    {
+      "layout": "square",
+      "image": "/img/uploads/06-interpretis.jpg"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/07-interpretis.jpg"
+    },
+    {
+      "layout": "square",
+      "image": "/img/uploads/08-interpretis.jpg"
+    },
+    {
+      "layout": "square",
+      "image": "/img/uploads/09-interpretis.jpg"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/10-interpretis.jpg"
+    }
   ]
 }
