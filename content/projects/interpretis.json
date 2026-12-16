@@ -36,43 +36,43 @@
   "gallery": [
     {
       "layout": "wide",
-      "image": "/img/uploads/01-interpretis.jpg"
+      "image": "/img/uploads/01-interpretis.webp"
     },
     {
       "layout": "square",
-      "image": "/img/uploads/02-interpretis.jpg"
+      "image": "/img/uploads/02-interpretis.webp"
     },
     {
       "layout": "square",
-      "image": "/img/uploads/03-interpretis.jpg"
+      "image": "/img/uploads/03-interpretis.webp"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/04-interpretis.jpg"
+      "image": "/img/uploads/04-interpretis.webp"
     },
     {
       "layout": "square",
-      "image": "/img/uploads/05-interpretis.jpg"
+      "image": "/img/uploads/05-interpretis.webp"
     },
     {
       "layout": "square",
-      "image": "/img/uploads/06-interpretis.jpg"
+      "image": "/img/uploads/06-interpretis.webp"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/07-interpretis.jpg"
+      "image": "/img/uploads/07-interpretis.webp"
     },
     {
       "layout": "square",
-      "image": "/img/uploads/08-interpretis.jpg"
+      "image": "/img/uploads/08-interpretis.webp"
     },
     {
       "layout": "square",
-      "image": "/img/uploads/09-interpretis.jpg"
+      "image": "/img/uploads/09-interpretis.webp"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/10-interpretis.jpg"
+      "image": "/img/uploads/10-interpretis.webp"
     }
   ]
 }
