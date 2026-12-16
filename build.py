@@ -175,10 +175,14 @@ page = f'''<meta charset="utf-8">
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%23060606%22/%3E%3Cg fill=%22%23fff%22%3E%3Cpath transform=%22translate%2812.279 42.969%29 scale%280.01472 -0.01472%29%22 d=%22M601 0H905V560L1448 1490H1092L848 1026C813 959 784 897 755 818C725 896 696 958 658 1026L406 1490H49L601 560Z%22/%3E%3Cpath transform=%22translate%2832.213 42.969%29 scale%280.01472 -0.01472%29%22 d=%22M135 0H764C1100 0 1276 175 1276 411C1276 632 1118 764 950 772V787C1103 821 1218 930 1218 1107C1218 1330 1053 1490 726 1490H135ZM440 251V655H712C865 655 962 565 962 440C962 327 883 251 704 251ZM440 864V1241H687C830 1241 909 1167 909 1058C909 938 812 864 681 864Z%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&display=swap">
+<link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/big-shoulders-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-tight-latin-400-normal.woff2) format("woff2")}}
+@font-face{{font-family:"Inter Tight";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-tight-latin-500-normal.woff2) format("woff2")}}
+@font-face{{font-family:"Inter Tight";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-tight-latin-600-normal.woff2) format("woff2")}}
+@font-face{{font-family:"Inter Tight";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-tight-latin-700-normal.woff2) format("woff2")}}
+@font-face{{font-family:"Big Shoulders";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/big-shoulders-latin-600-normal.woff2) format("woff2")}}
+@font-face{{font-family:"Big Shoulders";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/big-shoulders-latin-800-normal.woff2) format("woff2")}}
 /* Figma "Home": sidebar 177-300px next to 1140px of content; from 1316 down a 49px top bar (1140 / 761 / 381) and the 300px menu panel. Single light theme. */
 :root{{--bg:#fff;--ink:#060606;--muted:#6f7678;--tag:#f1f1f2;--tag-hover:rgba(111,118,120,.2);--slot:#f1f1f2;--bar:49px;--fh:"Big Shoulders","Big Shoulders Display","Arial Narrow",Impact,sans-serif;color-scheme:light}}
 *{{box-sizing:border-box;margin:0;padding:0}}
@@ -486,7 +490,7 @@ open('index.html','w').write(page)
 # deploy folder: page + images + admin + favicons
 os.makedirs('dist', exist_ok=True)
 open('dist/index.html','w').write(page)
-for d in ('img','admin'):
+for d in ('img','admin','fonts'):
     if os.path.isdir(d): shutil.copytree(d, 'dist/'+d, dirs_exist_ok=True)
 if os.environ.get('CF_PAGES'):  # building on Cloudflare Pages: point the admin panel at our own GitHub login (functions/api/*)
     origin = os.environ.get('SITE_URL') or os.environ.get('CF_PAGES_URL') or ''
