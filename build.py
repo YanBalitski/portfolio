@@ -8,6 +8,51 @@ def src_of(name):  # a path from the CMS ("/img/uploads/x.webp") or a bare file 
     if not name: return None
     if '/' in name: return name.lstrip('/')
     return IMG.get(name)
+
+# ---- video optimizer: runs at build time on the build machine (needs ffmpeg; skipped quietly without it) ----
+# Videos uploaded through the admin are re-encoded to a light H.264 mp4 (<=1200px, no sound) and get a poster frame.
+# Only files that need it are touched (not mp4 / too wide / has sound / heavy), so ready files cost nothing.
+import subprocess
+def _probe(f):
+    try:
+        o = subprocess.run(['ffprobe','-v','error','-show_entries','stream=codec_type,codec_name,width','-of','json',f],capture_output=True,text=True,timeout=60).stdout
+        st = json.loads(o).get('streams', [])
+        v = next((x for x in st if x.get('codec_type') == 'video'), {})
+        return v.get('codec_name'), v.get('width', 0), any(x.get('codec_type') == 'audio' for x in st)
+    except Exception:
+        return None, 0, False
+def optimize_videos():
+    if not shutil.which('ffmpeg') or not shutil.which('ffprobe'):
+        print('video optimizer: ffmpeg not found, skipped'); return
+    vf = "scale='min(1200,iw)':-2,fps=30"
+    for f in sorted(glob.glob('img/uploads/*')):
+        base, ext = os.path.splitext(f)
+        if ext.lower() not in ('.mp4', '.webm', '.mov', '.m4v', '.mkv'): continue
+        if base.endswith('.poster'): continue
+        codec, width, audio = _probe(f)
+        if not codec: continue
+        out = base + '.mp4'
+        ok = ext.lower() == '.mp4' and codec == 'h264' and width <= 1200 and not audio and os.path.getsize(f) < 4_000_000
+        if not ok:
+            tmp = base + '.opt.mp4'
+            r = subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-an','-vf',vf,'-c:v','libx264','-preset','slow','-crf','27','-pix_fmt','yuv420p','-movflags','+faststart',tmp],stdin=subprocess.DEVNULL)
+            if r.returncode == 0 and os.path.exists(tmp):
+                before = os.path.getsize(f)
+                if out != f and os.path.exists(out): os.remove(out)
+                if out != f: os.remove(f)
+                os.replace(tmp, out)
+                print('video optimizer: %s %.1f MB -> %s %.1f MB' % (os.path.basename(f), before/1e6, os.path.basename(out), os.path.getsize(out)/1e6))
+            elif os.path.exists(tmp): os.remove(tmp)
+        poster = base + '.poster.webp'
+        if os.path.exists(out) and not os.path.exists(poster):
+            subprocess.run(['ffmpeg','-v','error','-y','-ss','0.1','-i',out,'-frames:v','1','-c:v','libwebp','-quality','72',poster],stdin=subprocess.DEVNULL)
+optimize_videos()
+def video_src(name):  # CMS may still point at a .webm/.mov that was converted to .mp4 at build time
+    s = src_of(name)
+    if s and not os.path.exists(s):
+        alt = os.path.splitext(s)[0] + '.mp4'
+        if os.path.exists(alt): return alt
+    return s
 def slot(name, cls, alt, bg=None):
     style = f' style="background:{bg}"' if bg else ''
     src = src_of(name)
@@ -19,10 +64,11 @@ def slot(name, cls, alt, bg=None):
 def media(item, cls, alt):  # one gallery / photo block: video, image, or an empty placeholder
     item = item or {}
     if item.get('video'):
-        auto = os.path.splitext(src_of(item["video"]) or '')[0] + '.poster.webp'  # first frame, made next to the video
+        vsrc = video_src(item["video"])
+        auto = os.path.splitext(vsrc or '')[0] + '.poster.webp'  # first frame, made next to the video
         pimg = src_of(item.get('image')) or (auto if os.path.exists(auto) else '')
         poster = f' poster="{attr(pimg)}"' if pimg else ''
-        return f'<div class="{cls}"><video src="{attr(src_of(item["video"]))}"{poster} autoplay muted loop playsinline preload="metadata"></video></div>'
+        return f'<div class="{cls}"><video src="{attr(vsrc)}"{poster} autoplay muted loop playsinline preload="metadata"></video></div>'
     if src_of(item.get('image')): return slot(item['image'], cls, alt)
     return f'<div class="{cls} blank"></div>'
 ICON_HOME='<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.163 2.168l8.021 5.828c.694.504.984 1.397.719 2.212l-3.064 9.43a1.978 1.978 0 0 1-1.881 1.367h-9.916a1.978 1.978 0 0 1-1.881-1.367l-3.064-9.43a1.978 1.978 0 0 1 .719-2.212l8.021-5.828a1.978 1.978 0 0 1 2.326 0z"/></svg>'

@@ -18,6 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - run: python build.py
       - run: rm -rf dist/admin && touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
