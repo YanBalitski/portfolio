@@ -101,6 +101,13 @@ def project(key,p):
 <div class="gallery">{shots}{other_projects(key)}</div>
 </div>
 '''
+
+# ---- 404 (Figma 473:7009 desktop, 473:7131 mobile): text block + the brush "404" that runs off the bottom of the screen ----
+ERR_VIEW = '''<div class="err view" data-view="404" hidden>
+<div class="err-text"><p class="err-kicker">Oops, error</p><h1 class="err-title">Something went wrong; you\u2019d better go to the homepage</h1><a class="err-btn home-link" href="#home">Go to home</a></div>
+<img class="err-art" src="img/404.svg" alt="404" width="1057" height="639" decoding="async">
+</div>
+'''
 # ---- About page (Figma 343:4792): title column, centred text box in the middle, one photo column on the right. ----
 def about():
     photos = SITE['about'].get('photos') or []
@@ -247,6 +254,13 @@ main{{min-width:0}}
 .info{{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 0}}
 .back{{display:inline-flex;align-items:center;gap:6px;padding:2px 4px 2px 7px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none;vertical-align:top}}
 .back::before{{content:"";width:3px;height:3px;border:solid currentColor;border-width:0 0 1px 1px;transform:rotate(45deg);margin-right:-1px}}
+.err{{position:relative;height:max(100vh,840px);overflow:hidden}}
+.err-text{{position:absolute;left:50%;top:18.8%;transform:translateX(-50%);width:420px;max-width:calc(100% - 24px);display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;z-index:1}}
+.err-kicker{{margin:0 0 -16px;font-weight:500;color:var(--muted)}}
+.err-title{{margin:0;font:600 20px/1.2 var(--fh);white-space:normal;text-wrap:balance;position:static;letter-spacing:0}}
+.err-btn{{display:inline-flex;align-items:center;gap:4px;height:28px;padding:2px 8px 2px 10px;border-radius:6px;background:var(--ink);color:#fff;font-weight:500;text-decoration:none;cursor:pointer}}
+.err-btn::after{{content:"";width:5px;height:5px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg);margin-left:-1px}}
+.err-art{{position:absolute;left:52.3%;bottom:164px;width:min(92.7%,1057px);height:auto;transform:translate(-50%,50%) rotate(-2.24deg);user-select:none;pointer-events:none}}
 .info h2{{max-width:350px;font:600 19px/1.2 var(--fh);letter-spacing:.01em;margin:15px 0 24px}}
 .row{{position:relative;display:grid;grid-template-columns:min(124px,40%) minmax(0,200px);column-gap:2px;padding:8px 0}}
 .row{{border-top:1px solid var(--ink)}}
@@ -307,6 +321,7 @@ h2{{font-size:12px;font-weight:600}}
   .page{{display:block}}
   .page>aside.side{{display:none}}
   .topbar{{display:flex;align-items:center;gap:20px;position:sticky;top:0;z-index:30;height:var(--bar);padding:2px;background:var(--bg)}}
+  .err{{height:max(calc(100dvh - var(--bar)),560px)}}
   .bar-left{{display:flex;align-items:center;gap:12px;flex:none}}
   .burger{{display:flex;align-items:center;justify-content:center;flex:none;width:45px;height:45px;border:0;border-radius:10px;background:var(--ink);color:#fff;cursor:pointer}}
   .bar-name{{font:600 36px/1 var(--fh);letter-spacing:-.03em;color:inherit;text-decoration:none;white-space:nowrap}}
@@ -341,6 +356,9 @@ h2{{font-size:12px;font-weight:600}}
 @media (max-width:739px){{
   .bar-name .full{{display:none}}
   .bar-name .short{{display:inline}}
+  .err-text{{top:calc(203 / 791 * 100%);width:290px}}
+  .err-btn{{height:45px;gap:6px;padding:14px 15px;border-radius:10px}}
+  .err-art{{width:141.4%;max-width:none;bottom:132px;transform:translate(-50%,50%)}}
 }}
 @media (max-width:359px){{
   .bar-pages .nav{{justify-content:center;padding-inline:4px}}
@@ -389,7 +407,7 @@ h2{{font-size:12px;font-weight:600}}
 <main>
 <div class="grid view" data-view="home">
 {cards}</div>
-{"".join(project(k,p) for k,p in PROJECTS.items())}{about()}</main>
+{"".join(project(k,p) for k,p in PROJECTS.items())}{about()}{ERR_VIEW}</main>
 <template id="pool">{POOL}</template>
 </div>
 <script>
@@ -420,12 +438,13 @@ var views=document.querySelectorAll('.view'),current='home',homeY=0;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function route(){{
   var name=location.hash.slice(1);
-  if(![].some.call(views,function(v){{return v.dataset.view===name}}))name='home';
+  if(typeof ERR404!=='undefined')name='404';  // static 404.html: any wrong address
+  else if(![].some.call(views,function(v){{return v.dataset.view===name}}))name=location.hash.length>1?'404':'home';  // unknown #page
   if(current==='home'&&name!=='home')homeY=scrollY;
   views.forEach(function(v){{v.hidden=v.dataset.view!==name}});
   if(name!==current)scrollTo(0,name==='home'?homeY:0);
   current=name;
-  if(name!=='home'&&name!=='about')shuffleMore(name);
+  if(name!=='home'&&name!=='about'&&name!=='404')shuffleMore(name);
 }}
 // "Other projects": two random cases (never the open one), a new pick on every visit
 function shuffleMore(name){{
@@ -476,6 +495,7 @@ document.addEventListener('click',function(e){{
   if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
   var h=a.getAttribute('href').slice(1);
   e.preventDefault();
+  if(typeof ERR404!=='undefined'){{location.href='/'+(h==='home'?'':'#'+h);return}}
   if(h===current||(h==='home'&&current==='home')){{menu(false);return}}
   go(function(){{ours=true;location.hash=h;menu(false);route()}});
 }});
@@ -490,6 +510,11 @@ open('index.html','w').write(page)
 # deploy folder: page + images + admin + favicons
 os.makedirs('dist', exist_ok=True)
 open('dist/index.html','w').write(page)
+# 404.html: Cloudflare Pages serves it (status 404) for any unknown address; same page, forced to the 404 view, absolute asset paths because the URL can be any depth
+p404 = page.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex"><script>var ERR404=1</script>', 1)
+p404 = re.sub(r'((?:src|href|poster)=")(?!https?:|mailto:|data:|#|/)', r'\1/', p404)
+p404 = p404.replace('url(fonts/', 'url(/fonts/').replace('<title>' + esc(SITE['title']) + '</title>', '<title>404 - ' + esc(SITE['title']) + '</title>', 1)
+open('dist/404.html','w').write(p404)
 for d in ('img','admin','fonts'):
     if os.path.isdir(d): shutil.copytree(d, 'dist/'+d, dirs_exist_ok=True)
 if os.environ.get('CF_PAGES'):  # building on Cloudflare Pages: point the admin panel at our own GitHub login (functions/api/*)
