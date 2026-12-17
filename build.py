@@ -152,7 +152,7 @@ def project(key,p):
 
 # ---- 404 (Figma 473:7009 desktop, 473:7131 mobile): text block + the brush "404" that runs off the bottom of the screen ----
 ERR_VIEW = '''<div class="err view" data-view="404" hidden>
-<div class="err-text"><p class="err-kicker">Oops, error</p><h1 class="err-title">Something went wrong; you\u2019d better go to the homepage</h1><a class="err-btn home-link" href="#home">Go to home</a></div>
+<div class="err-text"><p class="err-kicker">Oops, error</p><h1 class="err-title">Something went wrong; you\u2019d better go to the homepage</h1><a class="err-btn home-link" href="#home">Go to the home</a></div>
 <img class="err-art" src="img/404.svg" alt="404" width="1057" height="639" decoding="async">
 </div>
 '''
