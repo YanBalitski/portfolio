@@ -220,7 +220,7 @@ side = f'''{home("portrait")}
 {SIGDRAW or slot(SITE["signature"],"signature","Signature")}
 <section class="work"><h3>Work experience</h3><ul>{jobs}</ul></section>
 '''
-page = f'''<meta charset="utf-8">
+page = f'''<meta charset="utf-8"><script>document.documentElement.classList.add("shut")</script>
 <title>{esc(SITE['title'])}</title>
 <meta name="description" content="{attr(SITE['description'])}">
 <meta property="og:title" content="{attr(SITE['title'])}">
@@ -251,7 +251,7 @@ body{{background:var(--bg);color:var(--ink);font:400 12px/17px "Inter Tight",Int
 .portrait{{left:50%;top:64px;width:80px;height:108px;margin-left:-40px;border-radius:24px}}
 .portrait,.thumb{{display:block}}
 .portrait img{{width:100%;height:100%;object-fit:cover;border-radius:24px;position:relative}}
-.portrait img.glow{{position:absolute;left:0;top:10px;filter:blur(11px);opacity:.4}}
+.portrait img.glow{{position:absolute;left:-24px;top:-14px;width:calc(100% + 48px);height:calc(100% + 48px);padding:24px;box-sizing:border-box;filter:blur(11px);opacity:.4;border-radius:0;object-fit:cover;transform:translateZ(0)}}
 .tag{{display:flex;align-items:center;justify-content:center;height:28px;padding:2px 4px;border-radius:6px;background:var(--tag);color:var(--ink);font-weight:500;text-decoration:none;white-space:nowrap;min-width:0}}
 .nav{{display:flex;align-items:center;gap:6px;min-width:0;padding:14px 15px;border-radius:10px;background:var(--tag);color:var(--ink);font-weight:500;text-decoration:none;white-space:nowrap}}
 .nav span{{overflow:hidden;text-overflow:ellipsis}}
@@ -286,6 +286,8 @@ h1 a{{color:inherit;text-decoration:none}}
   .work b,.work .dates{{display:inline}}
   .work .dur{{display:none}}
 }}
+html.shut{{background:#060606}}
+html.shut body>*:not(.curtain){{visibility:hidden}}
 /* preloader + page transition: a dark curtain that slides over the page and away */
 .curtain{{position:fixed;top:-8px;left:-8px;right:-8px;bottom:-8px;height:calc(100% + 16px);min-height:calc(100lvh + 16px);z-index:100;display:flex;align-items:center;justify-content:center;background:#060606;color:#fff;transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;isolation:isolate;pointer-events:all}}
 .curtain.anim{{transition:transform .7s cubic-bezier(.76,0,.24,1)}}
@@ -383,11 +385,11 @@ h2{{font-size:12px;font-weight:600}}
   .drawer{{position:fixed;inset:0;z-index:40;background:rgba(6,6,6,0);display:block;transition:background-color .7s cubic-bezier(.76,0,.24,1)}}
   .drawer.show{{background:rgba(6,6,6,.4)}}
   .drawer[hidden]{{display:none}}
-  .drawer aside{{position:absolute;left:50%;top:var(--bar);width:300px;max-width:calc(100% - 4px);height:748px;max-height:calc(100dvh - var(--bar) - 8px);margin-left:-150px;border-radius:30px;background:var(--bg);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;transform:translate3d(0,-120%,0);transition:transform .7s cubic-bezier(.76,0,.24,1);will-change:transform}}
+  .drawer aside{{position:absolute;left:50%;top:var(--bar);width:300px;max-width:calc(100% - 4px);height:auto;max-height:calc(100dvh - var(--bar) - 8px);margin-left:-150px;border-radius:30px;background:var(--bg);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;transform:translate3d(0,-120%,0);transition:transform .7s cubic-bezier(.76,0,.24,1);will-change:transform}}
   .drawer.show aside{{transform:translate3d(0,0,0)}}
   @media (prefers-reduced-motion:reduce){{.drawer,.drawer aside{{transition-duration:.01s}}}}
   .drawer aside.side{{display:block}}
-  .in{{position:relative;height:748px}}
+  .in{{position:relative;height:748px;width:calc(300px / var(--k,1));zoom:var(--k,1)}}
   .in .portrait{{top:32px}}
   .in h1{{top:164px;font-size:36px;letter-spacing:-.03em}}
   .in .bio{{top:216px;width:194px}}
@@ -464,6 +466,8 @@ document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){{a.addEventL
 // narrow screens: the burger opens the full sidebar
 var burger=document.querySelector('.burger'),drawer=document.getElementById('drawer');
 var closer=drawer.querySelector('.close');
+function fit(){{var h=window.innerHeight-49-16,k=Math.max(.6,Math.min(1,h/748));drawer.style.setProperty('--k',k.toFixed(3))}}
+fit();addEventListener('resize',fit);addEventListener('orientationchange',fit);
 var menuT=0;
 // the menu comes down from the top with the same motion as the loader curtain, and goes back up the same way
 function menu(open){{
@@ -512,8 +516,8 @@ function wait(ms){{return new Promise(function(r){{setTimeout(r,ms)}})}}
 // while the curtain is up the page scrollbar is hidden (it would show as a grey strip on the right); the width is kept so nothing shifts
 function lock(on){{var d=document.documentElement,b=document.body;if(on){{var w=innerWidth-d.clientWidth;d.style.overflow='hidden';b.style.paddingRight=w+'px'}}else{{d.style.overflow='';b.style.paddingRight=''}}}}
 lock(true);
-function reveal(){{document.documentElement.classList.add('go','goa');setC('above',true);return wait(720).then(function(){{curtain.className='curtain below quiet idle';lock(false)}})}}
-function cover(){{document.documentElement.classList.remove('goa');lock(true);curtain.className='curtain below quiet';void curtain.offsetWidth;setC('shut',true);return wait(720)}}
+function reveal(){{document.documentElement.classList.remove('shut');document.documentElement.classList.add('go','goa');setC('above',true);return wait(720).then(function(){{curtain.className='curtain below quiet idle';lock(false)}})}}
+function cover(){{document.documentElement.classList.remove('goa');lock(true);curtain.className='curtain below quiet';void curtain.offsetWidth;setC('shut',true);return wait(720).then(function(){{document.documentElement.classList.add('shut')}})}}
 // preload: everything of the page that is about to open (all its pictures and videos, not only the first screen) + fonts.
 // The black curtain shows the real progress and only lifts when it is loaded (or after a safety timeout).
 function media(){{return [].slice.call(document.querySelectorAll('img,video')).filter(function(m){{return !m.closest('[hidden]')}})}}
