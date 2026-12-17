@@ -311,7 +311,7 @@ main{{min-width:0}}
 .err-btn{{display:inline-flex;align-items:center;gap:4px;height:28px;padding:2px 8px 2px 10px;border-radius:6px;background:var(--ink);color:#fff;font-weight:500;text-decoration:none;cursor:pointer}}
 .err-btn::after{{content:"";width:5px;height:5px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg);margin-left:-1px}}
 .err-art{{position:absolute;left:52.3%;bottom:164px;width:min(92.7%,1057px);height:auto;transform:translate(-50%,50%) rotate(-2.24deg);user-select:none;pointer-events:none}}
-.info h2{{max-width:350px;font:600 19px/1.2 var(--fh);letter-spacing:.01em;margin:15px 0 24px}}
+.info h2{{max-width:350px;font:800 19px/1.2 var(--fh);letter-spacing:0;margin:15px 0 24px}}
 .row{{position:relative;display:grid;grid-template-columns:min(124px,40%) minmax(0,200px);column-gap:2px;padding:8px 0}}
 .row{{border-top:1px solid var(--ink)}}
 .row:last-child{{border-bottom:1px solid var(--ink)}}
@@ -323,7 +323,7 @@ main{{min-width:0}}
 .row a{{display:table;max-width:100%;overflow-wrap:anywhere;color:var(--ink);text-decoration:underline;text-underline-position:from-font}}
 .gallery{{grid-column:span 2;display:flex;flex-direction:column;gap:2px;padding:2px 0}}
 .more{{border-top:1px solid var(--ink);padding-top:39px}}
-.more-title{{font-size:19px;line-height:1.2;font-weight:700;margin-bottom:12px}}
+.more-title{{max-width:350px;font:800 19px/1.2 var(--fh);letter-spacing:0;margin-bottom:12px}}
 .more-list{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 2px}}
 .wide{{aspect-ratio:757/562}}
 .pair{{display:grid;grid-template-columns:1fr 1fr;gap:2px}}
