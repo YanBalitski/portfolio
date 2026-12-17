@@ -19,7 +19,9 @@ def slot(name, cls, alt, bg=None):
 def media(item, cls, alt):  # one gallery / photo block: video, image, or an empty placeholder
     item = item or {}
     if item.get('video'):
-        poster = f' poster="{attr(src_of(item["image"]))}"' if src_of(item.get('image')) else ''
+        auto = os.path.splitext(src_of(item["video"]) or '')[0] + '.poster.webp'  # first frame, made next to the video
+        pimg = src_of(item.get('image')) or (auto if os.path.exists(auto) else '')
+        poster = f' poster="{attr(pimg)}"' if pimg else ''
         return f'<div class="{cls}"><video src="{attr(src_of(item["video"]))}"{poster} autoplay muted loop playsinline preload="metadata"></video></div>'
     if src_of(item.get('image')): return slot(item['image'], cls, alt)
     return f'<div class="{cls} blank"></div>'
