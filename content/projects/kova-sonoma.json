@@ -36,52 +36,52 @@
   "gallery": [
     {
       "layout": "wide",
-      "image": "",
+      "image": "/img/uploads/01-kova-sonoma.jpg",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "",
+      "image": "/img/uploads/02-kova-sonoma.jpg",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "",
+      "image": "/img/uploads/03-kova-sonoma.jpg",
       "video": ""
     },
     {
       "layout": "wide",
-      "image": "",
+      "image": "/img/uploads/04-kova-sonoma.jpg",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "",
+      "image": "/img/uploads/05-kova-sonoma.jpg",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "",
+      "image": "/img/uploads/06-kova-sonoma.jpg",
       "video": ""
     },
     {
       "layout": "wide",
-      "image": "",
+      "image": "/img/uploads/07-kova-sonoma.jpg",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "",
+      "image": "/img/uploads/08-kova-sonoma.jpg",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "",
+      "image": "/img/uploads/09-kova-sonoma.jpg",
       "video": ""
     },
     {
       "layout": "wide",
-      "image": "",
+      "image": "/img/uploads/10-kova-sonoma.jpg",
       "video": ""
     }
   ]
