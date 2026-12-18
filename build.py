@@ -289,7 +289,7 @@ h1 a{{color:inherit;text-decoration:none}}
 html.dk,html.dk body{{background:#060606}}
 html.shut body>*:not(.curtain){{visibility:hidden}}
 /* preloader + page transition: a dark curtain that slides over the page and away */
-.curtain{{position:fixed;top:-8px;left:-8px;right:-8px;bottom:-8px;height:calc(100% + 16px);min-height:calc(100lvh + 16px);z-index:100;display:flex;align-items:center;justify-content:center;background:#060606;color:#fff;transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;isolation:isolate;pointer-events:all}}
+.curtain{{position:fixed;top:-160px;left:-8px;right:-8px;bottom:-160px;height:calc(100% + 320px);min-height:calc(100lvh + 320px);z-index:100;display:flex;align-items:center;justify-content:center;background:#060606;color:#fff;transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;isolation:isolate;pointer-events:all}}
 .curtain.anim{{transition:transform .7s cubic-bezier(.76,0,.24,1)}}
 .curtain.below{{transform:translate3d(0,105%,0)}}
 .curtain.above{{transform:translate3d(0,-105%,0)}}
@@ -517,7 +517,7 @@ function wait(ms){{return new Promise(function(r){{setTimeout(r,ms)}})}}
 function lock(on){{var d=document.documentElement,b=document.body;if(on){{var w=innerWidth-d.clientWidth;d.style.overflow='hidden';b.style.paddingRight=w+'px'}}else{{d.style.overflow='';b.style.paddingRight=''}}}}
 lock(true);
 function reveal(){{document.documentElement.classList.remove('shut','dk');document.documentElement.classList.add('go','goa');setC('above',true);return wait(720).then(function(){{curtain.className='curtain below quiet idle';lock(false)}})}}
-function cover(){{document.documentElement.classList.remove('goa');document.documentElement.classList.add('dk');lock(true);curtain.className='curtain below quiet';void curtain.offsetWidth;setC('shut',true);return wait(720).then(function(){{document.documentElement.classList.add('shut')}})}}
+function cover(){{document.documentElement.classList.remove('goa');lock(true);curtain.className='curtain below quiet';void curtain.offsetWidth;setC('shut',true);return wait(720).then(function(){{document.documentElement.classList.add('shut','dk')}})}}
 // preload: everything of the page that is about to open (all its pictures and videos, not only the first screen) + fonts.
 // The black curtain shows the real progress and only lifts when it is loaded (or after a safety timeout).
 function media(){{return [].slice.call(document.querySelectorAll('img,video')).filter(function(m){{return !m.closest('[hidden]')}})}}
