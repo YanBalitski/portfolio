@@ -289,7 +289,7 @@ h1 a{{color:inherit;text-decoration:none}}
 html.dk,html.dk body{{background:#060606}}
 html.shut body>*:not(.curtain){{visibility:hidden}}
 /* preloader + page transition: a dark curtain that slides over the page and away */
-.curtain{{position:fixed;top:-160px;left:-8px;right:-8px;bottom:-160px;height:calc(100% + 320px);min-height:calc(100lvh + 320px);z-index:100;display:flex;align-items:center;justify-content:center;background:#060606;color:#fff;transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;isolation:isolate;pointer-events:all}}
+.curtain{{position:fixed;top:auto;left:-8px;right:-8px;bottom:-160px;height:calc(100% + 320px);min-height:calc(100lvh + 320px);z-index:100;display:flex;align-items:center;justify-content:center;background:#060606;color:#fff;transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;isolation:isolate;pointer-events:all}}
 .curtain.anim{{transition:transform .7s cubic-bezier(.76,0,.24,1)}}
 .curtain.below{{transform:translate3d(0,105%,0)}}
 .curtain.above{{transform:translate3d(0,-105%,0)}}
