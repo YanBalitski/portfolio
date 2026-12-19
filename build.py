@@ -404,6 +404,7 @@ h2{{font-size:12px;font-weight:600}}
   .close{{left:20px;right:20px;bottom:20px;height:45px;display:flex;align-items:center;justify-content:center;gap:6px;padding:14px 15px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:inherit;font-weight:500;cursor:pointer}}
 }}
 @media (max-width:739px){{
+  .pair{{grid-template-columns:1fr}}
   .bar-name .full{{display:none}}
   .bar-name .short{{display:inline}}
   .err-text{{top:calc(203 / 791 * 100%);width:290px}}
