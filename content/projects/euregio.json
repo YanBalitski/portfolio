@@ -9,7 +9,7 @@
     "Key of visual",
     "Tone of voice"
   ],
-  "cover": "/img/uploads/euregio-academy-bundesverband-e.v..webp",
+  "cover": "/img/uploads/new-euregio.jpg",
   "studio": "UX Mind",
   "year": "2025",
   "about": [
@@ -37,52 +37,52 @@
   "gallery": [
     {
       "layout": "wide",
-      "image": "",
+      "image": "/img/uploads/01-euregio.jpg",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "",
+      "image": "/img/uploads/02-euregio.jpg",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "",
+      "image": "/img/uploads/03-euregio.jpg",
       "video": ""
     },
     {
       "layout": "wide",
-      "image": "",
+      "image": "/img/uploads/04-euregio.jpg",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "",
+      "image": "/img/uploads/05-euregio.jpg",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "",
+      "image": "/img/uploads/06-euregio.jpg",
       "video": ""
     },
     {
       "layout": "wide",
-      "image": "",
+      "image": "/img/uploads/07-euregio.jpg",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "",
+      "image": "/img/uploads/08-euregio.jpg",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "",
+      "image": "/img/uploads/09-euregio.jpg",
       "video": ""
     },
     {
       "layout": "wide",
-      "image": "",
+      "image": "/img/uploads/10-euregio.jpg",
       "video": ""
     }
   ]
