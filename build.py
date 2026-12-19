@@ -302,8 +302,8 @@ main{{min-width:0}}
 .card{{display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none}}
 .project{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2px;padding-inline:2px;align-items:start}}
 .info{{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 0}}
-.back{{display:inline-flex;align-items:center;gap:6px;padding:2px 4px 2px 7px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none;vertical-align:top}}
-.back::before{{content:"";width:3px;height:3px;border:solid currentColor;border-width:0 0 1px 1px;transform:rotate(45deg);margin-right:-1px}}
+.back{{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:28px;padding:2px 10px 2px 8px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:500;line-height:17px;text-decoration:none;vertical-align:top}}
+.back::before{{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 6l-6 6l6 6'/%3E%3C/svg%3E") center/16px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 6l-6 6l6 6'/%3E%3C/svg%3E") center/16px no-repeat}}
 .err{{position:relative;height:max(100vh,840px);overflow:hidden}}
 .err-text{{position:absolute;left:50%;top:18.8%;transform:translateX(-50%);width:420px;max-width:calc(100% - 24px);display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;z-index:1}}
 .err-kicker{{margin:0 0 -16px;font-weight:500;color:var(--muted)}}
@@ -311,7 +311,7 @@ main{{min-width:0}}
 .err-btn{{display:inline-flex;align-items:center;gap:4px;height:28px;padding:2px 8px 2px 10px;border-radius:6px;background:var(--ink);color:#fff;font-weight:500;text-decoration:none;cursor:pointer}}
 .err-btn::after{{content:"";width:5px;height:5px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg);margin-left:-1px}}
 .err-art{{position:absolute;left:52.3%;bottom:164px;width:min(92.7%,1057px);height:auto;transform:translate(-50%,50%) rotate(-2.24deg);user-select:none;pointer-events:none}}
-.info h2{{max-width:350px;font:800 19px/1.2 var(--fh);letter-spacing:0;margin:15px 0 24px}}
+.info h2{{max-width:350px;font:800 19px/1.2 var(--fh);letter-spacing:0;margin:16px 0 24px}}
 .row{{position:relative;display:grid;grid-template-columns:min(124px,40%) minmax(0,200px);column-gap:2px;padding:8px 0}}
 .row{{border-top:1px solid var(--ink)}}
 .row:last-child{{border-bottom:1px solid var(--ink)}}
@@ -409,6 +409,7 @@ h2{{font-size:12px;font-weight:600}}
   .bar-name .short{{display:inline}}
   .err-text{{top:calc(203 / 791 * 100%);width:290px}}
   .err-btn{{height:45px;gap:6px;padding:14px 15px;border-radius:10px}}
+  .back{{height:45px;gap:6px;padding:14px 15px 14px 11px;border-radius:10px}}
   .err-art{{width:141.4%;max-width:none;bottom:132px;transform:translate(-50%,50%)}}
 }}
 @media (max-width:359px){{
