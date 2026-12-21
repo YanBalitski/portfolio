@@ -436,6 +436,10 @@ h2{{font-size:12px;font-weight:600}}
   .about .info{{position:static;height:auto}}
   .about-mid{{position:static;height:auto;display:flex;padding:20px 2px 38px;pointer-events:auto}}
 }}
+/* About: the signature starts at the left edge of the content and runs 86px over the photos (Figma 367:8243) */
+@media (min-width:660px){{
+  .sig-big{{left:2px;width:min(845px,calc(100% + 86px));max-width:none;transform:translateY(calc(-50% + 11px))}}
+}}
 /* About, 660-999: the left part stays fixed, only the photos scroll */
 @media (min-width:660px) and (max-width:999px){{
   .about .info{{position:sticky;height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar));overflow-y:auto;padding-bottom:20px}}
