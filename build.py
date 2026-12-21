@@ -441,6 +441,10 @@ h2{{font-size:12px;font-weight:600}}
 @media (min-width:660px){{
   .sig-big{{--o:clamp(0px,calc((100vw - 1000px) * .65),91px);left:clamp(-10px,calc((1000px - 100vw) * .0715),0px);width:min(860px,calc(100% + var(--o) * 1.153));max-width:none;transform:translateY(calc(-50% + clamp(0px,calc((100vw - 1000px) * .08),11px)))}}
 }}
+/* About: on tall screens the signature keeps growing with the window height (up to ~98% of it) and runs further over the photos */
+@media (min-width:1140px) and (min-height:841px){{
+  .sig-big{{--h:min(98vh,calc(748px + (100vh - 840px) * 1.54));width:max(min(860px,calc(100% + var(--o) * 1.153)),min(calc(var(--h) * 1.1497),calc(100% + 230px)))}}
+}}
 /* About, 660-999: the left part stays fixed, only the photos scroll */
 @media (min-width:660px) and (max-width:999px){{
   .about .info{{position:sticky;height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar));overflow-y:auto;padding-bottom:20px}}
