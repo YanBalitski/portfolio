@@ -436,9 +436,10 @@ h2{{font-size:12px;font-weight:600}}
   .about .info{{position:static;height:auto}}
   .about-mid{{position:static;height:auto;display:flex;padding:20px 2px 38px;pointer-events:auto}}
 }}
-/* About: the signature starts at the left edge of the content and runs 86px over the photos (Figma 367:8243) */
+/* About: from ~1140px up the signature is 860px wide (Figma image incl. brush overflow), starts 10px left of the content and runs ~90px over the photos;
+   it grows into that smoothly between 1000 and 1140px and below 1000px it is simply centred in the white area */
 @media (min-width:660px){{
-  .sig-big{{left:2px;width:min(845px,calc(100% + 86px));max-width:none;transform:translateY(calc(-50% + 11px))}}
+  .sig-big{{--o:clamp(0px,calc((100vw - 1000px) * .65),91px);left:clamp(-10px,calc((1000px - 100vw) * .0715),0px);width:min(860px,calc(100% + var(--o) * 1.153));max-width:none;transform:translateY(calc(-50% + clamp(0px,calc((100vw - 1000px) * .08),11px)))}}
 }}
 /* About, 660-999: the left part stays fixed, only the photos scroll */
 @media (min-width:660px) and (max-width:999px){{
