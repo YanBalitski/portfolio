@@ -208,9 +208,9 @@ def sig_ink(uid, svg_file):
     ds = re.findall(r' d="([^"]+)"', s)
     ds = [re.sub(r'-?\d+\.\d+', lambda m: ('%.2f' % float(m.group())).rstrip('0').rstrip('.'), d) for d in ds]
     return f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="ink{uid}" fill="#000">' + ''.join(f'<path d="{d}"/>' for d in ds) + '</g></defs></svg>'
-SIGDRAW = sig_draw(SITE["signature"], 'img/signature-strokes.json', 's', 'img/signature.svg', 'signature', (101, 77), 3.0)
+SIGDRAW = None  # signature is a static SVG now
 SIGBIG = None  # About signature is static (animation was tried and reverted)
-SIGINK = (sig_ink('s', 'img/signature.svg') if SIGDRAW else '') + ''
+SIGINK = ''
 side = f'''{home("portrait")}
 <nav class="social" aria-label="Contacts">{link("","Linkedin",LINKEDIN)}{link("","Email",MAIL)}{link("","Telegram",TELEGRAM)}</nav>
 <p class="address" hidden>{esc(EMAIL)}</p>
@@ -247,8 +247,8 @@ body{{background:var(--bg);color:var(--ink);font:400 12px/17px "Inter Tight",Int
 .topbar,.drawer{{display:none}}
 [hidden]{{display:none!important}}
 .side>*,.in>*{{position:absolute}}
-.address{{left:20px;top:668px;user-select:all;z-index:2;padding:2px 4px;background:var(--bg);border:1px solid var(--ink)}}
-.portrait{{left:50%;top:64px;width:80px;height:108px;margin-left:-40px;border-radius:24px}}
+.address{{left:20px;top:622px;user-select:all;z-index:2;padding:2px 4px;background:var(--bg);border:1px solid var(--ink)}}
+.portrait{{left:50%;top:54px;width:80px;height:108px;margin-left:-40px;border-radius:24px}}
 .portrait,.thumb{{display:block}}
 .portrait img{{width:100%;height:100%;object-fit:cover;border-radius:24px;position:relative}}
 .portrait img.glow{{position:absolute;left:-24px;top:-14px;width:calc(100% + 48px);height:calc(100% + 48px);padding:24px;box-sizing:border-box;filter:blur(11px);opacity:.4;border-radius:0;object-fit:cover;transform:translateZ(0)}}
@@ -258,14 +258,14 @@ body{{background:var(--bg);color:var(--ink);font:400 12px/17px "Inter Tight",Int
 .ic{{flex:none}}
 a.tag:hover,a.nav:hover{{background:var(--tag-hover)}}
 a:focus-visible,button:focus-visible{{outline:2px solid var(--ink);outline-offset:2px}}
-.social{{left:20px;right:20px;top:624px;display:flex;gap:4px}}
+.social{{left:20px;right:20px;top:578px;display:flex;gap:4px}}
 .social .tag{{flex:1;min-width:0;padding-inline:2px;overflow:hidden;font-size:clamp(10px,4cqw,12px)}}
-h1{{left:20px;right:20px;top:196px;text-align:center;font:600 min(36px,14cqw)/1 var(--fh);letter-spacing:-.03em;white-space:nowrap}}
+h1{{left:20px;right:20px;top:186px;text-align:center;font:600 min(36px,14cqw)/1 var(--fh);letter-spacing:-.03em;white-space:nowrap}}
 h1 a{{color:inherit;text-decoration:none}}
-.bio{{left:50%;top:248px;width:min(194px,calc(100% - 40px));transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;text-align:center}}
+.bio{{left:50%;top:238px;width:min(194px,calc(100% - 40px));transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;text-align:center}}
 .bio p{{text-wrap:balance}}
-.pages{{left:20px;right:20px;top:477px;display:flex;flex-direction:column;gap:4px}}
-.signature{{left:50%;top:348px;width:80px;height:61px;margin-left:-40px}}
+.pages{{left:20px;right:20px;top:431px;display:flex;flex-direction:column;gap:4px}}
+.signature{{left:50%;top:330px;width:76px;height:66px;margin-left:-38px}}
 .sigdraw svg{{display:block;width:100%;height:100%;overflow:visible}}
 .sigdraw mask path{{fill:none;stroke:#fff;stroke-width:var(--sw,3.2);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1}}
 .go .signature mask path,.goa .sig-big mask path{{animation:sigd linear forwards}}
@@ -294,8 +294,16 @@ html.shut body>*:not(.curtain){{visibility:hidden}}
 .curtain.below{{transform:translate3d(0,105%,0)}}
 .curtain.above{{transform:translate3d(0,-105%,0)}}
 .curtain.idle{{visibility:hidden}}
-.curtain .pct{{position:absolute;left:0;right:0;top:50%;margin-top:-12px;text-align:center;font-size:19px;line-height:24px;font-weight:700;font-variant-numeric:tabular-nums;transition:opacity .25s;will-change:transform,opacity;transform:translateZ(0);-webkit-font-smoothing:antialiased}}
-.curtain.quiet .pct{{opacity:0}}
+.curtain .pct,.curtain .ld{{position:absolute;bottom:180px;transition:opacity .45s ease;will-change:opacity;transform:translateZ(0);-webkit-font-smoothing:antialiased}}
+.curtain .pct{{right:28px;font:600 15px/18px var(--fh);letter-spacing:.01em;font-variant-numeric:tabular-nums;text-align:right}}
+.curtain .ld{{left:28px;display:flex;align-items:center;gap:6px;font-size:12px;line-height:17px;font-weight:400}}
+.curtain .ld i{{position:relative;flex:none;width:24px;height:24px;animation:ldspin 1.8s infinite}}
+.curtain .ld img{{position:absolute;left:-4px;top:-4px;width:32px;height:32px;display:block}}
+.curtain .ldt{{transition:opacity .3s ease}}
+.curtain .ldt.swap{{opacity:0}}
+.curtain.quiet .pct,.curtain.quiet .ld{{opacity:0}}
+@keyframes ldspin{{0%{{transform:rotate(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}}66.6%{{transform:rotate(360deg)}}100%{{transform:rotate(360deg)}}}}
+@media (prefers-reduced-motion:reduce){{.curtain .ld i{{animation:none}}}}
 @media (prefers-reduced-motion:reduce){{.curtain.anim{{transition-duration:.01s}}}}
 main{{min-width:0}}
 .grid{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 2px;padding:2px 2px 24px}}
@@ -389,13 +397,13 @@ h2{{font-size:12px;font-weight:600}}
   .drawer.show aside{{transform:translate3d(0,0,0)}}
   @media (prefers-reduced-motion:reduce){{.drawer,.drawer aside{{transition-duration:.01s}}}}
   .drawer aside.side{{display:block}}
-  .in{{position:relative;height:748px;width:calc(300px / var(--k,1));zoom:var(--k,1)}}
+  .in{{position:relative;height:792px;width:calc(300px / var(--k,1));zoom:var(--k,1)}}
   .in .portrait{{top:32px}}
-  .in h1{{top:164px;font-size:36px;letter-spacing:-.03em}}
-  .in .bio{{top:216px;width:194px}}
+  .in h1{{top:154px;font-size:36px;letter-spacing:-.03em}}
+  .in .bio{{top:206px;width:194px}}
   .in .bio p{{text-wrap:balance}}
-  .in .pages{{top:324px}}
-  .in .social{{top:471px}}
+  .in .pages{{top:314px}}
+  .in .social{{top:461px}}
   .in .signature{{display:none}}
   .in .work{{bottom:89px}}
   .in .work b,.in .work .dates{{display:inline}}
@@ -456,7 +464,7 @@ h2{{font-size:12px;font-weight:600}}
 }}
 </style>
 {SIGINK}<noscript><style>.sigdraw mask path{{stroke-dashoffset:0}}</style></noscript>
-<div class="curtain" id="curtain" aria-hidden="true"><span class="pct" id="pct">0%</span></div>
+<div class="curtain" id="curtain" aria-hidden="true"><span class="pct" id="pct">0%</span><div class="ld"><i><img src="data:image/webp;base64,UklGRowCAABXRUJQVlA4IIACAADwEwCdASpgAGAAPjEYiEOiIYo9mk4QAYJaQAQcBmLHwGcZ/u+HAT4ryN/LP65/AP/JP6V/vuBc/Y4bB5FB4+IRfzVOeesOWUHCiyIMYrIWYfYlKXHWxSjsPBZieGNB41L9IPI2BiuurYd4umbOwOYFxtz5BJ9O4gopNQ6n9ZizUzeVrEHv1N1CaMvsq0cVQVM2pSuJzYbUEPATcTOPgmxtoFnEwKJ2tIAA/v5YFgti+ZbpU8qTGBpo2oWkKKgao0LPgKeAyKSr/ieq7VYrJIDWH4FTm/uRuSs7wBfM/Hrrn/1rxVt6DrSqfVEYtV/8q/QXfd/rddJLZjC0lfzlLy9wLW/vaV8uTX5npevuM0HS2jk+WXwn/ABeXPBcO13ovhDPzj5ytscjCfDTquZ694gnPPtvb/MVFz2GFC7ozD7COPOglct1/z8CmSidqGE5BERddUZQsl/X6D9NB53o+I5MZAYht19+2WD6KOaHIs/nmrijWWlWqGWa6Vfkrae2EVfRa1LB1gKWXH3Sy7VkB3rqIYnF8Fcs2z5Einx50k/Wb2ZF+iZ2x+kq0f8Wbt0XD1Chj6K2Pqcytz4xyEfYTOxWxyY1H/Is3vlJ4m2XjHj/vZdR/efa+MOQlm5hLBy+QJqQnb27zFn2TL5Vk9ypfPaIdt+PhL+OOtGjabxv/h+aeXt/LgExvesxF8S8UrGolgkiEw5+V9U46eDQS3iYrbeBcd9ibPBXZY5ER6E9Kp+I7ZBxXct3bM1LLpI7P36pRw3sHAueJ4Eo//O///i5AFYfXtg9K/47/+LH712u87HkZ9KjVOWmohlC+8OKZoXuJmm97e3HGmYzoN/yR2qP8AAA" alt=""></i><span class="ldt" id="ldt"></span></div></div>
 <div class="page">
 <aside class="side">
 {side}</aside>
@@ -523,6 +531,9 @@ route();
 // ---- curtain: preloader (real progress of the images in view) and page-to-page transition ----
 var curtain=document.getElementById('curtain'),pct=document.getElementById('pct'),busy=false,ours=false;
 function setC(c,anim){{curtain.className='curtain'+(anim?' anim':'')+' '+c+' quiet'}}
+var ldt=document.getElementById('ldt'),LD=['Drawing icons','Coming up with concepts','Writing project descriptions','Animating screens','Picking mockups','Improving user experience','Aligning pixels','Choosing the perfect shade of blue','Arguing about kerning','Nudging things 1px to the left','Adding rounded corners','Naming layers properly','Fixing spacing again','Testing buttons','Polishing micro-interactions','Making it look effortless','Tidying up the design system','Checking contrast ratios','Fetching coffee','Adding a little magic'],ldLast=-1,ldTimer=0;
+function ldPick(){{var n;do{{n=Math.floor(Math.random()*LD.length)}}while(n===ldLast);ldLast=n;return LD[n]}}
+function ldStart(){{clearInterval(ldTimer);ldt.classList.remove('swap');ldt.textContent=ldPick();ldTimer=setInterval(function(){{ldt.classList.add('swap');setTimeout(function(){{ldt.textContent=ldPick();ldt.classList.remove('swap')}},300)}},4000)}}
 var lastPct=-1;function setPct(n){{if(n!==lastPct){{lastPct=n;pct.textContent=n+'%'}}}}
 function wait(ms){{return new Promise(function(r){{setTimeout(r,ms)}})}}
 // while the curtain is up the page scrollbar is hidden (it would show as a grey strip on the right); the width is kept so nothing shifts
@@ -539,7 +550,7 @@ function progress(minMs,capMs){{
   var list=media(),fontsOk=!document.fonts,shown=0,t0=performance.now();
   boost(list);
   if(document.fonts)document.fonts.ready.then(function(){{fontsOk=true}});
-  curtain.classList.remove('quiet');lastPct=-1;setPct(0);
+  curtain.classList.remove('quiet');lastPct=-1;setPct(0);ldStart();
   return new Promise(function(done){{
     (function tick(now){{
       var el=now-t0,ready=list.filter(isReady).length+(fontsOk?1:0),target=Math.min(ready/(list.length+1)*100,el/minMs*100);
@@ -549,7 +560,7 @@ function progress(minMs,capMs){{
       if(shown>=99.9){{setPct(100);wait(250).then(done);return}}
       requestAnimationFrame(tick);
     }})(t0);
-  }}).then(function(){{curtain.classList.add('quiet')}});
+  }}).then(function(){{curtain.classList.add('quiet');setTimeout(function(){{clearInterval(ldTimer)}},500);return wait(480)}});
 }}
 // after the first page is shown, quietly load the pictures of all other pages too, so later switches are instant
 function prefetchRest(){{setTimeout(function(){{boost([].slice.call(document.querySelectorAll('.view[hidden] img,.view[hidden] video')))}},500)}}
