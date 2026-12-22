@@ -394,13 +394,15 @@ h2{{font-size:12px;font-weight:600}}
   .drawer.show aside{{transform:translate3d(0,0,0)}}
   @media (prefers-reduced-motion:reduce){{.drawer,.drawer aside{{transition-duration:.01s}}}}
   .drawer aside.side{{display:block}}
-  .in{{position:relative;height:792px;width:calc(300px / var(--k,1));zoom:var(--k,1)}}
-  .in .portrait{{top:32px}}
-  .in h1{{top:154px;font-size:36px;letter-spacing:-.03em}}
-  .in .bio{{top:206px;width:194px}}
+  .in{{position:relative;height:748px;width:calc(300px / var(--k,1));zoom:var(--k,1)}}
+  .in .portrait{{top:32px;width:60px;height:81px;margin-left:-30px;border-radius:18px}}
+  .in .portrait img{{border-radius:18px}}
+  .in .portrait img.glow{{left:-18px;top:-10px;width:calc(100% + 36px);height:calc(100% + 36px);padding:18px;filter:blur(8px);border-radius:0}}
+  .in h1{{top:133px;font-size:36px;letter-spacing:-.03em}}
+  .in .bio{{top:185px;width:194px}}
   .in .bio p{{text-wrap:balance}}
-  .in .pages{{top:314px}}
-  .in .social{{top:461px}}
+  .in .pages{{top:277px}}
+  .in .social{{top:424px}}
   .in .signature{{display:none}}
   .in .work{{bottom:89px}}
   .in .work b,.in .work .dates{{display:inline}}
