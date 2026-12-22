@@ -383,9 +383,10 @@ h2{{font-size:12px;font-weight:600}}
   .page>aside.side{{display:none}}
   .topbar{{display:flex;align-items:center;gap:20px;position:sticky;top:0;z-index:30;height:var(--bar);padding:2px;background:var(--bg)}}
   .err{{height:max(calc(100dvh - var(--bar)),560px)}}
-  .bar-left{{display:flex;align-items:center;gap:12px;flex:none}}
+  .bar-left{{display:flex;align-items:center;gap:6px;flex:none}}
   .burger{{display:flex;align-items:center;justify-content:center;flex:none;width:45px;height:45px;border:0;border-radius:10px;background:var(--ink);color:#fff;cursor:pointer}}
-  .bar-name{{font:600 36px/1 var(--fh);letter-spacing:-.03em;color:inherit;text-decoration:none;white-space:nowrap}}
+  .bar-name{{display:flex;align-items:center;font:600 36px/1 var(--fh);letter-spacing:-.03em;color:inherit;text-decoration:none;white-space:nowrap}}
+  .bar-logo{{flex:none;display:block;width:36px;height:36px}}
   .bar-name .short{{display:none}}
   .bar-pages{{flex:1;display:flex;gap:2px;min-width:0}}
   .bar-pages .nav{{flex:1}}
@@ -420,6 +421,8 @@ h2{{font-size:12px;font-weight:600}}
   .pair{{grid-template-columns:1fr}}
   .bar-name .full{{display:none}}
   .bar-name .short{{display:inline}}
+  .bar-pages .nav{{justify-content:center;padding-inline:4px}}
+  .bar-pages .nav .ic{{display:none}}
   .err-text{{top:calc(203 / 791 * 100%);width:290px}}
   .err-btn{{height:45px;gap:6px;padding:14px 15px;border-radius:10px}}
   .back{{height:45px;gap:6px;padding:14px 15px 14px 11px;border-radius:10px}}
@@ -474,7 +477,7 @@ h2{{font-size:12px;font-weight:600}}
 <aside class="side">
 {side}</aside>
 <header class="topbar">
-<div class="bar-left"><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer">{ICON_BURGER}</button><a class="bar-name home-link" href="#home" aria-label="{NAME}"><span class="full">{NAME}</span><span class="short" aria-hidden="true">{INITIALS}</span></a></div>
+<div class="bar-left"><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer">{ICON_BURGER}</button><a class="bar-name home-link" href="#home" aria-label="{NAME}"><svg class="bar-logo" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M19.4756 2.95117C19.4756 8.73499 19.476 11.6267 20.6016 13.8359C21.5917 15.7791 23.1711 17.3594 25.1143 18.3496C27.3235 19.4753 30.2159 19.4756 36 19.4756H33.0488C27.265 19.4756 24.3733 19.476 22.1641 20.6016C20.2208 21.5917 18.6406 23.1711 17.6504 25.1143C16.5247 27.3235 16.5244 30.2159 16.5244 36V33.0488C16.5244 27.2653 16.5248 24.3732 15.3994 22.1641C14.4093 20.2208 12.829 18.6406 10.8857 17.6504C8.67649 16.5247 5.78415 16.5244 0 16.5244H2.95117C8.73467 16.5244 11.6268 16.5248 13.8359 15.3994C15.7792 14.4093 17.3594 12.8289 18.3496 10.8857C19.4753 8.67649 19.4756 5.78415 19.4756 0V2.95117Z" fill="currentColor"/></svg><span class="full">{NAME}</span><span class="short" aria-hidden="true">{INITIALS}</span></a></div>
 <nav class="bar-pages" aria-label="Pages"><a class="nav home-link" href="#home">{ICON_HOME}<span>Home</span></a><a class="nav" href="#about">{ICON_ABOUT}<span>About</span></a>{cv_link}</nav>
 </header>
 <div class="drawer" id="drawer" hidden><aside><div class="in">
