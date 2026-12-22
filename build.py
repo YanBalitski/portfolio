@@ -229,7 +229,7 @@ page = f'''<meta charset="utf-8"><script>document.documentElement.classList.add(
 {'<meta property="og:image" content="'+attr(SITE['share_image'])+'">' if SITE.get('share_image') else ''}
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%23060606%22/%3E%3Cg fill=%22%23fff%22%3E%3Cpath transform=%22translate%2812.279 42.969%29 scale%280.01472 -0.01472%29%22 d=%22M601 0H905V560L1448 1490H1092L848 1026C813 959 784 897 755 818C725 896 696 958 658 1026L406 1490H49L601 560Z%22/%3E%3Cpath transform=%22translate%2832.213 42.969%29 scale%280.01472 -0.01472%29%22 d=%22M135 0H764C1100 0 1276 175 1276 411C1276 632 1118 764 950 772V787C1103 821 1218 930 1218 1107C1218 1330 1053 1490 726 1490H135ZM440 251V655H712C865 655 962 565 962 440C962 327 883 251 704 251ZM440 864V1241H687C830 1241 909 1167 909 1058C909 938 812 864 681 864Z%22/%3E%3C/g%3E%3C/svg%3E">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#060606">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#060606">
 <link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/big-shoulders-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-tight-latin-400-normal.woff2) format("woff2")}}
@@ -287,6 +287,7 @@ h1 a{{color:inherit;text-decoration:none}}
   .work .dur{{display:none}}
 }}
 html.dk,html.dk body{{background:#060606}}
+html{{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
 html.shut body>*:not(.curtain){{visibility:hidden}}
 /* preloader + page transition: a dark curtain that slides over the page and away */
 .curtain{{position:fixed;top:auto;left:-8px;right:-8px;bottom:-160px;height:calc(100% + 320px);min-height:calc(100lvh + 320px);z-index:100;display:flex;align-items:center;justify-content:center;background:#060606;color:#fff;transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;isolation:isolate;pointer-events:all}}
