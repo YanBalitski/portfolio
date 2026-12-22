@@ -228,7 +228,7 @@ page = f'''<meta charset="utf-8"><script>document.documentElement.classList.add(
 <meta property="og:type" content="website">
 {'<meta property="og:image" content="'+attr(SITE['share_image'])+'">' if SITE.get('share_image') else ''}
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%23060606%22/%3E%3Cg fill=%22%23fff%22%3E%3Cpath transform=%22translate%2812.279 42.969%29 scale%280.01472 -0.01472%29%22 d=%22M601 0H905V560L1448 1490H1092L848 1026C813 959 784 897 755 818C725 896 696 958 658 1026L406 1490H49L601 560Z%22/%3E%3Cpath transform=%22translate%2832.213 42.969%29 scale%280.01472 -0.01472%29%22 d=%22M135 0H764C1100 0 1276 175 1276 411C1276 632 1118 764 950 772V787C1103 821 1218 930 1218 1107C1218 1330 1053 1490 726 1490H135ZM440 251V655H712C865 655 962 565 962 440C962 327 883 251 704 251ZM440 864V1241H687C830 1241 909 1167 909 1058C909 938 812 864 681 864Z%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="32.png"><link rel="icon" type="image/png" sizes="16x16" href="16.png"><link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#060606">
 <link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/big-shoulders-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -294,6 +294,12 @@ html.shut body>*:not(.curtain){{visibility:hidden}}
 .curtain.below{{clip-path:inset(calc(100% - 150px) 0 0 0);-webkit-clip-path:inset(calc(100% - 150px) 0 0 0)}}
 .curtain.above{{clip-path:inset(0 0 calc(100% - 150px) 0);-webkit-clip-path:inset(0 0 calc(100% - 150px) 0)}}
 .curtain.idle{{visibility:hidden}}
+/* phones/tablets: the curtain appears at once (a static full-screen layer) and fades out, no sliding: iOS leaves a gap under the toolbar while a layer moves */
+@media (pointer:coarse),(max-width:739px){{
+.curtain.below,.curtain.above{{clip-path:inset(0);-webkit-clip-path:inset(0);opacity:0}}
+.curtain.anim{{transition:opacity .4s ease}}
+.curtain.anim.shut{{transition:none}}
+}}
 .curtain .pct,.curtain .ld{{position:absolute;bottom:180px;transition:opacity .45s ease;will-change:opacity;transform:translateZ(0);-webkit-font-smoothing:antialiased}}
 .curtain .pct{{right:28px;font:600 15px/18px var(--fh);letter-spacing:.01em;font-variant-numeric:tabular-nums;text-align:right}}
 .curtain .ld{{left:28px;display:flex;align-items:center;gap:6px;font-size:12px;line-height:17px;font-weight:400}}
@@ -528,6 +534,7 @@ function shuffleMore(name){{
 }}
 route();
 // ---- curtain: preloader (real progress of the images in view) and page-to-page transition ----
+var INST=matchMedia('(pointer:coarse),(max-width:739px)').matches;
 var curtain=document.getElementById('curtain'),pct=document.getElementById('pct'),busy=false,ours=false;
 function setC(c,anim){{curtain.className='curtain'+(anim?' anim':'')+' '+c+' quiet'}}
 var ldt=document.getElementById('ldt'),LD=['Drawing icons','Coming up with concepts','Writing project descriptions','Animating screens','Picking mockups','Improving user experience','Aligning pixels','Choosing the perfect shade of blue','Arguing about kerning','Nudging things 1px to the left','Adding rounded corners','Naming layers properly','Fixing spacing again','Testing buttons','Polishing micro-interactions','Making it look effortless','Tidying up the design system','Checking contrast ratios','Fetching coffee','Adding a little magic'],ldLast=-1,ldTimer=0;
@@ -547,8 +554,8 @@ function wait(ms){{return new Promise(function(r){{setTimeout(r,ms)}})}}
 // while the curtain is up the page scrollbar is hidden (it would show as a grey strip on the right); the width is kept so nothing shifts
 function lock(on){{var d=document.documentElement,b=document.body;if(on){{var w=innerWidth-d.clientWidth;d.style.overflow='hidden';b.style.paddingRight=w+'px'}}else{{d.style.overflow='';b.style.paddingRight=''}}}}
 lock(true);
-function reveal(){{document.documentElement.classList.remove('shut','dk');document.documentElement.classList.add('go','goa');setC('above',true);return wait(720).then(function(){{curtain.className='curtain below quiet idle';lock(false)}})}}
-function cover(){{document.documentElement.classList.remove('goa');lock(true);curtain.className='curtain below quiet';void curtain.offsetWidth;setC('shut',true);return wait(720).then(function(){{document.documentElement.classList.add('shut','dk')}})}}
+function reveal(){{document.documentElement.classList.remove('shut','dk');document.documentElement.classList.add('go','goa');setC('above',true);return wait(INST?450:720).then(function(){{curtain.className='curtain below quiet idle';lock(false)}})}}
+function cover(){{document.documentElement.classList.remove('goa');lock(true);curtain.className='curtain below quiet';void curtain.offsetWidth;setC('shut',true);return wait(INST?60:720).then(function(){{document.documentElement.classList.add('shut','dk')}})}}
 // preload: everything of the page that is about to open (all its pictures and videos, not only the first screen) + fonts.
 // The black curtain shows the real progress and only lifts when it is loaded (or after a safety timeout).
 function media(){{return [].slice.call(document.querySelectorAll('img,video')).filter(function(m){{return !m.closest('[hidden]')}})}}
