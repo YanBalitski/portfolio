@@ -297,13 +297,10 @@ html.shut body>*:not(.curtain){{visibility:hidden}}
 .curtain .pct,.curtain .ld{{position:absolute;bottom:180px;transition:opacity .45s ease;will-change:opacity;transform:translateZ(0);-webkit-font-smoothing:antialiased}}
 .curtain .pct{{right:28px;font:600 15px/18px var(--fh);letter-spacing:.01em;font-variant-numeric:tabular-nums;text-align:right}}
 .curtain .ld{{left:28px;display:flex;align-items:center;gap:6px;font-size:12px;line-height:17px;font-weight:400}}
-.curtain .ld i{{position:relative;flex:none;width:24px;height:24px;animation:ldspin 1.8s infinite}}
+.curtain .ld i{{position:relative;flex:none;width:24px;height:24px;opacity:0}}
 .curtain .ld img{{position:absolute;left:-4px;top:-4px;width:32px;height:32px;display:block}}
-.curtain .ldt{{transition:opacity .3s ease}}
-.curtain .ldt.swap{{opacity:0}}
+.curtain .ldt{{opacity:0}}
 .curtain.quiet .pct,.curtain.quiet .ld{{opacity:0}}
-@keyframes ldspin{{0%{{transform:rotate(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}}66.6%{{transform:rotate(360deg)}}100%{{transform:rotate(360deg)}}}}
-@media (prefers-reduced-motion:reduce){{.curtain .ld i{{animation:none}}}}
 @media (prefers-reduced-motion:reduce){{.curtain.anim{{transition-duration:.01s}}}}
 main{{min-width:0}}
 .grid{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 2px;padding:2px 2px 24px}}
@@ -533,7 +530,16 @@ var curtain=document.getElementById('curtain'),pct=document.getElementById('pct'
 function setC(c,anim){{curtain.className='curtain'+(anim?' anim':'')+' '+c+' quiet'}}
 var ldt=document.getElementById('ldt'),LD=['Drawing icons','Coming up with concepts','Writing project descriptions','Animating screens','Picking mockups','Improving user experience','Aligning pixels','Choosing the perfect shade of blue','Arguing about kerning','Nudging things 1px to the left','Adding rounded corners','Naming layers properly','Fixing spacing again','Testing buttons','Polishing micro-interactions','Making it look effortless','Tidying up the design system','Checking contrast ratios','Fetching coffee','Adding a little magic'],ldLast=-1,ldTimer=0;
 function ldPick(){{var n;do{{n=Math.floor(Math.random()*LD.length)}}while(n===ldLast);ldLast=n;return LD[n]}}
-function ldStart(){{clearInterval(ldTimer);ldt.classList.remove('swap');ldt.textContent=ldPick();ldTimer=setInterval(function(){{ldt.classList.add('swap');setTimeout(function(){{ldt.textContent=ldPick();ldt.classList.remove('swap')}},300)}},4000)}}
+// Figma motion "Loader" (527:7522): the star flies in from the left, drifts, flies out to the right while the phrase fades in and out; one phrase = 1.429s
+var ldI=document.querySelector('.ld i'),LDT=1429.03,ldX=[[0,-130],[.07,-29.788],[.14,-12.066],[.204,-10],[.21,-9.769],[.28,-7.073],[.3498,-4.377],[.4198,-1.681],[.4898,1.015],[.5598,3.711],[.6298,6.407],[.6998,9.103],[.723,10],[.7232,10],[.7698,10.885],[.8398,22.414],[.9098,84.056],[.927,130],[1,130]];
+function ldPlay(){{
+  ldt.textContent=ldPick();
+  var e=function(t){{return t?'cubic-bezier(.5,0,.5,1)':'linear'}};
+  ldI.animate(ldX.map(function(k){{return {{offset:k[0],transform:'translateX('+k[1]+'px)'}}}}),{{duration:LDT,easing:'linear'}});
+  ldI.animate([{{offset:0,opacity:0,easing:e(1)}},{{offset:.01854,opacity:1,easing:'linear'}},{{offset:.9085,opacity:1,easing:e(1)}},{{offset:.927,opacity:0,easing:'linear'}},{{offset:1,opacity:0}}],{{duration:LDT}});
+  ldt.animate([{{offset:0,opacity:0,easing:e(1)}},{{offset:.082,opacity:1,easing:e(1)}},{{offset:.8786,opacity:1,easing:e(1)}},{{offset:.9158,opacity:0,easing:'linear'}},{{offset:1,opacity:0}}],{{duration:LDT}});
+}}
+function ldStart(){{clearInterval(ldTimer);if(!ldI.animate){{ldt.textContent=ldPick();ldt.style.opacity=1;ldI.style.opacity=1;return}}ldPlay();ldTimer=setInterval(ldPlay,LDT)}}
 var lastPct=-1;function setPct(n){{if(n!==lastPct){{lastPct=n;pct.textContent=n+'%'}}}}
 function wait(ms){{return new Promise(function(r){{setTimeout(r,ms)}})}}
 // while the curtain is up the page scrollbar is hidden (it would show as a grey strip on the right); the width is kept so nothing shifts
