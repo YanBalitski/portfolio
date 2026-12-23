@@ -36,8 +36,8 @@
   "gallery": [
     {
       "layout": "wide",
-      "image": "/img/uploads/01-kova-sonoma.jpg",
-      "video": ""
+      "image": "",
+      "video": "/img/uploads/01-kova-sonoma.mp4"
     },
     {
       "layout": "square",
