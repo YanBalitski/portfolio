@@ -36,53 +36,43 @@
   "gallery": [
     {
       "layout": "wide",
-      "image": "/img/uploads/01iwanto.jpg",
-      "video": ""
+      "video": "/img/uploads/01iwanto.mp4"
     },
     {
       "layout": "square",
-      "image": "/img/uploads/02iwanto.jpg",
-      "video": ""
+      "video": "/img/uploads/02iwanto.mp4"
     },
     {
       "layout": "square",
-      "image": "/img/uploads/03iwanto.jpg",
-      "video": ""
+      "image": "/img/uploads/03iwanto.jpg"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/04iwanto.jpg",
-      "video": ""
+      "video": "/img/uploads/04iwanto.mp4"
     },
     {
       "layout": "square",
-      "image": "/img/uploads/05iwanto.jpg",
-      "video": ""
+      "image": "/img/uploads/05iwanto.jpg"
     },
     {
       "layout": "square",
-      "image": "/img/uploads/06iwanto.jpg",
-      "video": ""
+      "video": "/img/uploads/06iwanto.mp4"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/07iwanto.jpg",
-      "video": ""
+      "image": "/img/uploads/07iwanto.jpg"
     },
     {
       "layout": "square",
-      "image": "/img/uploads/08iwanto.jpg",
-      "video": ""
+      "video": "/img/uploads/08iwanto.mp4"
     },
     {
       "layout": "square",
-      "image": "/img/uploads/9iwanto.jpg",
-      "video": ""
+      "image": "/img/uploads/09iwanto.jpg"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/10iwanto.jpg",
-      "video": ""
+      "image": "/img/uploads/10iwanto.jpg"
     },
     {
       "layout": "square",
@@ -95,6 +85,14 @@
     {
       "layout": "wide",
       "image": "/img/uploads/13iwanto.jpg"
+    },
+    {
+      "layout": "square",
+      "video": "/img/uploads/14iwanto.mp4"
+    },
+    {
+      "layout": "square",
+      "image": "/img/uploads/15iwanto.jpg"
     }
   ]
 }
