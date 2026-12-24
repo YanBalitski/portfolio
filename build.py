@@ -327,7 +327,7 @@ main{{min-width:0}}
 .err-btn{{display:inline-flex;align-items:center;gap:4px;height:28px;padding:2px 8px 2px 10px;border-radius:6px;background:var(--ink);color:#fff;font-weight:500;text-decoration:none;cursor:pointer}}
 .err-btn::after{{content:"";width:5px;height:5px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg);margin-left:-1px}}
 .err-art{{position:absolute;left:52.3%;bottom:164px;width:min(92.7%,1057px);height:auto;transform:translate(-50%,50%) rotate(-2.24deg);user-select:none;pointer-events:none}}
-.info h2{{max-width:350px;font:800 19px/1.2 var(--fh);letter-spacing:0;margin:16px 0 24px}}
+.info h2{{max-width:none;font:800 40px/1.2 var(--fh);letter-spacing:-.01em;margin:16px 0 16px}}  /* Figma 436:8129: 40px, tracking -1%, 16px to the back button and to the table */
 .row{{position:relative;display:grid;grid-template-columns:min(124px,40%) minmax(0,200px);column-gap:2px;padding:8px 0}}
 .row{{border-top:1px solid var(--ink)}}
 .row:last-child{{border-bottom:1px solid var(--ink)}}
