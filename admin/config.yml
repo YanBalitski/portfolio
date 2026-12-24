@@ -29,6 +29,7 @@ collections:
       - {label: Title, name: title, widget: string}
       - {label: "Position on the home page (1 = first)", name: order, widget: number, value_type: int, min: 1}
       - {label: "Open a case page when the card is clicked", name: page, widget: boolean, default: false, hint: "Off = the card stays plain (no page yet)."}
+      - {label: "Coming soon (card is not clickable, tooltip 'Coming soon')", name: soon, widget: boolean, default: false, hint: "On = the cover shows a Coming soon tooltip on hover and the case page stays closed. Switch off when the case is ready."}
       - {label: "What (shown on the card and on the page)", name: what, widget: string, hint: "e.g. Mobile game, Website, Branding, Design Concept. For 'Design Concept' the page gets 4 wide blocks and My Role says The Playmaker."}
       - label: "Card lines (home page, under the title)"
         name: services

@@ -109,7 +109,7 @@ ENTRIES.sort(key=lambda d: (d.get('order', 999), d['key']))  # = order of the ca
 # Projects with "page" switched on get a case page; the others stay plain cards. Every page is rendered by project(), so template changes apply to all.
 PROJECTS = {}
 for d in ENTRIES:
-    if not d.get('page'): continue
+    if not d.get('page') or d.get('soon'): continue  # 'soon' = coming soon: no page, not clickable
     PROJECTS[d['key']] = {'title': d['title'], 'where': [x for x in (d.get('studio'), d.get('year')) if x], 'what': d.get('what', ''),
         'about': d.get('about') or [], 'scope': d.get('scope') or [], 'role': d.get('role') or [],
         'links': [(l['label'], l['url']) for l in (d.get('links') or [])], 'outcome': d.get('outcome') or [], 'gallery': d.get('gallery') or []}
@@ -173,11 +173,13 @@ CONCEPT = ['Creating an idea','SaaS Design','Animation']  # case page Scope
 CARD_CONCEPT = ['SaaS Design','Animation']  # home cards (Figma 286:502)
 BRAND = ['Discovery','Logo','Key of visual','Tone of voice']
 works = [(d['key'], d['title'], d.get('what',''), d.get('services') or []) for d in ENTRIES]  # home order
+SOON = {d['key'] for d in ENTRIES if d.get('soon')}
 def card(work):  # home grid and "Other projects"
     key,title,kind,services = work
     s = f'<p class="services">{"<br>".join(esc(x) for x in services)}</p>' if services else ''
     tag, href = ('a', f' href="#{key}"') if key in PROJECTS else ('article','')
-    return f'<{tag} class="card"{href}>{slot(COVER.get(key) or key,"cover",title,COVER_BG)}<div><h2>{esc(title)}</h2><p class="kind">{esc(kind)}</p></div>{s}</{tag}>\n'
+    cls = 'card soon' if key in SOON else 'card'
+    return f'<{tag} class="{cls}"{href}>{slot(COVER.get(key) or key,"cover",title,COVER_BG)}<div><h2>{esc(title)}</h2><p class="kind">{esc(kind)}</p></div>{s}</{tag}>\n'
 cards = ''.join(card(w) for w in works)
 POOL = ''.join('<div data-k="' + w[0] + '">' + card(w) + '</div>' for w in works if w[0] in PROJECTS)  # cards for the random "Other projects"
 jobs = ''
@@ -311,6 +313,9 @@ html.shut body>*:not(.curtain){{visibility:hidden}}
 main{{min-width:0}}
 .grid{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 2px;padding:2px 2px 24px}}
 .card{{display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none}}
+.card.soon{{cursor:default}}
+.soon-tip{{position:fixed;left:0;top:0;z-index:150;display:flex;align-items:center;height:28px;padding:2px 10px;border-radius:6px;background:var(--tag);color:var(--ink);font:500 12px/17px inherit;font-family:inherit;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s ease;will-change:transform}}
+.soon-tip.on{{opacity:1}}
 .project{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2px;padding-inline:2px;align-items:start}}
 .info{{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 0}}
 .back{{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:28px;padding:2px 10px 2px 8px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:500;line-height:17px;text-decoration:none;vertical-align:top}}
@@ -537,6 +542,26 @@ function shuffleMore(name){{
 }}
 route();
 // ---- curtain: preloader (real progress of the images in view) and page-to-page transition ----
+// "Coming soon" tooltip next to the cursor (Figma 387:9025); on touch it shows at the tap point for a moment
+(function(){{
+  var tip=document.createElement('div');tip.className='soon-tip';tip.textContent='Coming soon';tip.setAttribute('aria-hidden','true');document.body.appendChild(tip);
+  var tm=0;
+  function put(x,y){{tip.style.transform='translate('+Math.round(x-tip.offsetWidth-3)+'px,'+Math.round(y-26)+'px)'}}
+  function hide(){{tip.classList.remove('on')}}
+  document.addEventListener('pointermove',function(e){{
+    if(e.pointerType==='touch')return;
+    var c=e.target.closest&&e.target.closest('.card.soon');
+    if(c){{put(e.clientX,e.clientY);tip.classList.add('on')}}else hide();
+  }});
+  document.addEventListener('mouseleave',hide);
+  document.addEventListener('click',function(e){{
+    var c=e.target.closest&&e.target.closest('.card.soon');
+    if(!c)return;
+    e.preventDefault();
+    if(e.pointerType==='mouse'&&matchMedia('(hover:hover)').matches)return;
+    put(e.clientX,e.clientY);tip.classList.add('on');clearTimeout(tm);tm=setTimeout(hide,1500);
+  }});
+}})();
 var INST=matchMedia('(pointer:coarse),(max-width:739px)').matches;
 var curtain=document.getElementById('curtain'),pct=document.getElementById('pct'),busy=false,ours=false;
 function setC(c,anim){{curtain.className='curtain'+(anim?' anim':'')+' '+c+' quiet'}}
