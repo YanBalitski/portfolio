@@ -40,46 +40,46 @@
     {
       "layout": "wide",
       "image": "",
-      "video": "/img/uploads/1-video.mp4"
+      "video": "/img/uploads/1-video.webm"
     },
     {
       "layout": "square",
-      "image": "/img/uploads/2.webp",
+      "image": "/img/uploads/2.jpg",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "/img/uploads/3.webp",
-      "video": ""
-    },
-    {
-      "layout": "wide",
-      "image": "",
-      "video": "/img/uploads/4-video.mp4"
-    },
-    {
-      "layout": "square",
-      "image": "",
-      "video": "/img/uploads/video-5.mp4"
-    },
-    {
-      "layout": "square",
-      "image": "/img/uploads/6.webp",
+      "image": "/img/uploads/3.jpg",
       "video": ""
     },
     {
       "layout": "wide",
       "image": "",
-      "video": "/img/uploads/video-7.mp4"
+      "video": "/img/uploads/4-video.webm"
     },
     {
       "layout": "square",
       "image": "",
-      "video": "/img/uploads/8-video.mp4"
+      "video": "/img/uploads/video-5.webm"
     },
     {
       "layout": "square",
-      "image": "/img/uploads/9.webp",
+      "image": "/img/uploads/6.jpg",
+      "video": ""
+    },
+    {
+      "layout": "wide",
+      "image": "",
+      "video": "/img/uploads/video-7.webm"
+    },
+    {
+      "layout": "square",
+      "image": "",
+      "video": "/img/uploads/8-video.webm"
+    },
+    {
+      "layout": "square",
+      "image": "/img/uploads/9.jpg",
       "video": ""
     },
     {
