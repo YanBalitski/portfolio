@@ -22,7 +22,7 @@
   "gallery": [
     {
       "layout": "wide",
-      "image": "/img/uploads/1-hz.webp"
+      "image": "/img/uploads/1-hz.jpg"
     },
     {
       "layout": "wide",
@@ -34,27 +34,27 @@
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/4-hz.webp"
+      "image": "/img/uploads/4-hz.jpg"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/5-hz.webp"
+      "image": "/img/uploads/5-hz.jpg"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/6-hz.webp"
+      "image": "/img/uploads/6-hz.jpg"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/7-hz.webp"
+      "image": "/img/uploads/7-hz.jpg"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/8-hz.webp"
+      "image": "/img/uploads/8-hz.jpg"
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/9-hz.webp"
+      "image": "/img/uploads/9-hz.jpg"
     }
   ]
 }
