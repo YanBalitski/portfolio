@@ -1,7 +1,8 @@
 {
   "title": "AgaveSkool - Agave Spirits Database",
-  "order": 1,
+  "order": 10,
   "page": true,
+  "soon": true,
   "what": "Website",
   "services": [
     "Discovery",
@@ -83,6 +84,5 @@
       "image": "/img/uploads/10-agaveskool.webp",
       "video": ""
     }
-  ],
-  "soon": true
+  ]
 }
