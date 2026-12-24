@@ -1,7 +1,8 @@
 {
   "title": "TactNib - Targets and a Shooting Analysis App",
-  "order": 10,
+  "order": 9,
   "page": true,
+  "soon": true,
   "what": "Website",
   "services": [
     "UX Review",
@@ -30,6 +31,5 @@
   ],
   "outcome": [
     "Delivered a redesigned website and a new visual direction, creating a foundation for a more engaging product presentation and future brand expansion."
-  ],
-  "soon": true
+  ]
 }
