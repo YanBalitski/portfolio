@@ -75,6 +75,7 @@ ICON_HOME='<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none
 ICON_ABOUT='<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17a2.5 2.5 0 0 0 2 0"/><path d="M12 3c-4.664 0-7.396 2.331-7.862 5.595a11.816 11.816 0 0 0 2 8.592a10.777 10.777 0 0 0 3.199 3.064c1.666 1 3.664 1 5.33 0a10.777 10.777 0 0 0 3.199-3.064a11.89 11.89 0 0 0 2-8.592c-.466-3.265-3.198-5.595-7.862-5.595z"/><path d="M8 11l2 2"/><path d="M16 11l-2 2"/></svg>'
 ICON_CV='<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1-2-2v-14a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 17h6"/><path d="M9 13h6"/></svg>'
 ICON_BURGER='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>'
+ICON_UP='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6l6 6"/></svg>'
 ICON_CLOSE='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
 MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec']
 def duration(dates):  # "Oct 2022 - Oct 2026" -> "4 yrs 1 mo" (both end months counted, as in Figma)
@@ -222,6 +223,17 @@ side = f'''{home("portrait")}
 {SIGDRAW or slot(SITE["signature"],"signature","Signature")}
 <section class="work"><h3>Work experience</h3><ul>{jobs}</ul></section>
 '''
+def yrs(d):
+    y = re.findall(r'\d{4}', d)
+    return 'Present' if 'present' in d.lower() else ' - '.join(dict.fromkeys(y)) if len(set(y)) > 1 else (y[0] if y else d)
+hero_jobs = ''.join(
+    f'<li>{slot(j["logo"],"hlogo","")}<b>{esc(j["company"])}</b><span>{esc(j.get("role_short") or j["role"])}</span><em>{esc(yrs(j["dates"]))}</em></li>'
+    for j in reversed(SITE['jobs']))
+hero = f'''<section class="hero">{home("portrait")}<h1><a class="home-link" href="#home">{NAME}</a></h1>
+<div class="bio">{"".join("<p>"+esc(t)+"</p>" for t in SITE["tagline"])}</div>
+<nav class="social" aria-label="Contacts">{link("","Linkedin",LINKEDIN)}{link("","Email",MAIL)}{link("","Telegram",TELEGRAM)}</nav>
+<p class="address" hidden>{esc(EMAIL)}</p>
+<ul class="hjobs">{hero_jobs}</ul></section>'''
 page = f'''<meta charset="utf-8"><script>document.documentElement.classList.add("shut","dk");(function(){{var d=document.documentElement,m=function(){{var t=document.querySelector('meta[name=theme-color]');if(t)t.setAttribute("content",d.classList.contains("dk")?"#060606":"#ffffff")}};new MutationObserver(m).observe(d,{{attributes:true,attributeFilter:["class"]}});document.addEventListener("DOMContentLoaded",m)}})()</script>
 <title>{esc(SITE['title'])}</title>
 <meta name="description" content="{attr(SITE['description'])}">
@@ -246,7 +258,7 @@ page = f'''<meta charset="utf-8"><script>document.documentElement.classList.add(
 body{{background:var(--bg);color:var(--ink);font:400 12px/17px "Inter Tight",Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}}
 .page{{display:grid;grid-template-columns:clamp(177px,calc(100vw - 1140px),300px) minmax(0,1fr);align-items:start}}
 .page>aside{{position:sticky;top:min(0px,calc(100vh - 840px));height:max(100vh,840px);container-type:inline-size}}
-.topbar,.drawer{{display:none}}
+.topbar,.totop,.hero{{display:none}}
 [hidden]{{display:none!important}}
 .side>*,.in>*{{position:absolute}}
 .address{{left:20px;top:622px;user-select:all;z-index:2;padding:2px 4px;background:var(--bg);border:1px solid var(--ink)}}
@@ -407,46 +419,42 @@ h2{{font-size:12px;font-weight:600}}
   .page>aside.side{{display:none}}
   .topbar{{display:flex;align-items:center;gap:20px;position:sticky;top:0;z-index:30;height:var(--bar);padding:2px;background:var(--bg)}}
   .err{{height:max(calc(100dvh - var(--bar)),560px)}}
-  .bar-left{{display:flex;align-items:center;gap:6px;flex:none}}
-  .burger{{display:flex;align-items:center;justify-content:center;flex:none;width:45px;height:45px;border:0;border-radius:10px;background:var(--ink);color:#fff;cursor:pointer}}
-  .bar-name{{display:flex;align-items:center;font:600 36px/1 var(--fh);letter-spacing:-.03em;color:inherit;text-decoration:none;white-space:nowrap}}
-  .bar-logo{{flex:none;display:block;width:36px;height:36px}}
-  .bar-name .short{{display:none}}
   .bar-pages{{flex:1;display:flex;gap:2px;min-width:0}}
-  .bar-pages .nav{{flex:1}}
+  .bar-pages .nav{{flex:1;justify-content:center}}
   .grid{{padding-top:0}}
   .gallery,.photos{{padding-top:0}}
   .info,.about-mid{{top:var(--bar);height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar))}}
-  .menu-open{{overflow:hidden}}
-  .drawer{{position:fixed;inset:0;z-index:40;background:rgba(6,6,6,0);display:block;transition:background-color .7s cubic-bezier(.76,0,.24,1)}}
-  .drawer.show{{background:rgba(6,6,6,.4)}}
-  .drawer[hidden]{{display:none}}
-  .drawer aside{{position:absolute;left:50%;top:var(--bar);width:300px;max-width:calc(100% - 4px);height:auto;max-height:calc(100dvh - var(--bar) - 8px);margin-left:-150px;border-radius:30px;background:var(--bg);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;transform:translate3d(0,-120%,0);transition:transform .7s cubic-bezier(.76,0,.24,1);will-change:transform}}
-  .drawer.show aside{{transform:translate3d(0,0,0)}}
-  @media (prefers-reduced-motion:reduce){{.drawer,.drawer aside{{transition-duration:.01s}}}}
-  .drawer aside.side{{display:block}}
-  .in{{position:relative;height:748px;width:calc(300px / var(--k,1));zoom:var(--k,1)}}
-  .in .portrait{{top:32px;width:60px;height:81px;margin-left:-30px;border-radius:18px}}
-  .in .portrait img{{border-radius:18px}}
-  .in .portrait img.glow{{left:-18px;top:-10px;width:calc(100% + 36px);height:calc(100% + 36px);padding:18px;filter:blur(8px);border-radius:0}}
-  .in h1{{top:133px;font-size:36px;letter-spacing:-.03em}}
-  .in .bio{{top:185px;width:194px}}
-  .in .bio p{{text-wrap:balance}}
-  .in .pages{{top:277px}}
-  .in .social{{top:424px}}
-  .in .signature{{display:none}}
-  .in .work{{bottom:89px}}
-  .in .work b,.in .work .dates{{display:inline}}
-  .in .work .dur{{display:none}}
-  .in .address{{top:56px}}
-  .close{{left:20px;right:20px;bottom:20px;height:45px;display:flex;align-items:center;justify-content:center;gap:6px;padding:14px 15px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:inherit;font-weight:500;cursor:pointer}}
+  .hero{{display:block;grid-column:1/-1;position:relative;padding:48px 0 18px;text-align:center}}
+  .hero .portrait{{position:relative;left:auto;top:auto;display:block;width:75px;height:103px;margin:0 auto;border-radius:22.78px}}
+  .hero .portrait img{{border-radius:22.78px}}
+  .hero .portrait img.glow{{left:-22px;top:-12px;width:calc(100% + 44px);height:calc(100% + 44px);padding:22px;filter:blur(10.4px);border-radius:0}}
+  .hero h1{{left:auto;right:auto;top:auto;margin-top:24px;font:600 32px/1 var(--fh);letter-spacing:-.03em}}
+  .hero h1 a{{color:inherit;text-decoration:none}}
+  .hero .bio{{left:auto;top:auto;transform:none;width:340px;max-width:calc(100% - 20px);margin:12px auto 0;gap:0}}
+  .hero .social{{left:auto;right:auto;top:auto;display:flex;gap:4px;width:230px;margin:20px auto 0}}
+  .hero .social .tag{{font-size:12px;padding-inline:4px}}
+  .hero .social>*{{flex:1;min-width:0}}
+  .hero .address{{left:auto;top:auto;margin:8px auto 0;display:block;user-select:all}}
+  .hero .address[hidden]{{display:none}}
+  .hjobs{{list-style:none;display:grid;grid-template-columns:repeat(3,143px);justify-content:center;margin-top:40px}}
+  .hjobs li{{display:flex;flex-direction:column;align-items:center;gap:4px}}
+  .hjobs .hlogo{{width:48px;height:48px;border-radius:12px;overflow:hidden;margin-bottom:8px;background:rgba(111,118,120,.2);box-shadow:0 8px 12px rgba(0,0,0,.24)}}
+  .hjobs li:first-child .hlogo{{border:1px solid #d2d3d4;box-shadow:0 8px 12px rgba(0,0,0,.08)}}
+  .hjobs .hlogo img{{width:100%;height:100%;object-fit:cover}}
+  .hjobs b{{font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+  .hjobs span{{max-width:100%}}
+  .hjobs em{{font-style:normal;color:var(--muted)}}
+  .totop{{position:fixed;left:50%;bottom:20px;z-index:35;display:flex;align-items:center;justify-content:center;gap:4px;height:45px;padding:14px 18px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:500 12px/17px inherit;font-family:inherit;white-space:nowrap;cursor:pointer;transform:translate(-50%,16px);opacity:0;visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility 0s .25s}}
+  .totop.on{{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s ease,transform .25s ease}}
 }}
 @media (max-width:739px){{
   .pair{{grid-template-columns:1fr}}
-  .bar-name .full{{display:none}}
-  .bar-name .short{{display:inline}}
-  .bar-pages .nav{{justify-content:center;padding-inline:4px}}
-  .bar-pages .nav .ic{{display:none}}
+  .bar-pages .nav,.hero .tag{{background:rgba(111,118,120,.1)}}
+  .hero{{padding-bottom:16px}}
+  .hero .bio{{width:241px}}
+  .hero .social{{width:202px}}
+  .hjobs{{grid-template-columns:repeat(3,100px)}}
+  .totop{{bottom:58px}}
   .err-text{{top:calc(203 / 791 * 100%);width:290px}}
   .err-btn{{height:45px;gap:6px;padding:14px 15px;border-radius:10px}}
   .back{{height:45px;gap:6px;padding:14px 15px 14px 11px;border-radius:10px}}
@@ -501,42 +509,26 @@ h2{{font-size:12px;font-weight:600}}
 <aside class="side">
 {side}</aside>
 <header class="topbar">
-<div class="bar-left"><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer">{ICON_BURGER}</button><a class="bar-name home-link" href="#home" aria-label="{NAME}"><svg class="bar-logo" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M19.4756 2.95117C19.4756 8.73499 19.476 11.6267 20.6016 13.8359C21.5917 15.7791 23.1711 17.3594 25.1143 18.3496C27.3235 19.4753 30.2159 19.4756 36 19.4756H33.0488C27.265 19.4756 24.3733 19.476 22.1641 20.6016C20.2208 21.5917 18.6406 23.1711 17.6504 25.1143C16.5247 27.3235 16.5244 30.2159 16.5244 36V33.0488C16.5244 27.2653 16.5248 24.3732 15.3994 22.1641C14.4093 20.2208 12.829 18.6406 10.8857 17.6504C8.67649 16.5247 5.78415 16.5244 0 16.5244H2.95117C8.73467 16.5244 11.6268 16.5248 13.8359 15.3994C15.7792 14.4093 17.3594 12.8289 18.3496 10.8857C19.4753 8.67649 19.4756 5.78415 19.4756 0V2.95117Z" fill="currentColor"/></svg><span class="full">{NAME}</span><span class="short" aria-hidden="true">{INITIALS}</span></a></div>
 <nav class="bar-pages" aria-label="Pages"><a class="nav home-link" href="#home">{ICON_HOME}<span>Home</span></a><a class="nav" href="#about">{ICON_ABOUT}<span>About</span></a>{cv_link}</nav>
 </header>
-<div class="drawer" id="drawer" hidden><aside><div class="in">
-{side}<button class="close" type="button">{ICON_CLOSE}Close Menu</button></div></aside></div>
+<button class="totop" id="totop" type="button" aria-label="To the top">{ICON_UP}<span>To the top</span></button>
 <main>
 <div class="grid view" data-view="home">
-{cards}</div>
+{hero}{cards}</div>
 {"".join(project(k,p) for k,p in PROJECTS.items())}{about()}{ERR_VIEW}</main>
 <template id="pool">{POOL}</template>
 </div>
 <script>
 // mailto: can be blocked inside the claude.ai frame, so also reveal the address
-document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){{a.addEventListener('click',function(){{a.closest('aside,header').querySelector('.address').hidden=false}})}});
-// narrow screens: the burger opens the full sidebar
-var burger=document.querySelector('.burger'),drawer=document.getElementById('drawer');
-var closer=drawer.querySelector('.close');
-function fit(){{var h=window.innerHeight-49-16,k=Math.max(.6,Math.min(1,h/748));drawer.style.setProperty('--k',k.toFixed(3))}}
-fit();addEventListener('resize',fit);addEventListener('orientationchange',fit);
-var menuT=0;
-// the menu comes down from the top with the same motion as the loader curtain, and goes back up the same way
-function menu(open){{
-  var inside=drawer.contains(document.activeElement),shown=drawer.classList.contains('show');
-  if(open===shown&&(open||drawer.hidden))return;
-  clearTimeout(menuT);
-  burger.setAttribute('aria-expanded',open);
-  document.documentElement.classList.toggle('menu-open',open);
-  if(open){{drawer.hidden=false;drawer.scrollTop=0;void drawer.offsetWidth;drawer.classList.add('show');closer.focus({{preventScroll:true}})}}
-  else{{drawer.classList.remove('show');menuT=setTimeout(function(){{drawer.hidden=true}},innerWidth>=1317?0:720);if(inside)burger.focus({{preventScroll:true}})}}
-}}
-closer.addEventListener('click',function(){{menu(false)}});
-drawer.addEventListener('click',function(e){{if(e.target===drawer)menu(false)}});
-burger.addEventListener('click',function(){{menu(!drawer.classList.contains('show'))}});
-addEventListener('keydown',function(e){{if(e.key==='Escape')menu(false)}});
-addEventListener('resize',function(){{if(innerWidth>=1317)menu(false)}});
-drawer.querySelectorAll('.pages a,a.home-link').forEach(function(a){{a.addEventListener('click',function(){{menu(false)}})}});
+document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){{a.addEventListener('click',function(){{a.closest('aside,.hero').querySelector('.address').hidden=false}})}});
+function menu(){{}}
+// "To the top" (Figma 597:10548): appears once the page is scrolled, takes the visitor back up
+(function(){{
+  var t=document.getElementById('totop'),on=false;
+  function chk(){{var v=scrollY>420;if(v!==on){{on=v;t.classList.toggle('on',v)}}}}
+  addEventListener('scroll',chk,{{passive:true}});chk();
+  t.addEventListener('click',function(){{scrollTo({{top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}})}});
+}})();
 // one file, several views: #home, #about and #<project>
 var views=document.querySelectorAll('.view'),current='home',homeY=0;
 if('scrollRestoration' in history)history.scrollRestoration='manual';

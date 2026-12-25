@@ -22,21 +22,24 @@
       "bar_logo": "/img/logo-selfemployment.webp",
       "company": "Self-employment",
       "dates": "Oct 2026 - Present",
-      "role": "UX/UI | Brand Designer"
+      "role": "UX/UI | Brand Designer",
+      "role_short": "Independent Designer"
     },
     {
       "logo": "/img/logo-uxmind.webp",
       "bar_logo": "/img/logo-uxmind.webp",
       "company": "UX MIND",
       "dates": "Oct 2022 - Oct 2026",
-      "role": "UX/UI | Brand Designer - Lead Designer"
+      "role": "UX/UI | Brand Designer - Lead Designer",
+      "role_short": "UX/UI | Brand Designer"
     },
     {
       "logo": "/img/logo-imedia.webp",
       "bar_logo": "/img/logo-imedia-bar.webp",
       "company": "iMedia SLTNS",
       "dates": "Feb 2021 - Nov 2022",
-      "role": "UX/UI Designer"
+      "role": "UX/UI Designer",
+      "role_short": "UX/UI | Graphic Designer"
     }
   ],
   "about": {

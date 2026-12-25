@@ -117,6 +117,7 @@ collections:
               - {label: Company, name: company, widget: string}
               - {label: Dates, name: dates, widget: string}
               - {label: Role, name: role, widget: string}
+              - {label: "Short role (tablet / mobile home)", name: role_short, widget: string, required: false}
           - label: "About me"
             name: about
             widget: object
