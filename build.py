@@ -314,6 +314,25 @@ main{{min-width:0}}
 .grid{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 2px;padding:2px 2px 24px}}
 .card{{display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none}}
 .card.soon{{cursor:default}}
+.lb{{position:fixed;inset:0;z-index:120;background:rgba(6,6,6,.9);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s;overscroll-behavior:contain}}
+.lb.on{{opacity:1;visibility:visible;transition:opacity .25s ease}}
+.lb-m{{position:relative;max-width:100vw;max-height:100vh;display:flex;touch-action:none;will-change:transform}}
+.lb-m img,.lb-m video{{display:block;max-width:100vw;max-height:100vh;width:auto;height:auto;object-fit:contain;-webkit-user-drag:none;user-select:none}}
+.lb-m.snap{{transition:transform .3s cubic-bezier(.2,.8,.2,1)}}
+.lb-x{{display:flex;align-items:center;justify-content:center;gap:4px;height:28px;padding:2px 10px;border-radius:6px;border:1px solid rgba(0,0,0,.1);background:var(--tag);color:var(--ink);font:500 12px/17px inherit;font-family:inherit;white-space:nowrap;cursor:none}}
+.lb-x svg{{width:12px;height:12px}}
+@media (hover:hover) and (pointer:fine){{
+  .lb,.lb *{{cursor:none}}
+  .lb-x{{position:fixed;left:0;top:0;pointer-events:none;opacity:0;will-change:transform}}
+  .lb.on .lb-x.v{{opacity:1}}
+  .gallery .wide:not(.blank):not(.empty),.gallery .square:not(.blank):not(.empty){{cursor:zoom-in}}
+}}
+@media (pointer:coarse),(max-width:739px){{
+  .lb-m{{max-height:calc(100dvh - 2*(24px + 45px + 16px));max-width:100vw}}
+  .lb-m img,.lb-m video{{max-width:100vw;max-height:calc(100dvh - 2*(24px + 45px + 16px))}}
+  .lb-x{{position:absolute;top:calc(100% + 24px);left:50%;margin-left:0;transform:translateX(-50%);height:45px;padding:14px 15px;border-radius:10px;cursor:pointer;gap:4px}}
+  .lb-x svg{{width:16px;height:16px}}
+}}
 .soon-tip{{position:fixed;left:0;top:0;z-index:150;display:flex;align-items:center;height:28px;padding:2px 10px;border-radius:6px;background:var(--tag);color:var(--ink);font:500 12px/17px inherit;font-family:inherit;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s ease;will-change:transform}}
 .soon-tip.on{{opacity:1}}
 .project{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2px;padding-inline:2px;align-items:start}}
@@ -542,6 +561,61 @@ function shuffleMore(name){{
 }}
 route();
 // ---- curtain: preloader (real progress of the images in view) and page-to-page transition ----
+// full-screen viewer for case images / videos (Figma 595:7735 desktop, 595:7901 mobile); two-finger pinch zooms and springs back
+(function(){{
+  var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
+  lb.innerHTML='<div class="lb-m"></div>';
+  var box=lb.firstChild,btn=document.createElement('button');btn.type='button';btn.className='lb-x';btn.innerHTML='{ICON_CLOSE}<span>Close</span>';
+  var fine=matchMedia('(hover:hover) and (pointer:fine)'),opened=false,pinched=0;
+  document.body.appendChild(lb);
+  function place(x,y){{btn.style.transform='translate('+Math.round(x-btn.offsetWidth/2)+'px,'+Math.round(y-btn.offsetHeight/2)+'px)';btn.classList.add('v')}}
+  function open(el,x,y){{
+    var v=el.querySelector('video'),i=el.querySelector('img'),n;
+    if(v){{n=document.createElement('video');n.src=v.currentSrc||v.src;if(v.poster)n.poster=v.poster;n.muted=true;n.loop=true;n.autoplay=true;n.setAttribute('playsinline','');try{{n.currentTime=v.currentTime}}catch(e){{}}}}
+    else if(i){{n=document.createElement('img');n.src=i.currentSrc||i.src;n.alt=i.alt||'';n.draggable=false}}
+    else return;
+    box.innerHTML='';box.style.transform='';box.appendChild(n);
+    if(fine.matches){{lb.appendChild(btn);btn.classList.remove('v')}}else box.appendChild(btn);
+    lb.classList.add('on');document.documentElement.style.overflow='hidden';opened=true;
+    if(fine.matches&&x!=null)place(x,y);
+    if(n.play)n.play().catch(function(){{}});
+  }}
+  function close(){{
+    if(!opened)return;opened=false;lb.classList.remove('on');document.documentElement.style.overflow='';
+    var v=box.querySelector('video');if(v)setTimeout(function(){{if(!opened)v.pause()}},260);
+  }}
+  document.addEventListener('click',function(e){{
+    if(opened)return;
+    var el=e.target.closest&&e.target.closest('.gallery .wide,.gallery .square');
+    if(!el||el.classList.contains('blank')||el.classList.contains('empty')||el.closest('.more'))return;
+    open(el,e.clientX,e.clientY);
+  }});
+  lb.addEventListener('click',function(e){{if(pinched&&Date.now()-pinched<400)return;close()}});
+  lb.addEventListener('pointermove',function(e){{if(e.pointerType!=='touch'&&fine.matches)place(e.clientX,e.clientY)}});
+  document.addEventListener('keydown',function(e){{if(e.key==='Escape')close()}});
+  addEventListener('hashchange',close);
+  // pinch: scale follows the fingers, letting go returns the picture to its place
+  var d0=0,mx=0,my=0;
+  function dist(t){{return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)}}
+  box.addEventListener('touchstart',function(e){{
+    if(e.touches.length===2){{
+      d0=dist(e.touches);var r=box.getBoundingClientRect();
+      mx=(e.touches[0].clientX+e.touches[1].clientX)/2;my=(e.touches[0].clientY+e.touches[1].clientY)/2;
+      box.classList.remove('snap');box.style.transformOrigin=(mx-r.left)+'px '+(my-r.top)+'px';
+    }}
+  }},{{passive:true}});
+  box.addEventListener('touchmove',function(e){{
+    if(e.touches.length!==2||!d0)return;
+    e.preventDefault();
+    var k=Math.max(1,Math.min(5,dist(e.touches)/d0));
+    var cx=(e.touches[0].clientX+e.touches[1].clientX)/2,cy=(e.touches[0].clientY+e.touches[1].clientY)/2;
+    box.style.transform='translate('+(cx-mx)+'px,'+(cy-my)+'px) scale('+k+')';pinched=Date.now();
+  }},{{passive:false}});
+  function end(e){{
+    if(d0&&e.touches.length<2){{d0=0;pinched=Date.now();box.classList.add('snap');box.style.transform=''}}
+  }}
+  box.addEventListener('touchend',end);box.addEventListener('touchcancel',end);
+}})();
 // "Coming soon" tooltip next to the cursor (Figma 387:9025); on touch it shows at the tap point for a moment
 (function(){{
   var tip=document.createElement('div');tip.className='soon-tip';tip.textContent='Coming soon';tip.setAttribute('aria-hidden','true');document.body.appendChild(tip);
