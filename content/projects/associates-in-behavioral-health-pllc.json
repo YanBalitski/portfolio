@@ -1,0 +1,78 @@
+{
+  "title": "Associates in Behavioral Health, PLLC",
+  "order": 6,
+  "page": true,
+  "what": "Branding",
+  "services": [
+    "Discovery",
+    "Logo",
+    "Key of visual",
+    "Tone of voice"
+  ],
+  "cover": "/img/uploads/associates-in-behavioral-health-pllc.jpg",
+  "studio": "UX Mind",
+  "year": "2026",
+  "about": [
+    "Associates in Behavioral Health is a Seattle-based association of independent mental health practitioners, founded in 1992. The goal was to create a cohesive identity that brings independent specialists together while preserving their individuality."
+  ],
+  "scope": [
+    "Discovery",
+    "Logo",
+    "Key of visual",
+    "Tone of voice"
+  ],
+  "role": [
+    "I developed the brand concept, logo and visual identity based on the metaphor of a grove: independent trees sharing common roots. I extended the concept into a visual system and created brand guidelines."
+  ],
+  "links": [
+    {
+      "label": "abhseattle.com",
+      "url": "https://abhseattle.com/"
+    }
+  ],
+  "outcome": [
+    "Created a cohesive identity built around the idea of shared roots and individual growth. The brand guidelines became the foundation for future digital applications, including a website developed by the client's team."
+  ],
+  "gallery": [
+    {
+      "layout": "wide",
+      "image": "/img/uploads/01-abh.jpg"
+    },
+    {
+      "layout": "square",
+      "image": "/img/uploads/02-abh.jpg"
+    },
+    {
+      "layout": "square",
+      "image": "/img/uploads/03-abh.jpg"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/04-abh.jpg"
+    },
+    {
+      "layout": "square",
+      "image": "/img/uploads/05-abh.jpg"
+    },
+    {
+      "layout": "square",
+      "image": "/img/uploads/06-abh.jpg"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/07-abh.jpg"
+    },
+    {
+      "layout": "square",
+      "video": "/img/uploads/08-abh.mp4"
+    },
+    {
+      "layout": "square",
+      "image": "/img/uploads/09-abh.jpg"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/10-abh.jpg"
+    }
+  ]
+}
