@@ -454,7 +454,7 @@ h2{{font-size:12px;font-weight:600}}
   .hero .bio{{width:241px}}
   .hero .social{{width:202px}}
   .hjobs{{grid-template-columns:repeat(3,100px)}}
-  .totop{{bottom:58px}}
+  .totop{{bottom:calc(28px + env(safe-area-inset-bottom,0px))}}
   .err-text{{top:calc(203 / 791 * 100%);width:290px}}
   .err-btn{{height:45px;gap:6px;padding:14px 15px;border-radius:10px}}
   .back{{height:45px;gap:6px;padding:14px 15px 14px 11px;border-radius:10px}}
