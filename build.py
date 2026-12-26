@@ -418,9 +418,8 @@ h2{{font-size:13px;font-weight:600}}
 /* all sizes: no sidebar - 49px top bar with the three pages, then the centred hero and the content in a 1140px column (Figma 597:10040) */
 @media all{{
   .page{{display:block}}
-  main{{max-width:1140px;margin:0 auto}}
   .page>aside.side{{display:none}}
-  .topbar{{display:flex;align-items:center;gap:20px;position:sticky;top:0;z-index:30;height:var(--bar);padding:2px max(2px,calc((100% - 1140px) / 2));background:var(--bg)}}
+  .topbar{{display:flex;align-items:center;gap:20px;position:sticky;top:0;z-index:30;height:var(--bar);padding:2px;background:var(--bg)}}
   .err{{height:max(calc(100dvh - var(--bar)),560px)}}
   .bar-pages{{flex:1;display:flex;gap:2px;min-width:0}}
   .bar-pages .nav{{flex:1;justify-content:center}}
