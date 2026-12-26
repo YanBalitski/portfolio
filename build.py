@@ -415,11 +415,12 @@ h2{{font-size:13px;font-weight:600}}
 .empty.on-dark{{color:#fff}}
 .logo.empty span,.signature.empty span{{font-size:9px;line-height:11px;word-break:break-all}}
 .signature.empty{{background:none;border:1px dashed var(--muted)}}
-/* 1316 and narrower: 49px top bar (burger + name, three pages) and the 300px menu panel over a dimmed page */
-@media (max-width:1316px){{
+/* all sizes: no sidebar - 49px top bar with the three pages, then the centred hero and the content in a 1140px column (Figma 597:10040) */
+@media all{{
   .page{{display:block}}
+  main{{max-width:1140px;margin:0 auto}}
   .page>aside.side{{display:none}}
-  .topbar{{display:flex;align-items:center;gap:20px;position:sticky;top:0;z-index:30;height:var(--bar);padding:2px;background:var(--bg)}}
+  .topbar{{display:flex;align-items:center;gap:20px;position:sticky;top:0;z-index:30;height:var(--bar);padding:2px max(2px,calc((100% - 1140px) / 2));background:var(--bg)}}
   .err{{height:max(calc(100dvh - var(--bar)),560px)}}
   .bar-pages{{flex:1;display:flex;gap:2px;min-width:0}}
   .bar-pages .nav{{flex:1;justify-content:center}}
@@ -438,7 +439,7 @@ h2{{font-size:13px;font-weight:600}}
   .hero .social>*{{flex:1;min-width:0}}
   .hero .address{{left:auto;top:auto;margin:8px auto 0;display:block;user-select:all}}
   .hero .address[hidden]{{display:none}}
-  .hjobs{{list-style:none;display:grid;grid-template-columns:repeat(3,143px);justify-content:center;margin-top:40px}}
+  .hjobs{{list-style:none;display:grid;grid-template-columns:repeat(3,164px);justify-content:center;margin-top:40px}}
   .hjobs li{{display:flex;flex-direction:column;align-items:center;gap:4px}}
   .hjobs .hlogo{{width:48px;height:48px;border-radius:12px;overflow:hidden;margin-bottom:8px;background:rgba(111,118,120,.2);box-shadow:0 8px 12px rgba(0,0,0,.24)}}
   .hjobs li:first-child .hlogo{{border:1px solid #d2d3d4;box-shadow:0 8px 12px rgba(0,0,0,.08)}}
