@@ -183,9 +183,11 @@ def card(work):  # home grid and "Other projects"
     return f'<{tag} class="{cls}"{href}>{slot(COVER.get(key) or key,"cover",title,COVER_BG)}<div><h2>{esc(title)}</h2><p class="kind">{esc(kind)}</p></div>{s}</{tag}>\n'
 cards = ''.join(card(w) for w in works)
 POOL = ''.join('<div data-k="' + w[0] + '">' + card(w) + '</div>' for w in works if w[0] in PROJECTS)  # cards for the random "Other projects"
+def nomonth(d):  # "Oct 2026 - Present" -> "2026 - Present" (the 13px line is wider than the sidebar)
+    return re.sub(r'[A-Za-z]{3,4} (?=[0-9]{4})', '', d)
 jobs = ''
 for j in SITE['jobs']:
-    jobs += f'<li>{slot(j["logo"],"logo","")}<div><p><b>{esc(j["company"])}</b> <span class="dates">{esc(j["dates"])}</span><span class="dur">{esc(duration(j["dates"]) or j["dates"])}</span></p><p>{esc(j["role"])}</p></div></li>'
+    jobs += f'<li>{slot(j["logo"],"logo","")}<div><p><b>{esc(j["company"])}</b> <span class="dates">{esc(nomonth(j["dates"]))}</span><span class="dur">{esc(duration(j["dates"]) or j["dates"])}</span></p><p>{esc(j["role"])}</p></div></li>'
 bar_logos = ''.join(slot(j.get('bar_logo') or j['logo'],"logo",j['company']) for j in SITE['jobs'])
 NAME = esc(SITE['name']); INITIALS = ''.join(w[0] for w in SITE['name'].split()[:2]).upper()
 LINKEDIN = SITE['links']['linkedin']; DRIBBBLE = SITE['links']['dribbble']; TELEGRAM = SITE['links']['telegram']
@@ -255,7 +257,7 @@ page = f'''<meta charset="utf-8"><script>document.documentElement.classList.add(
 /* Figma "Home": sidebar 177-300px next to 1140px of content; from 1316 down a 49px top bar (1140 / 761 / 381) and the 300px menu panel. Single light theme. */
 :root{{--bg:#fff;--ink:#060606;--muted:#6f7678;--tag:#f1f1f2;--tag-hover:rgba(111,118,120,.2);--slot:#f1f1f2;--bar:49px;--fh:"Big Shoulders","Big Shoulders Display","Arial Narrow",Impact,sans-serif;color-scheme:light}}
 *{{box-sizing:border-box;margin:0;padding:0}}
-body{{background:var(--bg);color:var(--ink);font:400 12px/17px "Inter Tight",Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}}
+body{{background:var(--bg);color:var(--ink);font:400 13px/18px "Inter Tight",Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}}
 .page{{display:grid;grid-template-columns:clamp(177px,calc(100vw - 1140px),300px) minmax(0,1fr);align-items:start}}
 .page>aside{{position:sticky;top:min(0px,calc(100vh - 840px));height:max(100vh,840px);container-type:inline-size}}
 .topbar,.totop,.hero{{display:none}}
@@ -267,16 +269,16 @@ body{{background:var(--bg);color:var(--ink);font:400 12px/17px "Inter Tight",Int
 .portrait img{{width:100%;height:100%;object-fit:cover;border-radius:24px;position:relative}}
 .portrait img.glow{{position:absolute;left:-24px;top:-14px;width:calc(100% + 48px);height:calc(100% + 48px);padding:24px;box-sizing:border-box;filter:blur(11px);opacity:.4;border-radius:0;object-fit:cover;transform:translateZ(0)}}
 .tag{{display:flex;align-items:center;justify-content:center;height:28px;padding:2px 4px;border-radius:6px;background:var(--tag);color:var(--ink);font-weight:500;text-decoration:none;white-space:nowrap;min-width:0}}
-.nav{{display:flex;align-items:center;gap:6px;min-width:0;padding:14px 15px;border-radius:10px;background:var(--tag);color:var(--ink);font-weight:500;text-decoration:none;white-space:nowrap}}
+.nav{{display:flex;align-items:center;gap:6px;min-width:0;height:45px;padding:0 15px;border-radius:10px;background:var(--tag);color:var(--ink);font-weight:500;text-decoration:none;white-space:nowrap}}
 .nav span{{overflow:hidden;text-overflow:ellipsis}}
 .ic{{flex:none}}
 a.tag:hover,a.nav:hover{{background:var(--tag-hover)}}
 a:focus-visible,button:focus-visible{{outline:2px solid var(--ink);outline-offset:2px}}
 .social{{left:20px;right:20px;top:578px;display:flex;gap:4px}}
-.social .tag{{flex:1;min-width:0;padding-inline:2px;overflow:hidden;font-size:clamp(10px,4cqw,12px)}}
+.social .tag{{flex:1;min-width:0;padding-inline:2px;overflow:hidden;font-size:clamp(10px,4cqw,13px)}}
 h1{{left:20px;right:20px;top:186px;text-align:center;font:600 min(36px,14cqw)/1 var(--fh);letter-spacing:-.03em;white-space:nowrap}}
 h1 a{{color:inherit;text-decoration:none}}
-.bio{{left:50%;top:238px;width:min(194px,calc(100% - 40px));transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;text-align:center}}
+.bio{{left:50%;top:238px;width:min(218px,calc(100% - 40px));transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;text-align:center}}
 .bio p{{text-wrap:balance}}
 .pages{{left:20px;right:20px;top:431px;display:flex;flex-direction:column;gap:4px}}
 .signature{{left:50%;top:330px;width:76px;height:66px;margin-left:-38px}}
@@ -316,7 +318,7 @@ html.shut body>*:not(.curtain){{visibility:hidden}}
 }}
 .curtain .pct,.curtain .ld{{position:absolute;bottom:180px;transition:opacity .45s ease;will-change:opacity;transform:translateZ(0);-webkit-font-smoothing:antialiased}}
 .curtain .pct{{right:28px;font:600 15px/18px var(--fh);letter-spacing:.01em;font-variant-numeric:tabular-nums;text-align:right}}
-.curtain .ld{{left:28px;display:flex;align-items:center;gap:6px;font-size:12px;line-height:17px;font-weight:400}}
+.curtain .ld{{left:28px;display:flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:400}}
 .curtain .ld i{{position:relative;flex:none;width:24px;height:24px;opacity:0}}
 .curtain .ld img{{position:absolute;left:-4px;top:-4px;width:32px;height:32px;display:block}}
 .curtain .ldt{{opacity:0}}
@@ -331,7 +333,7 @@ main{{min-width:0}}
 .lb-m{{position:relative;max-width:100vw;max-height:100vh;display:flex;touch-action:none;will-change:transform}}
 .lb-m img,.lb-m video{{display:block;max-width:100vw;max-height:100vh;width:auto;height:auto;object-fit:contain;-webkit-user-drag:none;user-select:none}}
 .lb-m.snap{{transition:transform .3s cubic-bezier(.2,.8,.2,1)}}
-.lb-x{{display:flex;align-items:center;justify-content:center;gap:4px;height:28px;padding:2px 10px;border-radius:6px;border:1px solid rgba(0,0,0,.1);background:var(--tag);color:var(--ink);font:500 12px/17px inherit;font-family:inherit;white-space:nowrap;cursor:none}}
+.lb-x{{display:flex;align-items:center;justify-content:center;gap:4px;height:28px;padding:2px 10px;border-radius:6px;border:1px solid rgba(0,0,0,.1);background:var(--tag);color:var(--ink);font:500 13px/18px inherit;font-family:inherit;white-space:nowrap;cursor:none}}
 .lb-x svg{{width:12px;height:12px}}
 @media (hover:hover) and (pointer:fine){{
   .lb,.lb *{{cursor:none}}
@@ -345,11 +347,11 @@ main{{min-width:0}}
   .lb-x{{position:absolute;top:calc(100% + 24px);left:50%;margin-left:0;transform:translateX(-50%);height:45px;padding:14px 15px;border-radius:10px;cursor:pointer;gap:4px}}
   .lb-x svg{{width:16px;height:16px}}
 }}
-.soon-tip{{position:fixed;left:0;top:0;z-index:150;display:flex;align-items:center;height:28px;padding:2px 10px;border-radius:6px;background:var(--tag);color:var(--ink);font:500 12px/17px inherit;font-family:inherit;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s ease;will-change:transform}}
+.soon-tip{{position:fixed;left:0;top:0;z-index:150;display:flex;align-items:center;height:28px;padding:2px 10px;border-radius:6px;background:var(--tag);color:var(--ink);font:500 13px/18px inherit;font-family:inherit;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s ease;will-change:transform}}
 .soon-tip.on{{opacity:1}}
 .project{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2px;padding-inline:2px;align-items:start}}
 .info{{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 0}}
-.back{{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:28px;padding:2px 10px 2px 8px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:500;line-height:17px;text-decoration:none;vertical-align:top}}
+.back{{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:28px;padding:2px 10px 2px 8px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:500;line-height:18px;text-decoration:none;vertical-align:top}}
 .back::before{{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 6l-6 6l6 6'/%3E%3C/svg%3E") center/16px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 6l-6 6l6 6'/%3E%3C/svg%3E") center/16px no-repeat}}
 .err{{position:relative;height:max(100vh,840px);overflow:hidden}}
 .err-text{{position:absolute;left:50%;top:18.8%;transform:translateX(-50%);width:420px;max-width:calc(100% - 24px);display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;z-index:1}}
@@ -362,7 +364,7 @@ main{{min-width:0}}
 .row{{position:relative;display:grid;grid-template-columns:min(124px,40%) minmax(0,200px);column-gap:2px;padding:8px 0}}
 .row{{border-top:1px solid var(--ink)}}
 .row:last-child{{border-bottom:1px solid var(--ink)}}
-.row h3{{font-size:12px;font-weight:600}}
+.row h3{{font-size:13px;font-weight:600}}
 .blank{{background:#dbd4c9}}
 .row p+p{{margin-top:16px}}
 .row .inline{{display:flex;flex-wrap:wrap;column-gap:8px}}
@@ -405,7 +407,7 @@ img{{display:block}}
 @media (hover:hover){{.cover:hover img{{transform:scale(1.03)}}}}
 @media (prefers-reduced-motion:reduce){{.cover img{{transition:none}}.cover:hover img{{transform:none}}}}
 .logo img,.signature img{{width:100%;height:100%;object-fit:contain}}
-h2{{font-size:12px;font-weight:600}}
+h2{{font-size:13px;font-weight:600}}
 .card>div:not(.cover){{display:flex;flex-direction:column;gap:4px;padding:0 6px}}
 .kind{{font-weight:400}}
 .services{{color:var(--muted);padding:0 6px;margin-top:-2px}}
@@ -432,7 +434,7 @@ h2{{font-size:12px;font-weight:600}}
   .hero h1 a{{color:inherit;text-decoration:none}}
   .hero .bio{{left:auto;top:auto;transform:none;width:340px;max-width:calc(100% - 20px);margin:12px auto 0;gap:0}}
   .hero .social{{left:auto;right:auto;top:auto;display:flex;gap:4px;width:230px;margin:20px auto 0}}
-  .hero .social .tag{{font-size:12px;padding-inline:4px}}
+  .hero .social .tag{{font-size:13px;padding-inline:4px}}
   .hero .social>*{{flex:1;min-width:0}}
   .hero .address{{left:auto;top:auto;margin:8px auto 0;display:block;user-select:all}}
   .hero .address[hidden]{{display:none}}
@@ -441,10 +443,10 @@ h2{{font-size:12px;font-weight:600}}
   .hjobs .hlogo{{width:48px;height:48px;border-radius:12px;overflow:hidden;margin-bottom:8px;background:rgba(111,118,120,.2);box-shadow:0 8px 12px rgba(0,0,0,.24)}}
   .hjobs li:first-child .hlogo{{border:1px solid #d2d3d4;box-shadow:0 8px 12px rgba(0,0,0,.08)}}
   .hjobs .hlogo img{{width:100%;height:100%;object-fit:cover}}
-  .hjobs b{{font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+  .hjobs b{{font-weight:600;max-width:100%}}
   .hjobs span{{max-width:100%}}
   .hjobs em{{font-style:normal;color:var(--muted)}}
-  .totop{{position:fixed;left:50%;bottom:20px;z-index:35;display:flex;align-items:center;justify-content:center;gap:4px;height:45px;padding:14px 18px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:500 12px/17px inherit;font-family:inherit;white-space:nowrap;cursor:pointer;transform:translate(-50%,16px);opacity:0;visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility 0s .25s}}
+  .totop{{position:fixed;left:50%;bottom:20px;z-index:35;display:flex;align-items:center;justify-content:center;gap:4px;height:45px;padding:14px 18px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:500 13px/18px inherit;font-family:inherit;white-space:nowrap;cursor:pointer;transform:translate(-50%,16px);opacity:0;visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility 0s .25s}}
   .totop.on{{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s ease,transform .25s ease}}
 }}
 @media (max-width:739px){{
@@ -453,7 +455,7 @@ h2{{font-size:12px;font-weight:600}}
   .hero{{padding-bottom:16px}}
   .hero .bio{{width:241px}}
   .hero .social{{width:202px}}
-  .hjobs{{grid-template-columns:repeat(3,100px)}}
+  .hjobs{{grid-template-columns:repeat(3,minmax(0,112px))}}
   .totop{{bottom:calc(28px + env(safe-area-inset-bottom,0px))}}
   .err-text{{top:calc(203 / 791 * 100%);width:290px}}
   .err-btn{{height:45px;gap:6px;padding:14px 15px;border-radius:10px}}
