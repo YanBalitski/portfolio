@@ -36,8 +36,8 @@
   "gallery": [
     {
       "layout": "wide",
-      "image": "/img/uploads/1-agaveskool.jpg",
-      "video": ""
+      "image": "",
+      "video": "/img/uploads/1-agaveskool.mp4"
     },
     {
       "layout": "square",
