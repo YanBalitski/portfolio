@@ -350,8 +350,8 @@ main{{min-width:0}}
 .soon-tip{{position:fixed;left:0;top:0;z-index:150;display:flex;align-items:center;height:28px;padding:2px 10px;border-radius:6px;background:var(--tag);color:var(--ink);font:500 13px/18px inherit;font-family:inherit;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s ease;will-change:transform}}
 .soon-tip.on{{opacity:1}}
 .project{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2px;padding-inline:2px;align-items:start}}
-.info{{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 0}}
-.back{{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:28px;padding:2px 10px 2px 8px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:500;line-height:18px;text-decoration:none;vertical-align:top}}
+.info{{position:sticky;top:0;height:100vh;overflow-y:auto;padding:8px 0 20px}}  /* Figma 436:8129: Back 6px (+2px frame gap) from the top, 8px from the left edge of the column */
+.back{{margin-left:8px;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:28px;padding:2px 10px 2px 8px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:500;line-height:18px;text-decoration:none;vertical-align:top}}
 .back::before{{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 6l-6 6l6 6'/%3E%3C/svg%3E") center/16px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 6l-6 6l6 6'/%3E%3C/svg%3E") center/16px no-repeat}}
 .err{{position:relative;height:max(100vh,840px);overflow:hidden}}
 .err-text{{position:absolute;left:50%;top:18.8%;transform:translateX(-50%);width:420px;max-width:calc(100% - 24px);display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center;z-index:1}}
@@ -360,11 +360,9 @@ main{{min-width:0}}
 .err-btn{{display:inline-flex;align-items:center;gap:6px;height:45px;padding:14px 18px;border-radius:10px;background:var(--ink);color:#fff;font-weight:500;text-decoration:none;cursor:pointer}}
 .err-btn::after{{content:"";width:5px;height:5px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg);margin-left:-1px}}
 .err-art{{position:absolute;left:52.3%;bottom:164px;width:min(92.7%,1057px);height:auto;transform:translate(-50%,50%) rotate(-2.24deg);user-select:none;pointer-events:none}}
-.info h2{{max-width:none;font:800 40px/1.2 var(--fh);letter-spacing:-.01em;margin:16px 0 16px}}  /* Figma 436:8129: 40px, tracking -1%, 16px to the back button and to the table */
-.row{{position:relative;display:grid;grid-template-columns:min(124px,40%) minmax(0,200px);column-gap:2px;padding:8px 0}}
-.row{{border-top:1px solid var(--ink)}}
-.row:last-child{{border-bottom:1px solid var(--ink)}}
-.row h3{{font-size:13px;font-weight:600}}
+.info h2{{max-width:none;font:800 40px/1.2 var(--fh);letter-spacing:-.01em;margin:16px 8px 16px}}  /* Figma 436:8129: 40px, tracking -1%, 16px to the back button and to the table */
+.row{{position:relative;display:grid;grid-template-columns:min(124px,40%) minmax(0,200px);column-gap:0;padding:0;margin-bottom:18px}}  /* no lines, 36px step (18px text + 18px) between rows, label 10px in, values at 124px */
+.row h3{{font-size:13px;font-weight:600;padding-left:10px}}
 .blank{{background:#dbd4c9}}
 .row p+p{{margin-top:16px}}
 .row .inline{{display:flex;flex-wrap:wrap;column-gap:8px}}
@@ -424,7 +422,8 @@ h2{{font-size:13px;font-weight:600}}
   .bar-pages{{flex:1;display:flex;gap:2px;min-width:0}}
   .bar-pages .nav{{flex:1;justify-content:center}}
   .grid{{padding-top:0}}
-  .gallery,.photos{{padding-top:0}}
+  .photos{{padding-top:0}}
+  .gallery{{padding-top:2px}}
   .info,.about-mid{{top:var(--bar);height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar))}}
   .hero{{display:block;grid-column:1/-1;position:relative;padding:48px 0 18px;text-align:center}}
   .hero .portrait{{position:relative;left:auto;top:auto;display:block;width:75px;height:103px;margin:0 auto;border-radius:22.78px}}
