@@ -1,8 +1,8 @@
 {
   "title": "AgaveSkool - Agave Spirits Database",
-  "order": 10,
-  "page": false,
-  "soon": true,
+  "order": 1,
+  "page": true,
+  "soon": false,
   "what": "Website",
   "services": [
     "Discovery",
