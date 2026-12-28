@@ -56,8 +56,8 @@
     },
     {
       "layout": "square",
-      "image": "/img/uploads/5-agaveskool.jpg",
-      "video": ""
+      "image": "",
+      "video": "/img/uploads/5-agaveskool.mp4"
     },
     {
       "layout": "square",
@@ -94,7 +94,8 @@
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/13-agaveskool.jpg"
+      "image": "",
+      "video": "/img/uploads/13-agaveskool.mp4"
     }
   ]
 }
