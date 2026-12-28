@@ -36,53 +36,65 @@
   "gallery": [
     {
       "layout": "wide",
-      "image": "/img/uploads/1-agaveskool.webp",
+      "image": "/img/uploads/1-agaveskool.jpg",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "",
+      "image": "/img/uploads/2-agaveskool.jpg",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "/img/uploads/3-agaveskool.webp",
+      "image": "/img/uploads/3-agaveskool-video.jpg",
       "video": ""
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/4-agaveskool.webp",
+      "image": "/img/uploads/4-agaveskool.jpg",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "/img/uploads/5-agaveskool.webp",
+      "image": "/img/uploads/5-agaveskool.jpg",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "/img/uploads/6-agaveskool.webp",
+      "image": "/img/uploads/6-agaveskool.jpg",
       "video": ""
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/7-agaveskool.webp",
+      "image": "/img/uploads/7-agaveskool.jpg",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "/img/uploads/8-agaveskool.webp",
+      "image": "/img/uploads/8-agaveskool.jpg",
       "video": ""
     },
     {
       "layout": "square",
-      "image": "/img/uploads/9-agaveskool.webp",
+      "image": "/img/uploads/9-agaveskool.jpg",
       "video": ""
     },
     {
       "layout": "wide",
-      "image": "/img/uploads/10-agaveskool.webp",
+      "image": "/img/uploads/10-agaveskool.jpg",
       "video": ""
+    },
+    {
+      "layout": "square",
+      "image": "/img/uploads/11-agaveskool.jpg"
+    },
+    {
+      "layout": "square",
+      "image": "/img/uploads/12-agaveskool.jpg"
+    },
+    {
+      "layout": "wide",
+      "image": "/img/uploads/13-agaveskool.jpg"
     }
   ]
 }
